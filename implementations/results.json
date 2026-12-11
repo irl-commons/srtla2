@@ -1,0 +1,4914 @@
+{
+  "tests": {
+    "repository": "https://github.com/irl-commons/srtla2-tests",
+    "commit": "fa4cc30dcb47012a8575c08c525cf9280eac4277",
+    "spec": "1a7c77b74a497a0cb474c92d4fe9e42a586a31be80d230aa0d3e855bf5fdfc06"
+  },
+  "results": [
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "ERR-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-14",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-18",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "commit": "930eea3b4178b04ee4ce50cf865f09599433a778",
+      "rule": "REG-19",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "ERR-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-12",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-14",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-18",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "REG-19",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "commit": "37862da3d0c13b46956efd3f88877053293d97d6",
+      "rule": "SEC-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "KA-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "SEC-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-06",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "commit": "e6b5b7f215813b6191bbf531e7a752c30bc4c2b7",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "DATA-01",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "ERR-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-12",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-14",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-18",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "REG-19",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "commit": "c8d5df937894eff38731f12eb8827e168db961d7",
+      "rule": "SEC-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ACK-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ACK-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ACK-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ACK-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ACK-07",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "SEC-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "TMO-06",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "commit": "93c43cec79723495912172c95962c534d6a6f94c",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "SEC-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-05",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-06",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "commit": "2b19d400d88f2a35ad225d2ea048c04335e69803",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "DATA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "ERR-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-12",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-14",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-18",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "REG-19",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "dimadesu_bond-bunny",
+      "role": "sender",
+      "commit": "3c0671dbcc585753d3b5f5fdfb4c150eebb65430",
+      "rule": "SEC-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "KA-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "commit": "a0cbb260f66f08c23d672c5cd1d69a3ac560e053",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-05",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-06",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "commit": "8a3b55ba562891ddc6d272cb015e136035bbffc8",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "KA-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "SEC-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-06",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "commit": "877dc16e36d3fef421f9cffd345b54a526020732",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "DATA-01",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "ERR-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-12",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-14",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-18",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "REG-19",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "commit": "9d67175499b85eb38037df116838f1116d1cf95a",
+      "rule": "SEC-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "ERR-02",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "FMT-08",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-09",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-10",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "commit": "c291e4ea14246a947fbff6b2ccd093edac7e15d0",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "DATA-01",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "ERR-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-02",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-12",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-14",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-18",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "REG-19",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "commit": "2cf38b809570f676c5423066e8a0e4d634edda8b",
+      "rule": "SEC-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "commit": "5618b3ba63279e79bab457d774b1581ab8162cd2",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "KA-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "TMO-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "TMO-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "commit": "0e6b26620e8b0e9ebcf74ad5c644702d1c5be074",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ACK-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ACK-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ACK-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ACK-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ACK-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "KA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "KA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "SEC-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "TMO-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "DATA-07",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "ERR-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "FMT-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "KA-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "KA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-02",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-11",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-12",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-14",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-18",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "REG-19",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "commit": "b7edf64e66d1e2f1edacb8f97106bc33c49c3c72",
+      "rule": "SEC-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-06"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ACK-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ACK-02",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ACK-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ACK-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ACK-07",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "DATA-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "DATA-03",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "DATA-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ERR-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "ERR-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "EXT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-01",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-05",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-07",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "FMT-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "KA-02",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "KA-03",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "OPS-02",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-07",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-08",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-09",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-10",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-16",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "REG-17",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "SEC-06",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "SEC-07",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-01",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-03",
+      "verdict": "fail",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-04",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-05",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-06",
+      "verdict": "pass",
+      "runs": 3,
+      "date": "2026-12-07"
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "commit": "a11a8c70f9a957c6d6e1a74551fd2e884c350236",
+      "rule": "TMO-07",
+      "verdict": "inconclusive",
+      "runs": 3,
+      "date": "2026-12-07"
+    }
+  ]
+}

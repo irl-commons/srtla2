@@ -1,0 +1,459 @@
+{
+ "libraries": [
+  {
+   "id": "Haivision_srt",
+   "name": "Haivision",
+   "repository": "https://github.com/Haivision/srt",
+   "commit": "899348d8318eb9a3c5a5b6ec43c4a1114288773a",
+   "date": "2026-08-28",
+   "version": "1.5.7",
+   "setting": "no such setting",
+   "first_nak": "up to SRTO_LOSSMAXTTL packets, gets shorter and longer",
+   "repeated_nak": "all missing packets",
+   "lines": [
+    "srtcore/core.cpp:515",
+    "srtcore/core.cpp:11078",
+    "srtcore/core.cpp:11373",
+    "srtcore/core.cpp:11536",
+    "srtcore/core.cpp:12115"
+   ]
+  },
+  {
+   "id": "BELABOX_srt",
+   "name": "BELABOX",
+   "repository": "https://github.com/BELABOX/srt",
+   "commit": "4b6e11be7d2090a3c982c71903b56ed748075e9a",
+   "date": "2026-07-22",
+   "version": "1.4.2",
+   "setting": "always on",
+   "first_nak": "SRTO_LOSSMAXTTL packets",
+   "repeated_nak": "none",
+   "lines": [
+    "CMakeLists.txt:46",
+    "srtcore/core.cpp:9964",
+    "srtcore/core.cpp:10217",
+    "srtcore/core.cpp:10684",
+    "srtcore/core.cpp:10688"
+   ]
+  },
+  {
+   "id": "irlserver_srt",
+   "name": "irlserver",
+   "repository": "https://github.com/irlserver/srt",
+   "commit": "164d51bb24e258285d1a99c881b55af7e9a94894",
+   "date": "2026-07-21",
+   "version": "1.5.6",
+   "setting": "SRTO_SRTLAPATCHES",
+   "first_nak": "SRTO_LOSSMAXTTL packets",
+   "repeated_nak": "packets whose wait is over",
+   "lines": [
+    "CMakeLists.txt:11",
+    "srtcore/core.cpp:10982",
+    "srtcore/core.cpp:11274",
+    "srtcore/core.cpp:11446",
+    "srtcore/core.cpp:12061",
+    "srtcore/core.cpp:12110",
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "id": "OpenIRL_srt",
+   "name": "OpenIRL",
+   "repository": "https://github.com/OpenIRL/srt",
+   "commit": "9be77b5f2e074e7c05f9a068e4068ea8e22913b3",
+   "date": "2026-12-05",
+   "version": "1.5.7",
+   "setting": "SRTO_SRTLA",
+   "first_nak": "one more packet, and 100 to 500 ms",
+   "repeated_nak": "packets whose wait is over, as long as they can still come in time",
+   "lines": [
+    "CMakeLists.txt:11",
+    "srtcore/core.cpp:267",
+    "srtcore/core.cpp:11163",
+    "srtcore/core.cpp:11475",
+    "srtcore/core.cpp:11574",
+    "srtcore/core.cpp:11686",
+    "srtcore/core.cpp:12253",
+    "srtcore/core.cpp:12296",
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "id": "AlexanderWagnerDev_openirl-srt",
+   "name": "openirl-srt",
+   "repository": "https://github.com/AlexanderWagnerDev/openirl-srt",
+   "commit": "f117b01ce87118c3b17028f1df62254962fd8818",
+   "date": "2026-11-09",
+   "version": "1.5.7",
+   "setting": "SRTO_SRTLA",
+   "first_nak": "one more packet, and 100 to 500 ms",
+   "repeated_nak": "packets whose wait is over, as long as they can still come in time",
+   "lines": [
+    "CMakeLists.txt:11",
+    "srtcore/core.cpp:395",
+    "srtcore/core.cpp:396",
+    "srtcore/core.cpp:397",
+    "srtcore/core.cpp:11163",
+    "srtcore/core.cpp:12253",
+    "srtcore/list.cpp:975",
+    "srtcore/list.cpp:979",
+    "srtcore/list.cpp:983",
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "id": "CERALIVE_srt",
+   "name": "CERALIVE",
+   "repository": "https://github.com/CERALIVE/srt",
+   "commit": "6983807bb807fa3be3e77d0c99307a1bc129cd90",
+   "date": "2026-10-06",
+   "version": "1.5.7",
+   "setting": "SRTO_REORDERFREEZE for the wait, SRTO_PERIODICNAKGATE for the repeats",
+   "first_nak": "SRTO_LOSSMAXTTL packets",
+   "repeated_nak": "gate 0: all missing packets. Gate 1: packets whose wait is over. Gate 2: none",
+   "lines": [
+    "CMakeLists.txt:11",
+    "srtcore/core.cpp:518",
+    "srtcore/core.cpp:11096",
+    "srtcore/core.cpp:11386",
+    "srtcore/core.cpp:11549",
+    "srtcore/core.cpp:12196",
+    "srtcore/core.cpp:12203",
+    "srtcore/socketconfig.cpp:589",
+    "srtcore/socketconfig.cpp:590",
+    "srtcore/srt.h:244",
+    "srtcore/srt.h:252",
+    "srtcore/srt.h:257"
+   ]
+  },
+  {
+   "id": "eerimoq_srt",
+   "name": "eerimoq",
+   "repository": "https://github.com/eerimoq/srt",
+   "commit": "f5f4475663efc9f31f9deea68ac3fc3e653e04da",
+   "date": "2026-09-09",
+   "version": "1.5.7",
+   "setting": "SRTO_SRTLAPATCHES",
+   "first_nak": "SRTO_LOSSMAXTTL packets",
+   "repeated_nak": "none",
+   "lines": [
+    "CMakeLists.txt:11",
+    "srtcore/core.cpp:11085",
+    "srtcore/core.cpp:11377",
+    "srtcore/core.cpp:11540",
+    "srtcore/core.cpp:12125",
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "id": "datarhei_gosrt",
+   "name": "gosrt 0.13.0",
+   "repository": "https://github.com/datarhei/gosrt",
+   "commit": "1ac99245e6e8b02fc1e98501648297cf96d4e4d9",
+   "date": "2026-10-23",
+   "version": "written in Go",
+   "setting": "no such setting",
+   "first_nak": "none",
+   "repeated_nak": "all missing packets",
+   "lines": [
+    "config.go:648",
+    "congestion/live/receive.go:238",
+    "congestion/live/receive.go:370",
+    "connection.go:338"
+   ]
+  },
+  {
+   "id": "datarhei_gosrt_0_9_0",
+   "name": "gosrt 0.9.0",
+   "repository": "https://github.com/datarhei/gosrt",
+   "commit": "8f0b4bd2c653d6449529ad4c79ba6432c53f72be",
+   "date": "2025-02-20",
+   "version": "written in Go",
+   "setting": "no such setting",
+   "first_nak": "none",
+   "repeated_nak": "the first gap only",
+   "lines": [
+    "congestion/live/receive.go:236",
+    "congestion/live/receive.go:356",
+    "congestion/live/receive.go:366",
+    "connection.go:310"
+   ]
+  },
+  {
+   "id": "fullbars_gosrt",
+   "name": "fullbars, a changed gosrt 0.13.0",
+   "repository": "https://github.com/AnnabelleChimpton/fullbars",
+   "commit": "3e310297ac94f8e5fb4aa810b7041b2489dfdcef",
+   "date": "2026-11-29",
+   "version": "written in Go",
+   "setting": "LossMaxTTL",
+   "first_nak": "LossMaxTTL packets (64 in the fullbars server), more at a high bitrate, but at most 1/8 of the SRT latency (20 to 250 ms)",
+   "repeated_nak": "packets whose wait is over",
+   "lines": [
+    "server/stay-live/go.mod:7",
+    "server/stay-live/go.mod:19",
+    "server/stay-live/main.go:87",
+    "server/stay-live/main.go:210",
+    "server/stay-live/third_party/gosrt/config.go:201",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:101",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:128",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:293",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:350",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:363",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:467",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:490",
+    "server/stay-live/third_party/gosrt/congestion/live/receive.go:589",
+    "server/stay-live/third_party/gosrt/connection.go:350"
+   ]
+  }
+ ],
+ "uses": [
+  {
+   "program": "eerimoq_moblin",
+   "role": "sender",
+   "library": "its own Swift code (default), or eerimoq (\"Official\")",
+   "settings": "",
+   "lines": [
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:127",
+    "Moblin/Media/HaishinKit/Srt/SrtStreamMoblin.swift:24",
+    "Moblin/Media/HaishinKit/Srt/SrtStreamOfficial.swift:3",
+    "Moblin/Various/Media.swift:153",
+    "Moblin/Various/Media.swift:159"
+   ]
+  },
+  {
+   "program": "eerimoq_moblin",
+   "role": "receiver",
+   "library": "eerimoq, as a binary file",
+   "settings": "SRTO_SRTLAPATCHES, SRTO_LOSSMAXTTL 30",
+   "lines": [
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:127",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:49",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:51",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:52",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:107",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:115"
+   ]
+  },
+  {
+   "program": "openstreambox_moblin",
+   "role": "both",
+   "library": "like Moblin",
+   "settings": "like Moblin",
+   "lines": [
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:127",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:49",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:51",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:52",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:107",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:115",
+    "Moblin/Various/Media.swift:153",
+    "Moblin/Various/Media.swift:159"
+   ]
+  },
+  {
+   "program": "mesmerize08_NexusIRL",
+   "role": "sender",
+   "library": "its own Kotlin code, after Moblin",
+   "settings": "",
+   "lines": [
+    "docs/PORTING.md:36",
+    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtSender.kt:39",
+    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtSender.kt:55"
+   ]
+  },
+  {
+   "program": "0rb1ta_Brix",
+   "role": "sender",
+   "library": "its own Kotlin code",
+   "settings": "",
+   "lines": [
+    "bonding/src/main/kotlin/app/brix/bonding/SrtSender.kt:30"
+   ]
+  },
+  {
+   "program": "swaedev_swae",
+   "role": "sender",
+   "library": "SRT 1.5.3 as a binary file (default), or its own Swift code (\"New SRT\")",
+   "settings": "",
+   "lines": [
+    "swae/Media/HaishinKit/Vendor/SRT/libsrt.xcframework/ios-arm64/Headers/version.h:29",
+    "swae/Various/Media.swift:134",
+    "swae/Various/Media.swift:135",
+    "swae/Various/Media.swift:139",
+    "swae/Various/Media.swift:1044",
+    "swae/Various/Media.swift:1056",
+    "swae/Views/StreamCamera/Settings/Debug/DebugSettingsView.swift:118"
+   ]
+  },
+  {
+   "program": "swaedev_swae",
+   "role": "receiver",
+   "library": "SRT 1.5.3 as a binary file",
+   "settings": "SRTO_SRTLAPATCHES, SRTO_LOSSMAXTTL 30",
+   "lines": [
+    "swae/Media/HaishinKit/Vendor/SRT/Includes/srt.h:249",
+    "swae/Media/HaishinKit/Vendor/SRT/libsrt.xcframework/ios-arm64/Headers/version.h:29",
+    "swae/Media/Srtla/Server/SrtServer.swift:40",
+    "swae/Media/Srtla/Server/SrtServer.swift:43",
+    "swae/Media/Srtla/Server/SrtServer.swift:87",
+    "swae/Media/Srtla/Server/SrtServer.swift:95"
+   ]
+  },
+  {
+   "program": "AnnabelleChimpton_fullbars",
+   "role": "sender",
+   "library": "RootEncoder 2.8.2",
+   "settings": "",
+   "lines": [
+    "android/engine/build.gradle.kts:27",
+    "android/gradle/libs.versions.toml:7"
+   ]
+  },
+  {
+   "program": "saeedkolivand_meta-stream",
+   "role": "sender",
+   "library": "RootEncoder 2.8.1 (Android), HaishinKit 2.3.0 or later (iOS)",
+   "settings": "",
+   "lines": [
+    "Packages/MetaStreamKit/Package.swift:41",
+    "android/gradle/libs.versions.toml:9",
+    "android/gradle/libs.versions.toml:33"
+   ]
+  },
+  {
+   "program": "i30mb1_Bondcast",
+   "role": "sender",
+   "library": "SrtDroid 1.10.1",
+   "settings": "",
+   "lines": [
+    "build-logic/gradle/libs.versions.toml:10",
+    "build-logic/gradle/libs.versions.toml:11"
+   ]
+  },
+  {
+   "program": "ARV-Live_gst-plugin-srtla",
+   "role": "sender",
+   "library": "the SRT library of the installed GStreamer",
+   "settings": "",
+   "lines": [
+    "src/imp.rs:93",
+    "src/imp.rs:318"
+   ]
+  },
+  {
+   "program": "matiaspl_srtla-output-plugin",
+   "role": "sender",
+   "library": "irlserver, SRT 1.5.6, with its own way to send packets",
+   "settings": "SRTO_SRTLAPATCHES not set",
+   "lines": [
+    "plugin/srt-session.cpp:305",
+    "third_party/irlserver-srt/CMakeLists.txt:11",
+    "third_party/irlserver-srt/srtcore/srt.h:269",
+    "third_party/irlserver-srt/srtcore/srt.h:792"
+   ]
+  },
+  {
+   "program": "enhanced-irl_eirl-encoder",
+   "role": "sender",
+   "library": "Haivision",
+   "settings": "",
+   "lines": [
+    "build/srt.sh:23",
+    "build/srt.sh:24"
+   ]
+  },
+  {
+   "program": "dimadesu_LifeStreamer",
+   "role": "sender",
+   "library": "a StreamPack fork with SrtDroid, version not visible",
+   "settings": "",
+   "lines": [
+    ".gitmodules:3",
+    "app/build.gradle.kts:90",
+    "settings.gradle.kts:37"
+   ]
+  },
+  {
+   "program": "OpenIRL_srt",
+   "role": "receiver",
+   "library": "OpenIRL, the same library",
+   "settings": "SRTO_SRTLA",
+   "lines": [
+    "srtcore/api.cpp:3487",
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "program": "OpenIRL_openirl-relay",
+   "role": "receiver",
+   "library": "OpenIRL 1.5.7, as a Git submodule",
+   "settings": "SRTO_SRTLA",
+   "lines": [
+    ".gitmodules:1",
+    ".gitmodules:2",
+    ".gitmodules:3",
+    "CMakeLists.txt:72",
+    "src/protocols/srt/srt_common.cpp:77",
+    "srt@9be77b5f2e074e7c05f9a068e4068ea8e22913b3"
+   ]
+  },
+  {
+   "program": "AlexanderWagnerDev_openirl-srt",
+   "role": "receiver",
+   "library": "openirl-srt, the same library",
+   "settings": "SRTO_SRTLA",
+   "lines": [
+    "srtcore/srt.h:243"
+   ]
+  },
+  {
+   "program": "e04_go-irl",
+   "role": "receiver",
+   "library": "gosrt 0.9.0",
+   "settings": "",
+   "lines": [
+    "go.mod:10",
+    "srt.go:325",
+    "srt.go:326"
+   ]
+  },
+  {
+   "program": "thejoeejoee_mediamtx",
+   "role": "receiver",
+   "library": "gosrt 0.13.0",
+   "settings": "",
+   "lines": [
+    "go.mod:17",
+    "internal/servers/srt/server.go:121",
+    "internal/servers/srt/server.go:122"
+   ]
+  },
+  {
+   "program": "rainmanjam_polyemesis",
+   "role": "receiver",
+   "library": "gosrt 0.13.0",
+   "settings": "",
+   "lines": [
+    "go.mod:9",
+    "internal/srtserver/srtserver.go:574"
+   ]
+  },
+  {
+   "program": "majklovec_obs-srtla-input-plugin",
+   "role": "receiver",
+   "library": "Haivision (Linux, macOS), the SRT library of OBS (Windows)",
+   "settings": "SRTO_LOSSMAXTTL 40",
+   "lines": [
+    "CMakeLists.txt:36",
+    "CMakeLists.txt:180",
+    "CMakeLists.txt:197",
+    "src/srtla-source.cpp:54",
+    "src/srtla-source.cpp:562"
+   ]
+  }
+ ]
+}

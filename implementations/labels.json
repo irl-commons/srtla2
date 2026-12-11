@@ -1,0 +1,613 @@
+{
+  "tests": {
+    "repository": "https://github.com/irl-commons/srtla2-tests",
+    "commit": "fa4cc30dcb47012a8575c08c525cf9280eac4277",
+    "spec": "1a7c77b74a497a0cb474c92d4fe9e42a586a31be80d230aa0d3e855bf5fdfc06"
+  },
+  "results_sha256": "1f080da631772fc7fc6a840085336aa4d7a8ceaad5ccce2664b1bcd219390dac",
+  "labels": [
+    {
+      "program": "ARV-Live_gst-plugin-srtla",
+      "role": "sender",
+      "rule": "REG-06",
+      "label": "not exercised"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "rule": "REG-02",
+      "label": "not exercised",
+      "exits_after_seconds": 23.018
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "rule": "REG-12",
+      "label": "not exercised",
+      "exits_after_seconds": 23.015
+    },
+    {
+      "program": "BELABOX_srtla",
+      "role": "sender",
+      "rule": "REG-18",
+      "label": "not exercised",
+      "exits_after_seconds": 22.63
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "CERALIVE_srtla",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "CERALIVE_srtla-send-rs",
+      "role": "sender",
+      "rule": "REG-06",
+      "label": "not exercised"
+    },
+    {
+      "program": "OpenIRL_openirl-relay",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "OpenIRL_srtla",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "rule": "KA-02",
+      "label": "not observable"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "e04_go-irl",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "e04_go-srtla",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "rule": "KA-02",
+      "label": "not observable"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "irlserver_srtla",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "irlserver_srtla_send",
+      "role": "sender",
+      "rule": "REG-06",
+      "label": "not exercised"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "mesmerize08_NexusIRL",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "openstreambox_srtla-send-rs_osb2",
+      "role": "sender",
+      "rule": "REG-06",
+      "label": "not exercised"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "rainmanjam_polyemesis",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "thejoeejoee_mediamtx",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "rule": "TMO-01",
+      "label": "not observable"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "receiver",
+      "rule": "TMO-05",
+      "label": "not observable"
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "rule": "REG-02",
+      "label": "not exercised",
+      "exits_after_seconds": 22.813
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "rule": "REG-12",
+      "label": "not exercised",
+      "exits_after_seconds": 22.811
+    },
+    {
+      "program": "voila-voila-dev_freewheel",
+      "role": "sender",
+      "rule": "REG-18",
+      "label": "not exercised",
+      "exits_after_seconds": 22.629
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "ACK-01",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "ACK-05",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "ACK-06",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "ACK-07",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "FMT-05",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "FMT-06",
+      "label": "blocked",
+      "blocked_by": [
+        "ACK-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "FMT-07",
+      "label": "blocked",
+      "blocked_by": [
+        "KA-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "KA-03",
+      "label": "blocked",
+      "blocked_by": [
+        "KA-02"
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": []
+        }
+      ]
+    },
+    {
+      "program": "yannismate_srtla-rs",
+      "role": "receiver",
+      "rule": "TMO-07",
+      "label": "blocked",
+      "blocked_by": [
+        "KA-02"
+      ]
+    }
+  ]
+}

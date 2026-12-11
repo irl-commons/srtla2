@@ -1,0 +1,3 @@
+th a[href^="../#"] {
+  white-space: nowrap;
+}

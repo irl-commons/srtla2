@@ -1,0 +1,4 @@
+{
+  "extends": ["html-validate:standard"],
+  "rules": { "valid-id": ["error", { "relaxed": true }] }
+}

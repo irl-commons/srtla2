@@ -1,0 +1,1086 @@
+[
+ {
+  "rule": "ACK-02",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "the first two bytes of the ACK are 00 00 and the type is at byte 2, so no packet with type 0x9100 is sent",
+  "lines": [
+   "src/net/packets.rs:102",
+   "src/net/receiver.rs:271"
+  ]
+ },
+ {
+  "rule": "ACK-04",
+  "program": "0rb1ta_Brix",
+  "role": "sender",
+  "text": "registers a link again when more than 3 s and more than 10000 bytes sent have passed since the last ACK for one of its packets. Eight packets of 1332 bytes are enough",
+  "lines": [
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:696",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:708",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1111",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1115"
+  ]
+ },
+ {
+  "rule": "ACK-07",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "each datagram is handled in its own task, so the order of the entries can differ from the order of arrival",
+  "lines": [
+   "src/bin/srtla_rec.rs:9",
+   "src/net/receiver.rs:19",
+   "src/net/receiver.rs:133",
+   "src/net/receiver.rs:270"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "BELABOX_srtla",
+  "role": "sender",
+  "text": "sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 s, without a check for REG3",
+  "lines": [
+   "srtla_send.c:202",
+   "srtla_send.c:381"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "irlserver_srtla",
+  "role": "sender",
+  "text": "sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 s, without a check for REG3",
+  "lines": [
+   "src/sender.cpp:194",
+   "src/sender.cpp:378"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "voila-voila-dev_freewheel",
+  "role": "sender",
+  "text": "sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 to 5 s, without a check for REG3. The range is there because freewheel counts time in whole seconds",
+  "lines": [
+   "crates/bonding-sender/src/srtla/link_activity.rs:24",
+   "crates/bonding-sender/src/srtla/sender.rs:189",
+   "crates/bonding-sender/src/srtla/sender.rs:296"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:1222",
+   "src/sender/packet_handler.rs:401",
+   "src/sender/packet_handler.rs:551"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "CERALIVE_srtla-send-rs",
+  "role": "sender",
+  "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:26",
+   "crates/srtla-core/src/connection/mod.rs:1222",
+   "crates/srtla-core/src/connection/mod.rs:1229",
+   "src/sender/mod.rs:573",
+   "src/sender/packet_handler.rs:401",
+   "src/sender/packet_handler.rs:419",
+   "src/sender/packet_handler.rs:551"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 s, without a check for REG3",
+  "lines": [
+   "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:139",
+   "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:198"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "saeedkolivand_meta-stream",
+  "role": "sender",
+  "text": "sends on a link that received a datagram other than REG2, REG_NGP, REG_ERR and REG_NAK in the last 4 s, without a check for REG3",
+  "lines": [
+   "Packages/MetaStreamKit/Sources/Engine/Uplink/Srtla.swift:224",
+   "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:210",
+   "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:266"
+  ]
+ },
+ {
+  "rule": "DATA-01",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:25",
+   "crates/srtla-core/src/connection/mod.rs:1342",
+   "crates/srtla-core/src/connection/mod.rs:1350",
+   "src/sender/mod.rs:480",
+   "src/sender/packet_handler.rs:296",
+   "src/sender/packet_handler.rs:332"
+  ]
+ },
+ {
+  "rule": "DATA-02",
+  "program": "irlserver_srtla",
+  "role": "receiver",
+  "text": "two different SRT NAK packets count as the same if a hash of the first bytes after the SRT header, at most 128, is the same, so the second one can be dropped",
+  "lines": [
+   "src/protocol/srtla_handler.cpp:44",
+   "src/protocol/srtla_handler.cpp:157",
+   "src/utils/nak_dedup.h:23",
+   "src/utils/nak_dedup.h:24"
+  ]
+ },
+ {
+  "rule": "DATA-02",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "collects SRT data packets and passes them on when a data packet arrives more than 25 ms after it last passed packets on. Nothing else starts this, so the last packets can stay in the program",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:69",
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:77",
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:218",
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:220"
+  ]
+ },
+ {
+  "rule": "DATA-02",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "collects SRT data packets and passes them on when a data packet arrives more than 25 ms after it last passed packets on. Nothing else starts this, so the last packets can stay in the program",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:258",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:267",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:329",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:331"
+  ]
+ },
+ {
+  "rule": "DATA-04",
+  "program": "eerimoq_moblin",
+  "role": "sender",
+  "text": "in the mode \"Experimental\", which is off by default, drops an SRT ACK packet that is not newer than the last one",
+  "lines": [
+   "Moblin/Media/Srtla/Client/LocalListener.swift:35",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:506",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:510",
+   "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift:7",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:487"
+  ]
+ },
+ {
+  "rule": "DATA-04",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "while the SRT caller is in its handshake, drops SRT control packets from the receiver except handshake and shutdown",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:290",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:828",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:829",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:834"
+  ]
+ },
+ {
+  "rule": "DATA-06",
+  "program": "irlserver_srtla",
+  "role": "receiver",
+  "text": "if a datagram of fewer than 32 bytes goes to a single link, pads it with zero bytes to 32 bytes",
+  "lines": [
+   "src/protocol/pad_sendto.h:8",
+   "src/protocol/pad_sendto.h:10",
+   "src/protocol/pad_sendto.h:11",
+   "src/protocol/srt_handler.cpp:159"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "BELABOX_srtla",
+  "role": "sender",
+  "text": "passes REG_ERR to the SRT caller",
+  "lines": [
+   "srtla_send.c:423",
+   "srtla_send.c:430"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "irlserver_srtla",
+  "role": "sender",
+  "text": "passes REG_ERR to the SRT caller",
+  "lines": [
+   "src/sender.cpp:420",
+   "src/sender.cpp:428"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "voila-voila-dev_freewheel",
+  "role": "sender",
+  "text": "passes REG_ERR to the SRT caller",
+  "lines": [
+   "crates/bonding-sender/src/srtla/sender.rs:217"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:230",
+   "crates/srtla-core/src/registration/mod.rs:234",
+   "src/sender/uplink_recv.rs:161"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "CERALIVE_srtla-send-rs",
+  "role": "sender",
+  "text": "passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:267",
+   "crates/srtla-core/src/registration/mod.rs:269",
+   "crates/srtla-core/src/registration/mod.rs:271",
+   "src/sender/uplink_recv.rs:68",
+   "src/sender/uplink_recv.rs:161"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "ARV-Live_gst-plugin-srtla",
+  "role": "sender",
+  "text": "passes a REG2 of fewer than 258 bytes to the SRT caller",
+  "lines": [
+   "src/srtla.rs:442",
+   "src/srtla.rs:476",
+   "src/srtla.rs:517"
+  ]
+ },
+ {
+  "rule": "DATA-07",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:223",
+   "crates/srtla-core/src/registration/mod.rs:228",
+   "src/sender/packet_handler.rs:138",
+   "src/sender/uplink_recv.rs:45",
+   "src/sender/uplink_recv.rs:158"
+  ]
+ },
+ {
+  "rule": "ERR-02",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "on a registered link, passes SRT data datagrams of 4 to 15 bytes and SRT control datagrams of 2 to 15 bytes to the SRT endpoint",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:77",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:110",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:125",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:131"
+  ]
+ },
+ {
+  "rule": "ERR-02",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "on a registered link, passes SRT data datagrams of 4 to 15 bytes and SRT control datagrams of 2 to 15 bytes to the SRT endpoint",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:387",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:395",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:404",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:411"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:354",
+   "src/sender/housekeeping.rs:105",
+   "src/sender/housekeeping.rs:151",
+   "src/sender/mod.rs:74"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "CERALIVE_srtla-send-rs",
+  "role": "sender",
+  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:389",
+   "crates/srtla-core/src/registration/mod.rs:391",
+   "src/sender/housekeeping.rs:81",
+   "src/sender/housekeeping.rs:116",
+   "src/sender/housekeeping.rs:155",
+   "src/sender/housekeeping.rs:265",
+   "src/sender/mod.rs:91"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "repeats REG2 every 500 ms",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:33",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:440",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:442",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:35"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:328",
+   "crates/srtla-core/src/registration/mod.rs:330",
+   "src/sender/housekeeping.rs:123",
+   "src/sender/housekeeping.rs:181",
+   "src/sender/housekeeping.rs:247"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "matiaspl_srtla-output-plugin",
+  "role": "sender",
+  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
+  "lines": [
+   "third_party/srtla_send/crates/srtla-core/src/registration/mod.rs:271",
+   "third_party/srtla_send/crates/srtla-core/src/registration/mod.rs:272",
+   "third_party/srtla_send/crates/srtla-core/src/registration/mod.rs:327",
+   "third_party/srtla_send/crates/srtla-core/src/registration/mod.rs:329",
+   "third_party/srtla_send/src/sender/housekeeping.rs:87",
+   "third_party/srtla_send/src/sender/housekeeping.rs:106",
+   "third_party/srtla_send/src/sender/housekeeping.rs:107",
+   "third_party/srtla_send/src/sender/housekeeping.rs:108",
+   "third_party/srtla_send/src/sender/housekeeping.rs:162",
+   "third_party/srtla_send/src/sender/housekeeping.rs:172",
+   "third_party/srtla_send/src/sender/housekeeping.rs:173",
+   "third_party/srtla_send/src/sender/housekeeping.rs:174",
+   "third_party/srtla_send/src/sender/housekeeping.rs:175"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "openstreambox_srtla-send-rs_probation",
+  "role": "sender",
+  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:328",
+   "crates/srtla-core/src/registration/mod.rs:330",
+   "src/sender/housekeeping.rs:123",
+   "src/sender/housekeeping.rs:127",
+   "src/sender/housekeeping.rs:162",
+   "src/sender/housekeeping.rs:181",
+   "src/sender/housekeeping.rs:237",
+   "src/sender/housekeeping.rs:247"
+  ]
+ },
+ {
+  "rule": "EXT-03",
+  "program": "eerimoq_moblin",
+  "role": "sender",
+  "text": "uses all zero bytes as a time, and treats a later time as 0 ms",
+  "lines": [
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:382",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:400",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:401",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:405"
+  ]
+ },
+ {
+  "rule": "EXT-03",
+  "program": "mesmerize08_NexusIRL",
+  "role": "sender",
+  "text": "uses all zero bytes as a time, and treats a later time as 0 ms",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:307",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:318",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:319",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:326"
+  ]
+ },
+ {
+  "rule": "EXT-03",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "uses a time of 0 in the first 60 s after its start",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:391",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:392",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:36",
+   "srtla-kt/src/main/kotlin/srtlakt/protocol/Protocol.kt:243"
+  ]
+ },
+ {
+  "rule": "EXT-03",
+  "program": "0rb1ta_Brix",
+  "role": "sender",
+  "text": "uses a time of 0, or one later than its clock after a new registration, if it is among the last four that it sent",
+  "lines": [
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:676",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:987",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:995",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1035"
+  ]
+ },
+ {
+  "rule": "FMT-03",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "in the first 60 s after its start, accepts a KEEPALIVE of 2 bytes that is padded to 32 bytes as proof that the link works, but not one without padding",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:390",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:394",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:429",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:36"
+  ]
+ },
+ {
+  "rule": "FMT-08",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "on a registered link, answers a REG2 of any length from 2 bytes with REG3",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:102",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:103",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:117",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:120"
+  ]
+ },
+ {
+  "rule": "FMT-08",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "on a registered link, answers a REG2 of any length from 2 bytes with REG3",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:153",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:154",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:182",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:409"
+  ]
+ },
+ {
+  "rule": "KA-01",
+  "program": "ARV-Live_gst-plugin-srtla",
+  "role": "sender",
+  "text": "after REG_ERR on any link, its timer sends nothing on all links for 5 s",
+  "lines": [
+   "src/srtla.rs:38",
+   "src/srtla.rs:41",
+   "src/srtla.rs:539",
+   "src/srtla.rs:614"
+  ]
+ },
+ {
+  "rule": "KA-02",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "answers only a KEEPALIVE of 2 bytes. It drops one of 10 bytes and passes those of 32 and 38 bytes to the SRT endpoint",
+  "lines": [
+   "src/net/packets.rs:7",
+   "src/net/packets.rs:60",
+   "src/net/packets.rs:66"
+  ]
+ },
+ {
+  "rule": "KA-03",
+  "program": "thejoeejoee_mediamtx",
+  "role": "receiver",
+  "text": "the answer is always a new packet of 2 bytes",
+  "lines": [
+   "internal/servers/srtla/server.go:388",
+   "internal/servers/srtla/server.go:727",
+   "internal/servers/srtla/server.go:728"
+  ]
+ },
+ {
+  "rule": "KA-06",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "accepts an answer as proof that the link works only if its time stamp is less than 60 s old. A 2-byte answer does not count",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:390",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:394",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:429"
+  ]
+ },
+ {
+  "rule": "REG-02",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "does not compare the Sender ID. While it waits for a REG2 on the link of its REG1, it accepts a REG2 with any Sender ID there",
+  "lines": [
+   "crates/srtla-core/src/registration/mod.rs:318",
+   "crates/srtla-core/src/registration/mod.rs:321",
+   "crates/srtla-core/src/registration/mod.rs:323"
+  ]
+ },
+ {
+  "rule": "REG-04",
+  "program": "mesmerize08_NexusIRL",
+  "role": "sender",
+  "text": "uses a random source that is not cryptographic",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:183",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:197"
+  ]
+ },
+ {
+  "rule": "REG-04",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "uses a random source that is not cryptographic",
+  "lines": [
+   "feature/bonding/domain/src/main/kotlin/n7/srtla/protocol/GroupId.kt:7",
+   "feature/bonding/impl/src/main/kotlin/n7/bondcast/bonding/SrtlaClientImpl.kt:28"
+  ]
+ },
+ {
+  "rule": "REG-04",
+  "program": "saeedkolivand_meta-stream",
+  "role": "sender",
+  "text": "on Android, uses a random source that is not cryptographic",
+  "lines": [
+   "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:21",
+   "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:49"
+  ]
+ },
+ {
+  "rule": "REG-06",
+  "program": "eerimoq_moblin",
+  "role": "sender",
+  "text": "does so only at the start. Later it ignores REG_NGP",
+  "lines": [
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:374",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:451",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:454",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:466"
+  ]
+ },
+ {
+  "rule": "REG-06",
+  "program": "mesmerize08_NexusIRL",
+  "role": "sender",
+  "text": "does so only at the start. Later it ignores REG_NGP",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:271",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:311",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:314",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:326"
+  ]
+ },
+ {
+  "rule": "REG-06",
+  "program": "ARV-Live_gst-plugin-srtla",
+  "role": "sender",
+  "text": "sends the next REG1 on its first link",
+  "lines": [
+   "src/srtla.rs:473",
+   "src/srtla.rs:536",
+   "src/srtla.rs:585",
+   "src/srtla.rs:589"
+  ]
+ },
+ {
+  "rule": "REG-06",
+  "program": "0rb1ta_Brix",
+  "role": "sender",
+  "text": "does so only at the start. Later it ignores REG_NGP",
+  "lines": [
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:319",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:322",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:335",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:343"
+  ]
+ },
+ {
+  "rule": "REG-09",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "never sends REG_ERR. On a registered link it ignores the REG1",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:210",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:221",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:104",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:105"
+  ]
+ },
+ {
+  "rule": "REG-09",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "never sends REG_ERR. On a registered link it ignores the REG1",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:166",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:178",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:410"
+  ]
+ },
+ {
+  "rule": "REG-10",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "on a registered link, answers a REG2 for any group with REG3",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:117",
+   "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:120"
+  ]
+ },
+ {
+  "rule": "REG-10",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "on a registered link, answers a REG2 for any group with REG3",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:409"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "eerimoq_moblin",
+  "role": "sender",
+  "text": "after a reconnect, can send datagrams that were waiting before REG2. A link over a Moblink relay stays in use after its timeout until the relay is restarted",
+  "lines": [
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:158",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:285",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:299",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:300",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:362",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:445",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:258",
+   "Moblin/Various/Model/ModelStream.swift:1084"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "mesmerize08_NexusIRL",
+  "role": "sender",
+  "text": "a link over a Moblink relay stays in use after its timeout",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtStream.kt:282",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:150",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:248",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:258",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:296",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:360",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:33",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:235"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "before the first REG3, can use a link in the first 5 s after it was opened without a REG2",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:78",
+   "crates/srtla-core/src/connection/mod.rs:1222",
+   "crates/srtla-core/src/registration/mod.rs:347",
+   "crates/srtla-core/src/registration/mod.rs:354",
+   "src/sender/housekeeping.rs:151",
+   "src/sender/mod.rs:285",
+   "src/sender/packet_handler.rs:419",
+   "src/sender/packet_handler.rs:551"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "CERALIVE_srtla-send-rs",
+  "role": "sender",
+  "text": "before the first REG3, can use a link in the first 5 s after it was opened without a REG2",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:78",
+   "crates/srtla-core/src/connection/mod.rs:1222",
+   "crates/srtla-core/src/registration/mod.rs:384",
+   "crates/srtla-core/src/registration/mod.rs:391",
+   "src/sender/housekeeping.rs:155",
+   "src/sender/mod.rs:573",
+   "src/sender/packet_handler.rs:419",
+   "src/sender/packet_handler.rs:551"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "0rb1ta_Brix",
+  "role": "sender",
+  "text": "can still send a packet that was meant for the link when Brix declared the link dead",
+  "lines": [
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:179",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:238",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:323",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:331",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:431",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:517",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:622",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:724"
+  ]
+ },
+ {
+  "rule": "REG-12",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "before the first REG3, can use a link in the first 5 s after it was opened without a REG2",
+  "lines": [
+   "crates/srtla-core/src/connection/mod.rs:1342",
+   "src/sender/housekeeping.rs:27",
+   "src/sender/packet_handler.rs:296"
+  ]
+ },
+ {
+  "rule": "REG-13",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "uses a random source that is not cryptographic",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:29",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:170"
+  ]
+ },
+ {
+  "rule": "REG-14",
+  "program": "voila-voila-dev_freewheel",
+  "role": "sender",
+  "text": "moves REG1 to another link at the next run of a timer of one second. The timer counts from the start of the program, so a REG1 that came just before it can wait much less than one second",
+  "lines": [
+   "crates/bonding-sender/src/server/event_loop.rs:53",
+   "crates/bonding-sender/src/srtla/limits.rs:19",
+   "crates/bonding-sender/src/srtla/sender.rs:227",
+   "crates/bonding-sender/src/srtla/sender.rs:240",
+   "crates/bonding-sender/src/srtla/sender.rs:324",
+   "crates/bonding-sender/src/srtla/sender.rs:390"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "eerimoq_moblin",
+  "role": "sender",
+  "text": "accepts a REG2 on every link",
+  "lines": [
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:454",
+   "Moblin/Media/Srtla/Client/SrtlaClient.swift:458"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "mesmerize08_NexusIRL",
+  "role": "sender",
+  "text": "accepts a REG2 on every link",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:310",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:318"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "ARV-Live_gst-plugin-srtla",
+  "role": "sender",
+  "text": "accepts a REG2 on every link",
+  "lines": [
+   "src/srtla.rs:25",
+   "src/srtla.rs:443",
+   "src/srtla.rs:531"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "AnnabelleChimpton_fullbars",
+  "role": "sender",
+  "text": "accepts a REG2 on every link on which it sent REG1 in this round",
+  "lines": [
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:205",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:742"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "0rb1ta_Brix",
+  "role": "sender",
+  "text": "accepts a REG2 on every link",
+  "lines": [
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:324",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:327",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:333",
+   "bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt:334"
+  ]
+ },
+ {
+  "rule": "SEC-02",
+  "program": "thejoeejoee_mediamtx",
+  "role": "receiver",
+  "text": "uses a hash table for the group ID, without a promise of constant time",
+  "lines": [
+   "internal/servers/srtla/server.go:104",
+   "internal/servers/srtla/server.go:310"
+  ]
+ },
+ {
+  "rule": "SEC-02",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "uses a hash table for the group ID, without a promise of constant time",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:22",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:231"
+  ]
+ },
+ {
+  "rule": "SEC-02",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "uses a hash table for the group ID, without a promise of constant time",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:50",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:185"
+  ]
+ },
+ {
+  "rule": "SEC-02",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "uses a hash table for the group ID, without a promise of constant time",
+  "lines": [
+   "src/net/receiver.rs:177",
+   "src/net/receiver.rs:379"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "BELABOX_srtla",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "srtla_send.c:334",
+   "srtla_send.c:528"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "irlserver_srtla",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "src/sender.cpp:328",
+   "src/sender.cpp:526"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "src/sender/uplink.rs:66"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "CERALIVE_srtla-send-rs",
+  "role": "sender",
+  "text": "does not check the source address of a datagram, except while it moves a link to a new socket",
+  "lines": [
+   "src/sender/handoff.rs:77",
+   "src/sender/handoff.rs:97",
+   "src/sender/uplink.rs:131"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "ARV-Live_gst-plugin-srtla",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "src/srtla.rs:278",
+   "src/srtla.rs:435",
+   "src/srtla.rs:437"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "openstreambox_srtla-send-rs_osb2",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "src/sender/uplink.rs:124"
+  ]
+ },
+ {
+  "rule": "SEC-04",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "has no limit on the number of groups",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:22",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:217",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:220",
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:8"
+  ]
+ },
+ {
+  "rule": "SEC-04",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "has no limit on the number of groups",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:34",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:70",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:175"
+  ]
+ },
+ {
+  "rule": "SEC-04",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "has no limit on the number of groups",
+  "lines": [
+   "src/net/receiver.rs:53",
+   "src/net/receiver.rs:86",
+   "src/net/receiver.rs:96",
+   "src/net/receiver.rs:166"
+  ]
+ },
+ {
+  "rule": "SEC-05",
+  "program": "eerimoq_moblin",
+  "role": "receiver",
+  "text": "has no limit on the number of links",
+  "lines": [
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:63",
+   "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:143"
+  ]
+ },
+ {
+  "rule": "SEC-05",
+  "program": "mesmerize08_NexusIRL",
+  "role": "receiver",
+  "text": "has no limit on the number of links",
+  "lines": [
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:252",
+   "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:291"
+  ]
+ },
+ {
+  "rule": "SEC-05",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "has no limit on the number of links",
+  "lines": [
+   "src/net/receiver.rs:31",
+   "src/net/receiver.rs:216"
+  ]
+ },
+ {
+  "rule": "TMO-01",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "a KEEPALIVE of 10 bytes does not count as activity. Links are checked every 5 s and removed after 10 s or more",
+  "lines": [
+   "src/net/packets.rs:60",
+   "src/net/packets.rs:66",
+   "src/net/packets.rs:74",
+   "src/net/receiver.rs:86",
+   "src/net/receiver.rs:96"
+  ]
+ },
+ {
+  "rule": "TMO-03",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "a KEEPALIVE of 10 bytes does not count as activity, so a group whose links send nothing else is removed. Links are checked every 5 s and removed after 10 s or more, and the group is removed together with its last link",
+  "lines": [
+   "src/net/packets.rs:60",
+   "src/net/packets.rs:66",
+   "src/net/receiver.rs:86",
+   "src/net/receiver.rs:96",
+   "src/net/receiver.rs:103"
+  ]
+ },
+ {
+  "rule": "TMO-05",
+  "program": "OpenIRL_srtla",
+  "role": "receiver",
+  "text": "removes a link after more than 4 s of silence. Links are checked every 3 s",
+  "lines": [
+   "src/core/config.h:30",
+   "src/core/config.h:32",
+   "src/core/conn.cpp:306"
+  ]
+ },
+ {
+  "rule": "TMO-05",
+  "program": "e04_go-srtla",
+  "role": "receiver",
+  "text": "removes a link after 4 s of silence or more. Links are checked every 3 s",
+  "lines": [
+   "main.go:44",
+   "main.go:46",
+   "main.go:419"
+  ]
+ },
+ {
+  "rule": "TMO-05",
+  "program": "yannismate_srtla-rs",
+  "role": "receiver",
+  "text": "a KEEPALIVE of 10 bytes does not count as activity. Links are checked every 5 s and removed after 10 s or more",
+  "lines": [
+   "src/net/packets.rs:60",
+   "src/net/packets.rs:66",
+   "src/net/packets.rs:74",
+   "src/net/receiver.rs:86",
+   "src/net/receiver.rs:96"
+  ]
+ },
+ {
+  "rule": "TMO-06",
+  "program": "irlserver_srtla",
+  "role": "receiver",
+  "text": "removes a group without links when it is more than 5 s old and has not had SRT traffic",
+  "lines": [
+   "src/connection/connection_registry.cpp:176",
+   "src/receiver_config.h:22",
+   "src/receiver_config.h:27"
+  ]
+ },
+ {
+  "rule": "TMO-06",
+  "program": "OpenIRL_srtla",
+  "role": "receiver",
+  "text": "removes a group without links when it is more than 4 s old",
+  "lines": [
+   "src/core/config.h:31",
+   "src/core/registry.cpp:274"
+  ]
+ },
+ {
+  "rule": "TMO-06",
+  "program": "OpenIRL_srt",
+  "role": "receiver",
+  "text": "removes a group without links and without an SRT connection when it is more than 4 s old",
+  "lines": [
+   "srtcore/srtla_rec.cpp:741",
+   "srtcore/srtla_rec.cpp:853"
+  ]
+ },
+ {
+  "rule": "TMO-06",
+  "program": "e04_go-srtla",
+  "role": "receiver",
+  "text": "removes a group without links when it is more than 4 s old",
+  "lines": [
+   "main.go:45",
+   "main.go:430"
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": ["**", "!build", "!implementations", "!registry", "!site", "!vectors", "!package-lock.json", "!**/*.md"]
+  },
+  "formatter": { "indentStyle": "space", "lineWidth": 120 },
+  "css": { "formatter": { "enabled": false } }
+}

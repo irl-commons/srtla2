@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>SRT Link Aggregation (SRTLA) Version 2</title>
+<meta name="description" content="SRT Link Aggregation version 2 (SRTLA2) carries one Secure Reliable Transport (SRT) session over several User Datagram Protocol (UDP) paths at the same time. A sender splits the SRT datagrams over its links. A receiver collects them and passes them to an ordinary SRT endpoint. This document describes the packets, and the rules that senders and receivers need to follow to work together.">
+<link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://srtla2.irlcommons.org/">
+<link rel="alternate" type="text/markdown" href="index.html.md" title="Markdown">
+<link rel="alternate" type="text/plain" href="draft-pjeweb-srtla2.txt" title="Plain text">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="author" content="Paul Golmann (pjeweb)">
+</head>
+<body>
+<a class="skip" href="#section-1">Skip to the introduction</a>
+<main>
+  <header>
+    <h1>SRT Link Aggregation (SRTLA) Version 2</h1>
+    <dl>
+      <dt>Document</dt><dd>draft-pjeweb-srtla2, individual draft</dd>
+      <dt>Draft of</dt><dd><time datetime="2026-12-05">5 December 2026</time></dd>
+      <dt>Author</dt><dd>P. Golmann, IRL Commons</dd>
+    </dl>
+  </header>
+  <section id="section-abstract">
+    <h2 id="abstract">Abstract</h2>
+    <p id="section-abstract-1">SRT Link Aggregation version 2 (SRTLA2) carries one Secure Reliable Transport (SRT) session over several User Datagram Protocol (UDP) paths at the same time. A sender splits the SRT datagrams over its links. A receiver collects them and passes them to an ordinary SRT endpoint. This document describes the packets, and the rules that senders and receivers need to follow to work together.</p>
+  </section>
+  <section id="section-note.1">
+    <h2 id="name-status-of-this-document">Status of This Document</h2>
+    <p id="section-note.1-1">This is an individual draft, published for comments by IRL Commons. It is an independent description. SRTLA was created by the BELABOX project [<a href="#BELABOX">BELABOX</a>]. Neither BELABOX nor the author of any other program has written, published or approved this document. It has no formal standing in the IETF or in any other standards body.</p>
+    <p id="section-note.1-2">Comments go to <a href="https://github.com/irl-commons/srtla2/issues">https://github.com/irl-commons/srtla2/issues</a>. The text of this document is licensed under CC BY 4.0. The registry, the test packets and the tools are licensed under the MIT License. The licenses above cover only this document, its data files and its tools. They grant no patent rights, and IRL Commons takes no position on whether third-party patents or other rights apply to implementing or using the protocol described here. Anyone implementing or deploying it is responsible for checking applicable patents and licenses.</p>
+  </section>
+  <nav id="toc" aria-labelledby="name-table-of-contents">
+    <h2 id="name-table-of-contents">Table of Contents</h2>
+    <ol>
+      <li><a href="#name-introduction">1. Introduction</a>
+        <ol>
+          <li><a href="#name-scope">1.1. Scope</a></li>
+          <li><a href="#name-sources">1.2. Sources</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-terminology">2. Terminology</a></li>
+      <li><a href="#name-overview">3. Overview</a></li>
+      <li><a href="#name-packet-formats">4. Packet Formats</a>
+        <ol>
+          <li><a href="#name-classification">4.1. Classification</a></li>
+          <li><a href="#name-reg1">4.2. REG1</a></li>
+          <li><a href="#name-reg2">4.3. REG2</a></li>
+          <li><a href="#name-reg3-reg_err-and-reg_ngp">4.4. REG3, REG_ERR and REG_NGP</a></li>
+          <li><a href="#name-ack">4.5. ACK</a></li>
+          <li><a href="#name-keepalive">4.6. KEEPALIVE</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-registration">5. Registration</a>
+        <ol>
+          <li><a href="#name-creating-a-group">5.1. Creating a group</a></li>
+          <li><a href="#name-probing">5.2. Probing</a></li>
+          <li><a href="#name-receiver-answers">5.3. Receiver answers</a></li>
+          <li><a href="#name-addresses-and-nat">5.4. Addresses and NAT</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-data-transfer">6. Data Transfer</a>
+        <ol>
+          <li><a href="#name-loss-of-the-srt-endpoint">6.1. Loss of the SRT endpoint</a></li>
+          <li><a href="#name-order-of-packets">6.2. Order of packets</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-srtla-ack">7. SRTLA ACK</a></li>
+      <li><a href="#name-keepalive-and-timeouts">8. Keepalive and Timeouts</a>
+        <ol>
+          <li><a href="#name-keepalive-2">8.1. Keepalive</a></li>
+          <li><a href="#name-timers-and-limits">8.2. Timers and limits</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-states">9. States</a>
+        <ol>
+          <li><a href="#name-sender-link">9.1. Sender link</a></li>
+          <li><a href="#name-receiver-group">9.2. Receiver group</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-link-selection">10. Link Selection</a></li>
+      <li><a href="#name-extensions">11. Extensions</a>
+        <ol>
+          <li><a href="#name-keepalive-with-a-time-stamp">11.1. KEEPALIVE with a time stamp</a></li>
+          <li><a href="#name-keepalive-with-link-statist">11.2. KEEPALIVE with link statistics</a></li>
+          <li><a href="#name-keepalive-from-the-receiver">11.3. KEEPALIVE from the receiver</a></li>
+          <li><a href="#name-adding-an-extension">11.4. Adding an extension</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-errors-and-unknown-packets">12. Errors and Unknown Packets</a>
+        <ol>
+          <li><a href="#name-recovery-after-a-lost-group">12.1. Recovery after a lost group</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-operation">13. Operation</a>
+        <ol>
+          <li><a href="#name-start-of-a-receiver">13.1. Start of a receiver</a></li>
+          <li><a href="#name-addresses-and-ports">13.2. Addresses and ports</a></li>
+          <li><a href="#name-uri">13.3. URI</a>
+            <ol>
+              <li><a href="#name-reading-a-uri">13.3.1. Reading a URI</a></li>
+              <li><a href="#name-writing-a-uri">13.3.2. Writing a URI</a></li>
+            </ol>
+          </li>
+          <li><a href="#name-datagram-size">13.4. Datagram size</a></li>
+          <li><a href="#name-nat-and-keepalive">13.5. NAT and KEEPALIVE</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-other-ways-to-use-several-p">14. Other Ways to Use Several Paths</a></li>
+      <li><a href="#name-security-considerations">15. Security Considerations</a>
+        <ol>
+          <li><a href="#name-group-id">15.1. Group ID</a></li>
+          <li><a href="#name-secrets-in-a-uri">15.2. Secrets in a URI</a></li>
+          <li><a href="#name-injected-packets">15.3. Injected packets</a></li>
+          <li><a href="#name-exhaustion">15.4. Exhaustion</a></li>
+          <li><a href="#name-amplification">15.5. Amplification</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-privacy-considerations">16. Privacy Considerations</a></li>
+      <li><a href="#name-iana-considerations">17. IANA Considerations</a></li>
+      <li><a href="#name-references">18. References</a>
+        <ol>
+          <li><a href="#name-normative-references">18.1. Normative References</a></li>
+          <li><a href="#name-informative-references">18.2. Informative References</a></li>
+        </ol>
+      </li>
+      <li><a href="#name-rules-without-an-outside-te">Appendix A. Rules Without an Outside Test</a></li>
+      <li><a href="#name-open-points">Appendix B. Open Points</a></li>
+      <li><a href="#name-test-packets">Appendix C. Test Packets</a></li>
+      <li><a href="#name-rule-index">Appendix D. Rule Index</a></li>
+      <li><a href="#name-authors-address">Author's Address</a></li>
+    </ol>
+    <a class="to-contents" href="#toc">Contents</a>
+  </nav>
+  <section id="section-1">
+    <h2 id="introduction"><a id="name-introduction" href="#section-1">1. Introduction</a></h2>
+    <p id="section-1-1">Secure Reliable Transport (SRT) [<a href="#SRT">SRT</a>] sends media over one path of the User Datagram Protocol (UDP) [<a href="#RFC0768">RFC0768</a>]. Mobile senders often have several paths, such as two cellular modems and a Wi-Fi network, and a single one may not carry the whole stream. SRTLA2 sits between an SRT caller and an SRT listener. A sender can spread the datagrams of one SRT session over the paths it has.</p>
+    <p id="section-1-2">SRTLA2 comes from BELABOX [<a href="#BELABOX">BELABOX</a>] and has been in use for several years. The BELABOX README briefly describes how the sender spreads packets over the links, how links are registered and which errors a receiver can report. It lists a more detailed technical description as a to-do. This document describes what programs need to send, accept and ignore to work together. It adds no new packet types or fields.</p>
+    <section id="section-1.1">
+      <h3 id="scope"><a id="name-scope" href="#section-1.1">1.1. Scope</a></h3>
+      <p id="section-1.1-1">This document covers the packets on the wire, how links and groups are set up, how data and acknowledgments move, and how a link is declared dead. How a sender chooses a link for a packet is a local matter, so that part is informative.</p>
+    </section>
+    <section id="section-1.2">
+      <h3 id="sources"><a id="name-sources" href="#section-1.2">1.2. Sources</a></h3>
+      <p id="section-1.2-1">The rules come from the source code of separate programs, each read at a fixed commit, from tests against running programs, and from the design of the protocol. A companion page [<a href="#IMPL">IMPL</a>] names the programs, shows how each one behaves, and lists where it differs from this document. Nothing in this document depends on that page.</p>
+    </section>
+  </section>
+  <section id="section-2">
+    <h2 id="terminology"><a id="name-terminology" href="#section-2">2. Terminology</a></h2>
+    <p id="section-2-1">The key words "<strong>MUST</strong>", "<strong>MUST NOT</strong>", "<strong>REQUIRED</strong>", "<strong>SHALL</strong>", "<strong>SHALL NOT</strong>", "<strong>SHOULD</strong>", "<strong>SHOULD NOT</strong>", "<strong>RECOMMENDED</strong>", "<strong>NOT RECOMMENDED</strong>", "<strong>MAY</strong>", and "<strong>OPTIONAL</strong>" in this document are to be interpreted as described in BCP 14 [<a href="#RFC2119">RFC2119</a>] [<a href="#RFC8174">RFC8174</a>] when, and only when, they appear in all capitals, as shown here.</p>
+    <dl id="section-2-2">
+      <dt>Sender:</dt>
+      <dd id="section-2-2.2.1">The side with several links. It takes SRT datagrams from a local SRT endpoint.</dd>
+      <dt>Receiver:</dt>
+      <dd id="section-2-2.4.1">The side that collects the links. It exchanges SRT datagrams with an SRT endpoint.</dd>
+      <dt>Link:</dt>
+      <dd id="section-2-2.6.1">One path between a sender and a receiver. The receiver identifies it by the source address it sees.</dd>
+      <dt>Group:</dt>
+      <dd id="section-2-2.8.1">What a receiver keeps under one group ID, with zero or more links. A group normally carries one SRT session.</dd>
+      <dt>Address:</dt>
+      <dd id="section-2-2.10.1">An IP address together with a UDP port, as the receiver of a datagram sees it. "IP address" alone means the address without the port.</dd>
+      <dt>Group ID:</dt>
+      <dd id="section-2-2.12.1">A 256-byte value that names a group. The sender chooses the first 128 bytes and the receiver chooses the last 128.</dd>
+      <dt>Pending group:</dt>
+      <dd id="section-2-2.14.1">A group for which the receiver has not accepted a REG2 yet. A group is pending from the REG1 that creates it until its first REG2 is accepted. This also holds at a receiver that has already registered the address of the REG1.</dd>
+      <dt>Registered:</dt>
+      <dd id="section-2-2.16.1">For a receiver, a link is registered once the receiver has added its address to a group. This happens when the receiver accepts a REG2 on it. A receiver can already do it for the address that a REG1 came from. For a sender, a link is registered once the sender has accepted a REG3 on it. A link that is declared dead or gets a new socket is no longer registered.</dd>
+      <dt>Counted packet:</dt>
+      <dd id="section-2-2.18.1">An SRT data packet that a receiver has accepted on a registered link, see <a href="#sackrules">Section 7</a>.</dd>
+    </dl>
+    <p id="section-2-3">Each rule in this document has a fixed ID in parentheses, such as <a class="rule" href="#REG-01">REG-01</a>. An ID is never used again when its rule is removed. <a href="#rule-index">Appendix D</a> lists all rules. A program needs to follow these rules to work with the others. Not every program does; [<a href="#IMPL">IMPL</a>] lists the differences.</p>
+  </section>
+  <section id="section-3">
+    <h2 id="overview"><a id="name-overview" href="#section-3">3. Overview</a></h2>
+    <figure id="figure-1" tabindex="0">
+      <svg viewBox="7 31 546 114" width="34.125em" height="7.125em" role="img" aria-labelledby="figure-1-title" aria-describedby="section-3-2">
+        <title id="figure-1-title">Figure 1: One SRT session over three links</title>
+        <path fill="none" stroke="currentColor" d="M8 32V144M96 32V144M144 32V144M216 32V144M328 32V144M416 32V144M464 32V144M552 32V144M8 32H96M144 32H216M328 32H416M464 32H552M224 64H320M104 80H136M424 80H456M224 96H320M224 128H320M8 144H96M144 144H216M328 144H416M464 144H552"/>
+        <path fill="currentColor" d="M464 80L452 74.4L452 85.6ZM416 80L428 85.6L428 74.4ZM328 128L316 122.4L316 133.6ZM328 96L316 90.4L316 101.6ZM328 64L316 58.4L316 69.6ZM216 128L228 133.6L228 122.4ZM216 96L228 101.6L228 90.4ZM216 64L228 69.6L228 58.4ZM144 80L132 74.4L132 85.6ZM96 80L108 85.6L108 74.4Z"/>
+        <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+          <text x="268" y="52">link 1</text>
+          <text x="48" y="68">SRT</text>
+          <text x="176" y="68">SRTLA</text>
+          <text x="368" y="68">SRTLA</text>
+          <text x="504" y="68">SRT</text>
+          <text x="52" y="84">caller</text>
+          <text x="180" y="84">sender</text>
+          <text x="268" y="84">link 2</text>
+          <text x="372" y="84">receiver</text>
+          <text x="508" y="84">listener</text>
+          <text x="268" y="116">link 3</text>
+        </g>
+      </svg>
+      <figcaption id="fig-overview"><a id="name-one-srt-session-over-three-" href="#figure-1">Figure 1</a>: One SRT session over three links</figcaption>
+    </figure>
+    <p id="section-3-2">A sender first creates a group on one link, then adds its other links to that group. After that it normally sends each SRT datagram over one link of its choice. The receiver passes the datagrams on unchanged. SRT itself handles ordering, loss and encryption.</p>
+  </section>
+  <section id="section-4">
+    <h2 id="packet-formats"><a id="name-packet-formats" href="#section-4">4. Packet Formats</a></h2>
+    <p id="section-4-1">Each UDP [<a href="#RFC0768">RFC0768</a>] datagram carries exactly one SRT datagram or one SRTLA2 packet. All numbers are in network byte order (big-endian).</p>
+    <section id="section-4.1">
+      <h3 id="classification"><a id="name-classification" href="#section-4.1">4.1. Classification</a></h3>
+      <p id="section-4.1-1">A valid SRT datagram has at least 16 bytes, and a valid SRTLA2 packet has a length from <a href="#tab-types">Table 1</a>. A valid datagram is identified in three steps:</p>
+      <ol id="section-4.1-2">
+        <li id="section-4.1-2.1.1">If the top bit of byte 0 is clear, the datagram is SRT data.</li>
+        <li id="section-4.1-2.2.1">Otherwise bytes 0 and 1 form a 16-bit number. If it is a type in <a href="#tab-types">Table 1</a>, the datagram is an SRTLA2 packet.</li>
+        <li id="section-4.1-2.3.1">Otherwise the datagram is an SRT control packet.</li>
+      </ol>
+      <p id="section-4.1-3">Programs also check the length of a packet, and whether it fits their role and state. <a href="#errors">Section 12</a> covers what they do with other datagrams.</p>
+      <p id="section-4.1-4">On the wire, the SRT control types listed in [<a href="#SRT">SRT</a>] are 0x8000 to 0x8008 and 0xFFFF. None of them is an SRTLA2 type. This document refers to two of them by name: an SRT acknowledgment (SRT ACK) has the type 0x8002, and an SRT negative acknowledgment (SRT NAK) has the type 0x8003. ACK without the word SRT means the SRTLA2 packet.</p>
+      <div class="scroll" role="region" tabindex="0" aria-labelledby="tab-types">
+        <table id="table-1">
+          <caption id="tab-types"><a id="name-srtla2-packet-types" href="#table-1">Table 1</a>: SRTLA2 packet types</caption>
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">Name</th><th scope="col">Direction</th><th scope="col">Length in bytes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0x9000</th><td>KEEPALIVE</td><td>both</td><td>2 or more</td></tr>
+            <tr><th scope="row">0x9100</th><td>ACK</td><td>receiver to sender</td><td>4 + 4 * N</td></tr>
+            <tr><th scope="row">0x9200</th><td>REG1</td><td>sender to receiver</td><td>258</td></tr>
+            <tr><th scope="row">0x9201</th><td>REG2</td><td>both</td><td>258</td></tr>
+            <tr><th scope="row">0x9202</th><td>REG3</td><td>receiver to sender</td><td>2; 32 if padded</td></tr>
+            <tr><th scope="row">0x9210</th><td>REG_ERR</td><td>receiver to sender</td><td>2; 32 if padded</td></tr>
+            <tr><th scope="row">0x9211</th><td>REG_NGP</td><td>receiver to sender</td><td>2; 32 if padded</td></tr>
+            <tr><th scope="row">0x9212</th><td>REG_NAK</td><td>none, reserved</td><td>not defined</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="section-4.1-6">A receiver can pad a REG3, REG_ERR or REG_NGP with zero bytes to 32 bytes, if the packet that it answers is at least 32 bytes long (rule <a class="rule" href="#SEC-07">SEC-07</a>). Some receivers also pad the answer to a KEEPALIVE of 2 or 10 bytes in this way, which goes against rule <a class="rule" href="#SEC-07">SEC-07</a>. [<a href="#IMPL">IMPL</a>] lists which ones. A sender <strong>MUST</strong> treat a REG3, REG_ERR or REG_NGP, or a KEEPALIVE of 2 or 10 bytes, that is padded with zero bytes to 32 bytes the same as the packet without padding, in everything that concerns registration and whether a link is alive (<a class="rule" id="FMT-03" href="#FMT-03">FMT-03</a>). A padded KEEPALIVE of 2 bytes has the same bytes as a padded KEEPALIVE of 10 bytes with a time stamp of zero. For the round-trip time see rule <a class="rule" href="#EXT-03">EXT-03</a>.</p>
+      <p id="section-4.1-7">REG_NAK is reserved. According to the BELABOX README, a receiver sends it to refuse a REG1 permanently, with an optional error text. No receiver is known to send it, and senders disagree on what it means. A receiver <strong>MUST NOT</strong> send REG_NAK (<a class="rule" id="FMT-04" href="#FMT-04">FMT-04</a>).</p>
+    </section>
+    <section id="section-4.2">
+      <h3 id="reg1"><a id="name-reg1" href="#section-4.2">4.2. REG1</a></h3>
+      <figure id="figure-2" tabindex="0">
+        <svg viewBox="7 22 514 203" width="32.125em" height="12.6875em" role="img" aria-labelledby="figure-2-title" aria-describedby="section-4.2-3">
+          <title id="figure-2-title">Figure 2: REG1</title>
+          <path fill="none" stroke="currentColor" d="M8 64V224M264 64V96M264 128V160M264 192V224M520 64V192M8 64H520M8 96H520M8 128H520M8 160H520M8 192H520M8 224H264"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="16" y="36">0</text>
+            <text x="176" y="36">1</text>
+            <text x="336" y="36">2</text>
+            <text x="496" y="36">3</text>
+            <text x="264" y="52" textLength="504">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1</text>
+            <text x="136" y="84">Type = 0x9200</text>
+            <text x="392" y="84">Sender ID bytes 0-1</text>
+            <text x="264" y="116">Sender ID bytes 2-125</text>
+            <text x="136" y="148">Sender ID bytes 126-127</text>
+            <text x="396" y="148">Filler bytes 0-1</text>
+            <text x="268" y="180">Filler bytes 2-125</text>
+            <text x="140" y="212">Filler bytes 126-127</text>
+          </g>
+        </svg>
+        <figcaption id="fig-reg1"><a id="name-reg1-2" href="#figure-2">Figure 2</a>: REG1</figcaption>
+      </figure>
+      <p id="section-4.2-2">REG1 asks the receiver to create a group. A sender <strong>MUST</strong> send REG1 with a length of exactly 258 bytes (<a class="rule" id="REG-01" href="#REG-01">REG-01</a>). A receiver <strong>MUST NOT</strong> create a group for a REG1 that is not 258 bytes long (<a class="rule" id="FMT-01" href="#FMT-01">FMT-01</a>).</p>
+      <dl id="section-4.2-3">
+        <dt>Sender ID:</dt>
+        <dd id="section-4.2-3.2.1">128 bytes chosen by the sender.</dd>
+        <dt>Filler:</dt>
+        <dd id="section-4.2-3.4.1">128 bytes that the receiver replaces.</dd>
+      </dl>
+    </section>
+    <section id="section-4.3">
+      <h3 id="reg2"><a id="name-reg2" href="#section-4.3">4.3. REG2</a></h3>
+      <figure id="figure-3" tabindex="0">
+        <svg viewBox="7 22 514 203" width="32.125em" height="12.6875em" role="img" aria-labelledby="figure-3-title" aria-describedby="section-4.3-2 section-2-2.12.1">
+          <title id="figure-3-title">Figure 3: REG2</title>
+          <path fill="none" stroke="currentColor" d="M8 64V224M264 64V96M264 128V160M264 192V224M520 64V192M8 64H520M8 96H520M8 128H520M8 160H520M8 192H520M8 224H264"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="16" y="36">0</text>
+            <text x="176" y="36">1</text>
+            <text x="336" y="36">2</text>
+            <text x="496" y="36">3</text>
+            <text x="264" y="52" textLength="504">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1</text>
+            <text x="136" y="84">Type = 0x9201</text>
+            <text x="392" y="84">Sender ID bytes 0-1</text>
+            <text x="264" y="116">Sender ID bytes 2-125</text>
+            <text x="136" y="148">Sender ID bytes 126-127</text>
+            <text x="392" y="148">Receiver ID bytes 0-1</text>
+            <text x="264" y="180">Receiver ID bytes 2-125</text>
+            <text x="136" y="212">Receiver ID bytes 126-127</text>
+          </g>
+        </svg>
+        <figcaption id="fig-reg2"><a id="name-reg2-2" href="#figure-3">Figure 3</a>: REG2</figcaption>
+      </figure>
+      <p id="section-4.3-2">REG2 carries the complete group ID. The receiver sends it to answer REG1. The sender sends it to add a link to the group. Its length is exactly 258 bytes. The rules for REG1 and REG2 in <a href="#registration">Section 5</a> concern packets of this length only. A receiver <strong>MUST NOT</strong> register a link for a REG2 with a UDP payload length other than 258 bytes, or answer it with REG3 if the address is not registered (<a class="rule" id="FMT-02" href="#FMT-02">FMT-02</a>). A receiver <strong>SHOULD NOT</strong> send REG3 on a registered link for a REG2 with a UDP payload length other than 258 bytes (<a class="rule" id="FMT-08" href="#FMT-08">FMT-08</a>). This is only a recommendation because no correct sender sends such a REG2. What else a receiver does with a REG1 or REG2 of another length is open.</p>
+    </section>
+    <section id="section-4.4">
+      <h3 id="short"><a id="name-reg3-reg_err-and-reg_ngp" href="#section-4.4">4.4. REG3, REG_ERR and REG_NGP</a></h3>
+      <figure id="figure-4" tabindex="0">
+        <svg viewBox="7 22 258 75" width="16.125em" height="4.6875em" role="img" aria-labelledby="figure-4-title" aria-describedby="section-4.4-2">
+          <title id="figure-4-title">Figure 4: REG3, REG_ERR and REG_NGP</title>
+          <path fill="none" stroke="currentColor" d="M8 64V96M264 64V96M8 64H264M8 96H264"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="16" y="36">0</text>
+            <text x="176" y="36">1</text>
+            <text x="136" y="52" textLength="248">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5</text>
+            <text x="132" y="84">Type</text>
+          </g>
+        </svg>
+        <figcaption id="fig-short"><a id="name-reg3-reg_err-and-reg_ngp-2" href="#figure-4">Figure 4</a>: REG3, REG_ERR and REG_NGP</figcaption>
+      </figure>
+      <p id="section-4.4-2">A receiver sends REG3 (0x9202) to confirm a link, REG_ERR (0x9210) to refuse a request, and REG_NGP (0x9211) when it does not know the group.</p>
+    </section>
+    <section id="section-4.5">
+      <h3 id="ack"><a id="name-ack" href="#section-4.5">4.5. ACK</a></h3>
+      <figure id="figure-5" tabindex="0">
+        <svg viewBox="3 22 522 171" width="32.625em" height="10.6875em" role="img" aria-labelledby="figure-5-title" aria-describedby="section-4.5-2">
+          <title id="figure-5-title">Figure 5: ACK</title>
+          <path fill="none" stroke="currentColor" d="M8 64V128M8 160V192M264 64V96M520 64V128M520 160V192M8 64H520M8 96H520M8 128H520M8 160H520M8 192H520"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="16" y="36">0</text>
+            <text x="176" y="36">1</text>
+            <text x="336" y="36">2</text>
+            <text x="496" y="36">3</text>
+            <text x="264" y="52" textLength="504">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1</text>
+            <text x="136" y="84">Type = 0x9100</text>
+            <text x="388" y="84">Reserved = 0</text>
+            <text x="264" y="116">Sequence Number 1</text>
+            <text x="8" y="148">:</text>
+            <text x="264" y="148">...</text>
+            <text x="520" y="148">:</text>
+            <text x="264" y="180">Sequence Number N</text>
+          </g>
+        </svg>
+        <figcaption id="fig-ack"><a id="name-ack-2" href="#figure-5">Figure 5</a>: ACK</figcaption>
+      </figure>
+      <p id="section-4.5-2">An ACK lists SRT data packets that arrived on the link it is sent on. Each entry is a 31-bit SRT sequence number with the top bit clear. There is no count field: N is the number of 4-byte entries from byte offset 4 on, and is at least 1. Rule <a class="rule" href="#ACK-02">ACK-02</a> limits it to 10. An ACK with 10 entries has 44 bytes.</p>
+      <p id="section-4.5-3">A receiver <strong>MUST</strong> set Reserved in an ACK to zero (<a class="rule" id="FMT-05" href="#FMT-05">FMT-05</a>). A receiver <strong>MUST NOT</strong> add padding to an ACK (<a class="rule" id="FMT-06" href="#FMT-06">FMT-06</a>). Padding would be read as sequence number 0. How a sender reads an ACK whose length is not a multiple of 4 is open.</p>
+    </section>
+    <section id="section-4.6">
+      <h3 id="keepalive"><a id="name-keepalive" href="#section-4.6">4.6. KEEPALIVE</a></h3>
+      <figure id="figure-6" tabindex="0">
+        <svg viewBox="7 22 514 363" width="32.125em" height="22.6875em" role="img" aria-labelledby="figure-6-title" aria-describedby="section-4.6-2 section-4.6-3">
+          <title id="figure-6-title">Figure 6: Extended KEEPALIVE</title>
+          <path fill="none" stroke="currentColor" d="M8 64V384M264 64V96M264 128V384M520 64V352M8 64H520M8 96H520M8 128H520M8 160H520M8 192H520M8 224H520M8 256H520M8 288H520M8 320H520M8 352H520M8 384H264"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="16" y="36">0</text>
+            <text x="176" y="36">1</text>
+            <text x="336" y="36">2</text>
+            <text x="496" y="36">3</text>
+            <text x="264" y="52" textLength="504">0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1</text>
+            <text x="136" y="84">Type = 0x9000</text>
+            <text x="392" y="84">Timestamp bytes 0-1</text>
+            <text x="264" y="116">Timestamp bytes 2-5</text>
+            <text x="136" y="148">Timestamp bytes 6-7</text>
+            <text x="396" y="148">Magic = 0xC01F</text>
+            <text x="140" y="180">Version = 0x0001</text>
+            <text x="392" y="180">Connection ID bytes 0-1</text>
+            <text x="136" y="212">Connection ID bytes 2-3</text>
+            <text x="396" y="212">Window bytes 0-1</text>
+            <text x="140" y="244">Window bytes 2-3</text>
+            <text x="392" y="244">In Flight bytes 0-1</text>
+            <text x="136" y="276">In Flight bytes 2-3</text>
+            <text x="392" y="276">RTT bytes 0-1</text>
+            <text x="136" y="308">RTT bytes 2-3</text>
+            <text x="392" y="308">NAK Count bytes 0-1</text>
+            <text x="136" y="340">NAK Count bytes 2-3</text>
+            <text x="392" y="340">Bitrate bytes 0-1</text>
+            <text x="136" y="372">Bitrate bytes 2-3</text>
+          </g>
+        </svg>
+        <figcaption id="fig-keepalive"><a id="name-extended-keepalive" href="#figure-6">Figure 6</a>: Extended KEEPALIVE</figcaption>
+      </figure>
+      <p id="section-4.6-2">A KEEPALIVE is the type, followed by a payload that can be empty. The payload has no fixed format. A sender can put in it whatever it needs, and a receiver that follows rule <a class="rule" href="#KA-03">KA-03</a> sends it back. Three forms are in use, with the fields below. The bare form has no payload (2 bytes). The timestamp form ends after Timestamp (10 bytes). The extended form is 38 bytes.</p>
+      <dl id="section-4.6-3">
+        <dt>Timestamp:</dt>
+        <dd id="section-4.6-3.2.1">Eight bytes that belong to the sender and come back in the answer. They are normally its clock in milliseconds. A receiver <strong>MUST NOT</strong> act differently because the time stamp differs from its own clock (<a class="rule" id="FMT-07" href="#FMT-07">FMT-07</a>).</dd>
+        <dt>Magic, Version:</dt>
+        <dd id="section-4.6-3.4.1">Mark the extended form.</dd>
+        <dt>Connection ID:</dt>
+        <dd id="section-4.6-3.6.1">Number of the link at the sender.</dd>
+        <dt>Window, In Flight:</dt>
+        <dd id="section-4.6-3.8.1">The sender's window, in thousandths of a packet, and the number of packets sent but not yet acknowledged. Both are signed numbers in two's complement. They are local values of the sender, see <a href="#selection">Section 10</a>.</dd>
+        <dt>RTT:</dt>
+        <dd id="section-4.6-3.10.1">Round-trip time in milliseconds.</dd>
+        <dt>NAK Count:</dt>
+        <dd id="section-4.6-3.12.1">Number of NAKs counted for this link.</dd>
+        <dt>Bitrate:</dt>
+        <dd id="section-4.6-3.14.1">Bytes per second.</dd>
+      </dl>
+      <p id="section-4.6-4">Some receivers answer with a new 2-byte packet, so a sender cannot rely on the time stamp coming back.</p>
+    </section>
+  </section>
+  <section id="section-5">
+    <h2 id="registration"><a id="name-registration" href="#section-5">5. Registration</a></h2>
+    <section id="section-5.1">
+      <h3 id="create"><a id="name-creating-a-group" href="#section-5.1">5.1. Creating a group</a></h3>
+      <figure id="figure-7" tabindex="0">
+        <svg viewBox="3 22 450 363" width="28.125em" height="22.6875em" role="img" aria-labelledby="figure-7-title" aria-describedby="section-5.1-2">
+          <title id="figure-7-title">Figure 7: Creating a group and adding a second link, one possible order</title>
+          <path fill="none" stroke="currentColor" d="M24 48V384M416 48V384M32 80H408M32 112H408M32 144H408M32 208H408M32 256H408M32 288H408M32 336H408M32 368H408"/>
+          <path fill="currentColor" d="M416 336L404 330.4L404 341.6ZM416 256L404 250.4L404 261.6ZM416 144L404 138.4L404 149.6ZM416 80L404 74.4L404 85.6ZM24 368L36 373.6L36 362.4ZM24 288L36 293.6L36 282.4ZM24 208L36 213.6L36 202.4ZM24 112L36 117.6L36 106.4Z"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="28" y="36">Sender</text>
+            <text x="420" y="36">Receiver</text>
+            <text x="200" y="68">REG2 with an unknown group ID on link 1</text>
+            <text x="328" y="100">REG_NGP</text>
+            <text x="160" y="132">REG1 with Sender ID on link 1</text>
+            <text x="248" y="180">REG2 with Sender ID and</text>
+            <text x="240" y="196">Receiver ID on link 1</text>
+            <text x="172" y="244">REG2 with the group ID on link 1</text>
+            <text x="344" y="276">REG3 link 1</text>
+            <text x="172" y="324">REG2 with the group ID on link 2</text>
+            <text x="344" y="356">REG3 link 2</text>
+          </g>
+        </svg>
+        <figcaption id="fig-create"><a id="name-creating-a-group-and-adding" href="#figure-7">Figure 7</a>: Creating a group and adding a second link, one possible order</figcaption>
+      </figure>
+      <ol id="section-5.1-2">
+        <li id="section-5.1-2.1.1">The sender chooses the Sender ID and sends REG1 on one link where its probe got REG_NGP (<a href="#probing">Section 5.2</a>).</li>
+        <li id="section-5.1-2.2.1">The receiver keeps the 128-byte Sender ID, chooses the Receiver ID, and answers with REG2 to the address the REG1 came from. The group then exists at the receiver. A receiver that cannot send the REG2 can drop the group again.</li>
+        <li id="section-5.1-2.3.1">The sender checks the REG2 and sends REG2 with the full group ID on all its links. It does not need to wait for REG3 on the first link.</li>
+        <li id="section-5.1-2.4.1">The receiver answers each accepted REG2 with REG3. That link is now registered.</li>
+      </ol>
+      <p id="section-5.1-3">A receiver that accepts a REG1 <strong>MUST</strong> answer with a REG2 that has the Sender ID of that REG1 in bytes 2 to 129 (<a class="rule" id="REG-16" href="#REG-16">REG-16</a>). A sender <strong>MUST</strong> ignore a REG2 from the receiver unless bytes 2 to 129 are a Sender ID that it sent for its current attempt to create a group, including probes sent before REG1 as part of that attempt (<a class="rule" id="REG-02" href="#REG-02">REG-02</a>). The current attempt is the last one that the sender began. An accepted REG2 or a REG3 does not end it, only a new attempt does. A later REG2 for it is a late answer if its link has no open REG1 (rule <a class="rule" href="#REG-15">REG-15</a>). An attempt is this:</p>
+      <ul id="section-5.1-4">
+        <li id="section-5.1-4.1.1">It begins with the first probe for a new group. If a probe on a link has already been answered, the sender can begin the attempt with REG1 on that link (rule <a class="rule" href="#REG-19">REG-19</a>).</li>
+        <li id="section-5.1-4.2.1">Before the first REG1 of an attempt, the Sender IDs of its probes (bytes 2 to 129 of each) belong to the attempt as soon as they are sent. The first REG1 adds its own Sender ID, which can be that of a probe or another one, and then the set is complete.</li>
+        <li id="section-5.1-4.3.1">A REG1 after the first REG1 of the current attempt belongs to the same attempt if it has the same Sender ID, on any link. If it has another Sender ID, it begins a new attempt, which has no probes of its own. Rule <a class="rule" href="#REG-19">REG-19</a> applies to this REG1 too.</li>
+        <li id="section-5.1-4.4.1">A probe after the first REG1 of the current attempt adds no Sender ID to it. But a sender can begin a new attempt with this probe. Only the sender knows if it does, and nothing on the wire shows it.</li>
+        <li id="section-5.1-4.5.1">When a new attempt begins, the Sender IDs of the one before no longer belong to it. One of them belongs to the new attempt only when the sender sends it again in the new attempt. The sender then cannot tell a late answer to the old attempt from one to the new attempt. Sending from a new port avoids this.</li>
+        <li id="section-5.1-4.6.1">A REG2 with the stored ID of an earlier group, which can join that group again, belongs to no attempt. It begins none, ends none and adds no Sender ID.</li>
+      </ul>
+      <p id="section-5.1-5">A REG1 is open from the moment it is sent. It is closed when the sender accepts a REG2 for it (rules <a class="rule" href="#REG-02">REG-02</a> and <a class="rule" href="#REG-15">REG-15</a>), when the sender sends REG1 on another link, when the sender gives up on it, or when the sender begins a new attempt. A sender <strong>SHOULD</strong> wait at least one second for an answer before it sends REG1 on another link (<a class="rule" id="REG-14" href="#REG-14">REG-14</a>). It can also send REG1 again on the same link. On another link it sends REG1 only after its probe on that link has been answered (rule <a class="rule" href="#REG-19">REG-19</a>). Each REG1 that a receiver accepts creates one more group there, and the groups that are not used stay until they expire or the receiver removes them to make room.</p>
+      <p id="section-5.1-6">A REG1 or its REG2 can get lost. A sender that gets no REG2 sends REG1 again, on the same link or on another one, within rules <a class="rule" href="#REG-14">REG-14</a>, <a class="rule" href="#REG-19">REG-19</a> and <a class="rule" href="#ERR-03">ERR-03</a>. If only the REG2 was lost, the receiver still has the pending group of the first REG1. It then either refuses a REG1 from the same address with REG_ERR, sends the same REG2 again if the Sender ID is the same, or creates a second group, see <a href="#answers">Section 5.3</a>. A sender that is refused can send REG1 on another link, or from a new port on the same link, after a probe there (rule <a class="rule" href="#REG-19">REG-19</a>). It can also repeat the REG1 until the receiver has removed the pending group. This can take 10 seconds or more (rule <a class="rule" href="#TMO-06">TMO-06</a>).</p>
+      <p id="section-5.1-7">A sender <strong>SHOULD</strong> accept REG2 only on the link of its open REG1 (<a class="rule" id="REG-15" href="#REG-15">REG-15</a>), because a late answer to a closed REG1 could replace a group that the sender already uses on its links. A sender can still take a late answer of its current attempt (rule <a class="rule" href="#REG-02">REG-02</a>). This works only if it then uses that group on all its links. A receiver can refuse a link that is still registered in the old group, see <a href="#answers">Section 5.3</a>.</p>
+      <p id="section-5.1-8">A sender <strong>MUST</strong> send the complete 256-byte group ID in each REG2 that adds a link (<a class="rule" id="REG-03" href="#REG-03">REG-03</a>).</p>
+      <p id="section-5.1-9">A sender <strong>SHOULD</strong> fill the Sender ID from a cryptographic random source (<a class="rule" id="REG-04" href="#REG-04">REG-04</a>). A receiver <strong>SHOULD</strong> fill the Receiver ID from a cryptographic random source (<a class="rule" id="REG-13" href="#REG-13">REG-13</a>). A program without such a source still works, but its group IDs are easier to guess, see <a href="#groupid">Section 15.1</a>.</p>
+    </section>
+    <section id="section-5.2">
+      <h3 id="probing"><a id="name-probing" href="#section-5.2">5.2. Probing</a></h3>
+      <p id="section-5.2-1">To probe a link before sending REG1 there, a sender sends REG2 with a group ID that the receiver does not know, normally a random one. The receiver answers REG_NGP, and the sender then sends REG1 on that link. This shows that the receiver can be reached on that link before any group is created. A sender that still has the ID of an earlier group can send that ID. If the receiver still has the group, the link joins it.</p>
+      <figure id="figure-8" tabindex="0">
+        <svg viewBox="3 22 450 171" width="28.125em" height="10.6875em" role="img" aria-labelledby="figure-8-title" aria-describedby="section-5.2-1">
+          <title id="figure-8-title">Figure 8: Probing before REG1</title>
+          <path fill="none" stroke="currentColor" d="M24 48V192M416 48V192M32 80H408M32 112H408M32 144H408M32 176H408"/>
+          <path fill="currentColor" d="M416 144L404 138.4L404 149.6ZM416 80L404 74.4L404 85.6ZM24 176L36 181.6L36 170.4ZM24 112L36 117.6L36 106.4Z"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="28" y="36">Sender</text>
+            <text x="420" y="36">Receiver</text>
+            <text x="160" y="68">REG2 with an unknown group ID</text>
+            <text x="328" y="100">REG_NGP</text>
+            <text x="60" y="132">REG1</text>
+            <text x="316" y="164">REG2</text>
+          </g>
+        </svg>
+        <figcaption id="fig-probe"><a id="name-probing-before-reg1" href="#figure-8">Figure 8</a>: Probing before REG1</figcaption>
+      </figure>
+      <p id="section-5.2-3">A receiver <strong>MUST</strong> answer a REG2 that carries an unknown group ID and comes from an unregistered address with REG_NGP (<a class="rule" id="REG-05" href="#REG-05">REG-05</a>).</p>
+      <p id="section-5.2-4">A sender <strong>SHOULD NOT</strong> send REG1 on a link unless REG_NGP has come back on that link, to the same socket, in answer to a REG2 that the sender sent from that socket (<a class="rule" id="REG-19" href="#REG-19">REG-19</a>). A sender that follows this rule probes each link, and probes again after it opens a new socket for a link. One such REG_NGP is enough for later REG1 on that link from the same socket. A REG2 with the stored ID of an earlier group counts as a probe too (rule <a class="rule" href="#REG-18">REG-18</a>). A sender that follows rule <a class="rule" href="#REG-19">REG-19</a> goes on probing while its probes get no answer, within rule <a class="rule" href="#ERR-03">ERR-03</a>. Some senders in use start with REG1 without a probe, or send REG1 when their probes have had no answer for some time. [<a href="#IMPL">IMPL</a>] lists which ones.</p>
+      <p id="section-5.2-5">A sender that has no registered link and no open REG1 <strong>SHOULD</strong> send REG1 on a link where REG_NGP answered its own REG2 (<a class="rule" id="REG-06" href="#REG-06">REG-06</a>). It can wait about five seconds first, for example for the answers on its other links, and then pick one of them. A sender that has just stored a group ID can wait for a REG3 in the same way before it asks for another group. Senders that look at their timers once a second can need a second more.</p>
+      <p id="section-5.2-6">A sender whose links are all dead <strong>SHOULD</strong> send REG2 with its group ID before it sends REG1 (<a class="rule" id="REG-18" href="#REG-18">REG-18</a>). If the receiver still has the group, the links join it again and the SRT session can go on. If it does not, it answers REG_NGP at once. A program that ends the SRT session and starts a new one is a new sender here. <a href="#recovery">Section 12.1</a> covers what a sender can do if nothing answers.</p>
+      <p id="section-5.2-7">What a sender does with any other REG_NGP is open, see <a href="#recovery">Section 12.1</a>.</p>
+    </section>
+    <section id="section-5.3">
+      <h3 id="answers"><a id="name-receiver-answers" href="#section-5.3">5.3. Receiver answers</a></h3>
+      <div class="scroll" role="region" tabindex="0" aria-labelledby="tab-answers">
+        <table id="table-2">
+          <caption id="tab-answers"><a id="name-receiver-answers-to-registr" href="#table-2">Table 2</a>: Receiver answers to registration packets</caption>
+          <thead>
+            <tr><th scope="col">Packet</th><th scope="col">Condition</th><th scope="col">Answer</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">REG1</th><td>accepted</td><td>REG2</td></tr>
+            <tr><th scope="row">REG1</th><td>address registered in a group</td><td>REG_ERR</td></tr>
+            <tr><th scope="row">REG1</th><td>no room for another group</td><td>REG_ERR</td></tr>
+            <tr><th scope="row">REG2</th><td>group unknown, address not registered</td><td>REG_NGP</td></tr>
+            <tr><th scope="row">REG2</th><td>group known, address new, room for a link</td><td>REG3</td></tr>
+            <tr><th scope="row">REG2</th><td>address registered in this group</td><td>REG3</td></tr>
+            <tr><th scope="row">REG2</th><td>group known, address registered in another group</td><td>REG_ERR</td></tr>
+            <tr><th scope="row">REG2</th><td>address not registered, but it sent REG1 for another group</td><td>open</td></tr>
+            <tr><th scope="row">REG2</th><td>link limit reached</td><td>REG_ERR</td></tr>
+            <tr><th scope="row">REG2</th><td>group unknown, address already registered</td><td>open</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="section-5.3-2">A receiver that gets a second REG1 from the same address before the link is registered can refuse it with REG_ERR, create a second group, or, if the REG1 has the same Sender ID, send the REG2 of the first group again (rule <a class="rule" href="#REG-16">REG-16</a>). A receiver can also drop a REG1 or REG2 without an answer once it reaches its limit for that IP address (rule <a class="rule" href="#SEC-06">SEC-06</a>).</p>
+      <p id="section-5.3-3">A receiver <strong>SHOULD</strong> accept at least 8 links in a group (<a class="rule" id="REG-17" href="#REG-17">REG-17</a>). It can still refuse a link for another reason, such as a limit for each IP address. Without such a reason a sender can use 8 paths. A receiver that refuses the eighth link from one IP address may only have such a limit.</p>
+      <p id="section-5.3-4">A receiver <strong>MUST</strong> answer an accepted REG2 with REG3 to the address the REG2 came from (<a class="rule" id="REG-07" href="#REG-07">REG-07</a>).</p>
+      <p id="section-5.3-5">A receiver <strong>MUST</strong> answer a repeated REG2 from a link that is already in the same group with REG3 (<a class="rule" id="REG-08" href="#REG-08">REG-08</a>).</p>
+      <p id="section-5.3-6">A receiver <strong>SHOULD</strong> answer REG1 from a registered address with REG_ERR (<a class="rule" id="REG-09" href="#REG-09">REG-09</a>).</p>
+      <p id="section-5.3-7">A receiver <strong>SHOULD</strong> answer REG2 for a group it knows, from an address that is registered in another group, with REG_ERR (<a class="rule" id="REG-10" href="#REG-10">REG-10</a>).</p>
+      <p id="section-5.3-8">A sender can meet the open case of <a href="#tab-answers">Table 2</a> when it sends REG1 on two links, gets a REG2 on both, and uses only one of the groups. On the other link it then sends REG2 for the group it uses, from an address that has asked for a different one. The receiver can accept the link or answer with REG_ERR. After a REG_ERR, the link can join after the unused group has been removed, or at once from a new port, because the receiver then sees a new address.</p>
+      <p id="section-5.3-9">A repeated REG2 counts as activity of the link in some receivers only. A sender <strong>MUST NOT</strong> use a repeated REG2 in place of KEEPALIVE (<a class="rule" id="REG-11" href="#REG-11">REG-11</a>).</p>
+    </section>
+    <section id="section-5.4">
+      <h3 id="nat"><a id="name-addresses-and-nat" href="#section-5.4">5.4. Addresses and NAT</a></h3>
+      <p id="section-5.4-1">A receiver knows a link by its source address. If a Network Address Translation (NAT) device changes it, the receiver no longer recognizes the packets and drops them. A sender that knows its group ID <strong>SHOULD</strong> send REG2 on a link before it sends SRT datagrams there again, if it has opened a new socket for the link, or if it has declared the link dead and received nothing on it since (<a class="rule" id="REG-12" href="#REG-12">REG-12</a>). Datagrams that it sends before that can get lost, and SRT sends them again. Rule <a class="rule" href="#DATA-01">DATA-01</a> covers whether it then waits for REG3. The receiver gets no packet when the sender declares a link dead. When the sender tries again is up to the sender, within rule <a class="rule" href="#ERR-03">ERR-03</a>.</p>
+      <p id="section-5.4-2">A late packet on a dead link can show that the link still works. How far a sender can trust it depends on the packet:</p>
+      <ul id="section-5.4-3">
+        <li id="section-5.4-3.1.1">A packet shows this if it answers something that the sender sent on this link and from this socket after it declared the link dead. Examples are a REG3, or a KEEPALIVE with a time stamp from that time. A late REG3 needs care, see <a href="#recovery">Section 12.1</a>.</li>
+        <li id="section-5.4-3.2.1">Any other ACK, KEEPALIVE or SRT datagram can have left the receiver before it removed the link, see <a href="#endpoint">Section 6.1</a>.</li>
+        <li id="section-5.4-3.3.1">REG_ERR and REG_NGP show the opposite. A REG2 only answers a REG1. A packet that arrives on an earlier socket or on another link shows nothing about this one.</li>
+      </ul>
+      <p id="section-5.4-4">In the last two cases it is best to send REG2 as well. This costs little: a receiver that still has the link answers with REG3 (rule <a class="rule" href="#REG-08">REG-08</a>).</p>
+      <p id="section-5.4-5">The old entry at the receiver stays until its timeout and still counts toward the link limit.</p>
+    </section>
+  </section>
+  <section id="section-6">
+    <h2 id="data"><a id="name-data-transfer" href="#section-6">6. Data Transfer</a></h2>
+    <p id="section-6-1">The rules of this section concern SRT datagrams of the sizes in <a href="#mtu">Section 13.4</a>.</p>
+    <p id="section-6-2">A sender <strong>SHOULD</strong> send SRT datagrams only on registered links (<a class="rule" id="DATA-01" href="#DATA-01">DATA-01</a>). From a REG3, the sender knows that the receiver has accepted the link. A sender can send earlier if it can afford to lose the datagram, for example an SRT handshake that the SRT caller repeats. A receiver drops an SRT datagram from an address that is not one of its links. So an early datagram is either dropped, or forwarded if the receiver has already registered the address.</p>
+    <p id="section-6-3">A receiver <strong>MUST</strong> forward each SRT datagram from a registered link to the SRT endpoint without changing its bytes, except that it can drop a repeated SRT NAK packet (<a class="rule" id="DATA-02" href="#DATA-02">DATA-02</a>). A repeated packet is one whose bytes after the SRT header are the same as those of an earlier one of the group. It can hold a datagram back for a short time, but not until some later packet arrives, which may never come. Each group has its own UDP socket to the SRT endpoint, so the endpoint sees one peer address per group.</p>
+    <p id="section-6-4">A receiver sends SRT datagrams that come from the SRT endpoint back to the sender. A receiver <strong>MUST</strong> send each SRT ACK packet from the SRT endpoint on all registered links of the group (<a class="rule" id="DATA-03" href="#DATA-03">DATA-03</a>). A receiver sends an SRT NAK on all registered links, on some of them, or on one link like any other datagram. Which link gets every other datagram is up to the receiver. Receivers in use send it to one address, normally that of the link that was used last. In such a receiver, an SRT datagram always counts as use. Whether registration packets and KEEPALIVE count is open. This use is separate from the timers in <a href="#timeouts">Section 8</a>: a packet can count for one and not for the other. A receiver <strong>SHOULD NOT</strong> change the bytes of an SRT datagram from the SRT endpoint (<a class="rule" id="DATA-06" href="#DATA-06">DATA-06</a>). It is only a recommendation because a receiver in use pads short ones with zero bytes.</p>
+    <p id="section-6-5">A sender <strong>MUST</strong> forward SRT datagrams from the receiver to its SRT endpoint without changing their bytes, except that it can drop a repeated copy of an SRT control packet (<a class="rule" id="DATA-04" href="#DATA-04">DATA-04</a>). A copy has the same UDP payload, SRT header included, as a packet that arrived before on any link of the group. A sender <strong>MUST NOT</strong> pass an SRTLA2 ACK or KEEPALIVE to its SRT endpoint (<a class="rule" id="DATA-05" href="#DATA-05">DATA-05</a>). A sender <strong>SHOULD NOT</strong> pass a REG2, REG3, REG_ERR or REG_NGP to its SRT endpoint either (<a class="rule" id="DATA-07" href="#DATA-07">DATA-07</a>). They are not SRT packets. This includes padded ones. It is only a recommendation because senders in use pass some of them on.</p>
+    <section id="section-6.1">
+      <h3 id="endpoint"><a id="name-loss-of-the-srt-endpoint" href="#section-6.1">6.1. Loss of the SRT endpoint</a></h3>
+      <p id="section-6.1-1">This section is informative. A receiver can lose its SRT endpoint while all links work, for example when a send or a receive on the socket to the endpoint fails. It can then remove the group at once, or keep it and wait for the endpoint to come back.</p>
+      <p id="section-6.1-2">The sender gets no packet about the removal. The sender sees that its packets get no answer, declares the links dead and sends REG2. The receiver answers REG_NGP. The sender then starts again with REG1, see <a href="#recovery">Section 12.1</a>.</p>
+      <p id="section-6.1-3">A receiver can still send return traffic for a removed link for a while. A sender can see packets on a link that the receiver no longer knows.</p>
+    </section>
+    <section id="section-6.2">
+      <h3 id="order"><a id="name-order-of-packets" href="#section-6.2">6.2. Order of packets</a></h3>
+      <p id="section-6.2-1">This section is informative. It is about the SRT endpoints. Nothing in it changes the packets of SRTLA2.</p>
+      <p id="section-6.2-2">The links have different delays, so SRT data packets often arrive in another order than the one they were sent in. A receiver does not have to sort them. The SRT endpoint sorts them by their sequence numbers.</p>
+      <p id="section-6.2-3">An SRT endpoint can treat a packet that is only late as lost. Under Section 4.8.2 of [<a href="#SRT">SRT</a>], a NAK can be sent as soon as a gap in the sequence numbers is seen. The SRT sender then sends the packet a second time, although the first copy is still on its way. This costs capacity.</p>
+      <p id="section-6.2-4">Two settings of the SRT endpoint behind the receiver matter here:</p>
+      <dl id="section-6.2-5">
+        <dt>Wait before the first NAK:</dt>
+        <dd id="section-6.2-5.2.1">Some SRT libraries can wait until a number of later packets has arrived ([<a href="#SRTOPTIONS">SRTOPTIONS</a>], SRTO_LOSSMAXTTL). It is off by default. In the code of the library that [<a href="#SRTOPTIONS">SRTOPTIONS</a>] belongs to, the number in use shrinks while packets come in order and grows when one comes late. So it can be too small again at the next change between links. Some libraries made for SRTLA2 keep it at its largest value. Some also limit the wait by time.</dd>
+        <dt>Repeated NAK:</dt>
+        <dd id="section-6.2-5.4.1">Section 4.8.2 of [<a href="#SRT">SRT</a>] describes periodic NAK reports, which name all packets that are missing at that moment. Under Section 7.1 of [<a href="#SRT">SRT</a>], about live streaming, they need to be on. Such a report can name packets for which the wait before the first NAK has not ended yet. Some libraries made for SRTLA2 leave these out of the report. Others send no periodic report, so a lost NAK is not sent again.</dd>
+      </dl>
+      <p id="section-6.2-6">A longer wait leaves less time to get a lost packet again. If a lost packet is to come back in time, the SRT latency has to cover the difference between the delays of the links, the wait, and one retransmission.</p>
+    </section>
+  </section>
+  <section id="section-7">
+    <h2 id="sackrules"><a id="name-srtla-ack" href="#section-7">7. SRTLA ACK</a></h2>
+    <p id="section-7-1">A receiver <strong>MUST</strong> count each SRT data packet on the registered link it arrived on, including repeated and retransmitted packets (<a class="rule" id="ACK-01" href="#ACK-01">ACK-01</a>). A receiver <strong>MUST</strong> send an ACK on a link when it has counted 10 packets there since its last ACK, without waiting for another packet (<a class="rule" id="ACK-02" href="#ACK-02">ACK-02</a>). A receiver <strong>SHOULD</strong> send this ACK within one second after it has counted the tenth packet (<a class="rule" id="ACK-06" href="#ACK-06">ACK-06</a>). An ACK <strong>MUST</strong> hold one sequence number for each packet counted on its link since the last ACK on that link, with repeats (<a class="rule" id="ACK-05" href="#ACK-05">ACK-05</a>). An ACK <strong>SHOULD</strong> list its sequence numbers in order of arrival (<a class="rule" id="ACK-07" href="#ACK-07">ACK-07</a>). The first ACK covers the packets counted on the link before it. The order of arrival is the order in which the receiver reads the datagrams from its socket. Rule <a class="rule" href="#ACK-07">ACK-07</a> is only a recommendation because the senders in use look up each number on its own. Rules <a class="rule" href="#ACK-02">ACK-02</a> and <a class="rule" href="#ACK-06">ACK-06</a> are about the time of the ACK and do not depend on the order of its entries.</p>
+    <p id="section-7-2">A receiver can send a shorter ACK earlier, with 1 to 9 entries. Most receivers in use send exactly 10 entries, so a sender cannot count on a shorter one.</p>
+    <p id="section-7-3">Each entry means that one copy of the packet with that sequence number arrived at the receiver on the link of the ACK. It does not mean that the SRT endpoint has the packet. A sender can use the entries to count the packets in flight on each link. How it counts is up to the sender, see <a href="#selection">Section 10</a>: packets do not show the count, and a sender that ignores ACK works with every receiver. An ACK can get lost, and a lost ACK is not sent again.</p>
+    <p id="section-7-4">A sender <strong>SHOULD NOT</strong> react to a missing ACK for up to 9 packets as it does to an SRT NAK, or declare the link dead for it, because the receiver may be waiting for a full batch (<a class="rule" id="ACK-04" href="#ACK-04">ACK-04</a>). It is only a recommendation because a wrong reaction hurts only the sender's own link. The packets can count as in flight, and the sender can stop counting them after some time.</p>
+  </section>
+  <section id="section-8">
+    <h2 id="timeouts"><a id="name-keepalive-and-timeouts" href="#section-8">8. Keepalive and Timeouts</a></h2>
+    <section id="section-8.1">
+      <h3 id="karules"><a id="name-keepalive-2" href="#section-8.1">8.1. Keepalive</a></h3>
+      <p id="section-8.1-1">A sender <strong>MUST NOT</strong> let 4 seconds pass on a registered link without sending an SRT datagram or a KEEPALIVE there (<a class="rule" id="KA-01" href="#KA-01">KA-01</a>). A sender <strong>SHOULD</strong> send KEEPALIVE about once per second on a link that carries nothing else (<a class="rule" id="KA-05" href="#KA-05">KA-05</a>). It can send KEEPALIVE on busy links too. A program that checks once per second and counts in whole seconds leaves gaps of up to about 3 seconds.</p>
+      <p id="section-8.1-2">A receiver <strong>MUST</strong> answer each KEEPALIVE that arrives on a registered link, on that link (<a class="rule" id="KA-02" href="#KA-02">KA-02</a>). The answer to a KEEPALIVE <strong>SHOULD</strong> start with all bytes of that KEEPALIVE (<a class="rule" id="KA-03" href="#KA-03">KA-03</a>). A receiver that also follows rule <a class="rule" href="#SEC-07">SEC-07</a> sends back an exact copy. A sender that measures the round-trip time needs its time stamp back, and other data in the payload comes back in the same way. Some receivers in use answer with a new 2-byte packet instead.</p>
+      <p id="section-8.1-3">A sender <strong>MUST</strong> recognize a KEEPALIVE of any length as a KEEPALIVE (<a class="rule" id="KA-04" href="#KA-04">KA-04</a>). This does not depend on the form that the sender itself sends. A sender <strong>SHOULD</strong> treat a KEEPALIVE that the receiver sends on a registered link as a sign that the link works (<a class="rule" id="KA-06" href="#KA-06">KA-06</a>). A 2-byte packet from a receiver that does not return the payload can be the only one that comes back on an idle link. Its bytes are those of a 2-byte KEEPALIVE that the receiver sends on its own (<a href="#ext-recv">Section 11.3</a>), so a sender cannot tell the two apart. The sender can still prefer other links, for example because its data gets lost on this one. A sender that gives up on a link can open a new socket for it, so its next REG2 can come from another port.</p>
+      <p id="section-8.1-4">A KEEPALIVE gives a round-trip time, or shows that packets of the sender arrive, only if it carries a time stamp that the sender has sent on this link.</p>
+    </section>
+    <section id="section-8.2">
+      <h3 id="timers-and-limits"><a id="name-timers-and-limits" href="#section-8.2">8.2. Timers and limits</a></h3>
+      <p id="section-8.2-1">A receiver removes a link that has been silent for its timeout, and a group without links after another time. Both times are up to the receiver within the rules below. A receiver that checks its links every few seconds keeps a link a few seconds longer than its timeout. The timeout of a sender is its own choice too. Senders in use declare a link dead after 4 to 8 seconds without a packet from the receiver.</p>
+      <p id="section-8.2-2">A receiver <strong>MUST NOT</strong> remove a link for silence while an SRT datagram of 16 bytes or more, or a KEEPALIVE, arrived on it less than 4 seconds ago, or in the first 4 seconds after the link was registered (<a class="rule" id="TMO-01" href="#TMO-01">TMO-01</a>). A receiver <strong>SHOULD NOT</strong> remove a link for silence while an SRT datagram of 16 bytes or more, or a KEEPALIVE, arrived on it less than 10 seconds ago, or in the first 10 seconds after the link was registered (<a class="rule" id="TMO-05" href="#TMO-05">TMO-05</a>). A sender can be silent for almost 4 seconds (rule <a class="rule" href="#KA-01">KA-01</a>), so one lost KEEPALIVE can make it almost 8. A new link gets the same time before its first packet. The time counts from the last such packet, or from the registration if that is later. This document doesn't cover whether other packets also count as activity.</p>
+      <p id="section-8.2-3">A receiver <strong>MUST NOT</strong> remove a group for silence of its links while one of the links is kept by rule <a class="rule" href="#TMO-01">TMO-01</a> (<a class="rule" id="TMO-03" href="#TMO-03">TMO-03</a>). So SRT datagrams and KEEPALIVE keep the link, and the link keeps the group. Other packets can refresh only the link or only the group. The end of a group is also the end of its links, so removing a group for silence in that time goes against rule <a class="rule" href="#TMO-05">TMO-05</a> too. A group can still end for another reason, such as the loss of the SRT endpoint (<a href="#endpoint">Section 6.1</a>).</p>
+      <p id="section-8.2-4">A receiver <strong>MUST NOT</strong> remove a pending group less than 4 seconds after it sent the REG2 for it, except to make room for another group or because the SRT endpoint is lost (<a class="rule" id="TMO-04" href="#TMO-04">TMO-04</a>). The 4 seconds start with the first REG2 that the receiver sends for the group. They give the sender time to join, even if the REG2 that it sends is lost once. A REG_NGP that answers a valid REG2 from an unregistered address shows that the group is unknown. Silence is inconclusive. KEEPALIVE does not show this, because a receiver does not have to answer it before the link is registered. A receiver <strong>SHOULD NOT</strong> remove a pending group less than 10 seconds after it accepted the REG1 for it, except to make room for another group or because the SRT endpoint is lost (<a class="rule" id="TMO-06" href="#TMO-06">TMO-06</a>). Some senders wait about 5 seconds before they go on (rule <a class="rule" href="#REG-06">REG-06</a>).</p>
+      <p id="section-8.2-5">Rules <a class="rule" href="#TMO-01">TMO-01</a>, <a class="rule" href="#TMO-03">TMO-03</a> and <a class="rule" href="#TMO-05">TMO-05</a> begin when a link is registered. Rules <a class="rule" href="#TMO-04">TMO-04</a> and <a class="rule" href="#TMO-06">TMO-06</a> are about the pending group and end with its first accepted REG2. Where a receiver registers the address of the REG1, all of them apply side by side until then. When the last link of a group that is not pending is dead, the group can disappear at any time. A sender that comes back later needs to be ready for REG_NGP.</p>
+      <p id="section-8.2-6">A receiver that answers a REG1, REG2 or KEEPALIVE <strong>SHOULD</strong> send the answer within one second after that packet arrived (<a class="rule" id="TMO-07" href="#TMO-07">TMO-07</a>). A sender sends KEEPALIVE about once per second, so a later answer looks like the answer to the next one. Other rules cover whether there is an answer at all. A test can treat an answer as missing if it has not arrived within one second plus the time on the path.</p>
+    </section>
+  </section>
+  <section id="section-9">
+    <h2 id="states"><a id="name-states" href="#section-9">9. States</a></h2>
+    <p id="section-9-1">This section is informative. It shows the rules of the sections above as two diagrams. The sender diagram shows one possible sender. Other senders have other paths, see <a href="#recovery">Section 12.1</a>.</p>
+    <section id="section-9.1">
+      <h3 id="sender-link"><a id="name-sender-link" href="#section-9.1">9.1. Sender link</a></h3>
+      <figure id="figure-9" tabindex="0">
+        <svg viewBox="3 31 422 370" width="26.375em" height="23.125em" role="img" aria-labelledby="figure-9-title" aria-describedby="table-3">
+          <title id="figure-9-title">Figure 9: States of one sender link</title>
+          <path fill="none" stroke="currentColor" d="M48 144V192M48 256V304M104 32V80M104 368V400M120 88V136M120 200V248M120 312V360M200 144V192M200 256V304M240 88V360M256 32V80M256 368V400M424 48V384M104 32H256M264 48H424M104 80H256M48 144H200M48 192H200M48 256H200M48 304H200M104 368H256M264 384H424M104 400H256"/>
+          <path fill="currentColor" d="M256 48L268 53.6L268 42.4ZM240 368L245.6 356L234.4 356ZM120 368L125.6 356L114.4 356ZM120 256L125.6 244L114.4 244ZM120 144L125.6 132L114.4 132Z"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="176" y="52">Probing</text>
+            <text x="180" y="68">sends REG2</text>
+            <text x="80" y="116">REG_NGP</text>
+            <text x="268" y="116">REG3</text>
+            <text x="124" y="164">Waiting for ID</text>
+            <text x="124" y="180">sends REG1</text>
+            <text x="56" y="228">accepted REG2</text>
+            <text x="120" y="276">Joining</text>
+            <text x="124" y="292">sends REG2</text>
+            <text x="92" y="340">REG3</text>
+            <text x="336" y="372">silence</text>
+            <text x="180" y="388">Registered</text>
+          </g>
+        </svg>
+        <figcaption id="fig-sender"><a id="name-states-of-one-sender-link" href="#figure-9">Figure 9</a>: States of one sender link</figcaption>
+      </figure>
+      <p id="section-9.1-2">Only one link has an open REG1 at a time, and a retry can use another link. Once the sender knows the group ID, the other links send REG2 with it too, and wait for REG3.</p>
+      <div class="scroll" role="region" tabindex="0" aria-labelledby="tab-sender-states">
+        <table id="table-3">
+          <caption id="tab-sender-states"><a id="name-sender-link-transitions" href="#table-3">Table 3</a>: Sender link transitions</caption>
+          <thead>
+            <tr><th scope="col">State</th><th scope="col">Event</th><th scope="col">Next state</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Probing</th><td>REG_NGP for its REG2 on this link, no link registered</td><td>Waiting for ID</td></tr>
+            <tr><th scope="row">Probing</th><td>REG3</td><td>Registered</td></tr>
+            <tr><th scope="row">Probing</th><td>sender learns the group ID on another link</td><td>Joining</td></tr>
+            <tr><th scope="row">Waiting for ID</th><td>REG2 that the sender accepts (rules <a class="rule" href="#REG-02">REG-02</a> and <a class="rule" href="#REG-15">REG-15</a>)</td><td>Joining</td></tr>
+            <tr><th scope="row">Waiting for ID</th><td>no REG2 in time</td><td>Probing</td></tr>
+            <tr><th scope="row">Joining</th><td>REG3</td><td>Registered</td></tr>
+            <tr><th scope="row">Joining</th><td>REG_NGP for its REG2 on this link, no link registered, wait for REG3 is over</td><td>Waiting for ID</td></tr>
+            <tr><th scope="row">Joining</th><td>no REG3 in time</td><td>Probing, with the known group ID</td></tr>
+            <tr><th scope="row">Registered</th><td>nothing received for the timeout</td><td>Probing, with the known group ID</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="section-9.2">
+      <h3 id="receiver-group"><a id="name-receiver-group" href="#section-9.2">9.2. Receiver group</a></h3>
+      <figure id="figure-10" tabindex="0">
+        <svg viewBox="7 31 410 274" width="25.625em" height="17.125em" role="img" aria-labelledby="figure-10-title" aria-describedby="figure-10-arrows">
+          <title id="figure-10-title">Figure 10: States of a receiver group</title>
+          <desc id="figure-10-arrows">To Pending: REG1. Pending to Active: REG2. Pending to Removed: group timeout. Active to Empty: last link out. Empty to Active: REG2. Empty to Removed: group timeout.</desc>
+          <path fill="none" stroke="currentColor" d="M64 32V80M104 144V192M104 256V304M128 200V248M152 88V136M176 200V248M200 144V192M200 256V304M248 32V80M320 144V192M368 64V136M368 200V272M416 144V192M64 32H248M8 64H56M256 64H368M64 80H248M104 144H200M320 144H416M104 192H200M320 192H416M104 256H200M208 272H368M104 304H200"/>
+          <path fill="currentColor" d="M368 192L362.4 204L373.6 204ZM368 144L373.6 132L362.4 132ZM176 192L170.4 204L181.6 204ZM152 144L157.6 132L146.4 132ZM128 256L133.6 244L122.4 244ZM64 64L52 58.4L52 69.6Z"/>
+          <g fill="currentColor" font-family="monospace" font-size="13" text-anchor="middle">
+            <text x="28" y="52">REG1</text>
+            <text x="152" y="52">Pending</text>
+            <text x="320" y="52">group timeout</text>
+            <text x="156" y="68">no REG2 accepted yet</text>
+            <text x="124" y="116">REG2</text>
+            <text x="148" y="164">Active</text>
+            <text x="368" y="164">Removed</text>
+            <text x="144" y="180">links</text>
+            <text x="64" y="228">last link out</text>
+            <text x="204" y="228">REG2</text>
+            <text x="280" y="260">group timeout</text>
+            <text x="152" y="276">Empty</text>
+            <text x="152" y="292">no link</text>
+          </g>
+        </svg>
+        <figcaption id="fig-group"><a id="name-states-of-a-receiver-group" href="#figure-10">Figure 10</a>: States of a receiver group</figcaption>
+      </figure>
+      <p id="section-9.2-2">Pending is the time before the first accepted REG2, where rules <a class="rule" href="#TMO-04">TMO-04</a> and <a class="rule" href="#TMO-06">TMO-06</a> apply. A receiver can register the address of the REG1 already in this state. Rules <a class="rule" href="#TMO-01">TMO-01</a> and <a class="rule" href="#TMO-05">TMO-05</a> then apply to this link as well, and it counts as a link of the group. Empty is the time after the last link of a group that was active before is dead. It has no minimum.</p>
+      <p id="section-9.2-3">The figure leaves out the removal of a group to make room and the loss of the SRT endpoint.</p>
+    </section>
+  </section>
+  <section id="section-10">
+    <h2 id="selection"><a id="name-link-selection" href="#section-10">10. Link Selection</a></h2>
+    <p id="section-10-1">This section is informative. How a sender picks a link for each packet is local to the sender. The receiver cannot see it, so senders are free to differ.</p>
+  </section>
+  <section id="section-11">
+    <h2 id="extensions"><a id="name-extensions" href="#section-11">11. Extensions</a></h2>
+    <p id="section-11-1">No extension below is negotiated. Each one works with a peer that does not know it, and each section covers what such a peer does.</p>
+    <section id="section-11.1">
+      <h3 id="ext-time"><a id="name-keepalive-with-a-time-stamp" href="#section-11.1">11.1. KEEPALIVE with a time stamp</a></h3>
+      <p id="section-11.1-1">A 10-byte KEEPALIVE has a time stamp in bytes 2 to 9. Only its sender reads it, so any clock that measures elapsed time works. The sender gets the round-trip time from the answer. A receiver does not need to know the form. A receiver that follows rule <a class="rule" href="#KA-03">KA-03</a> returns the bytes. Some receivers send a new 2-byte packet instead, which has no time stamp. A sender reads a time stamp only from an answer of 10 bytes or more, and only if it can match the answer to a KEEPALIVE that it sent.</p>
+    </section>
+    <section id="section-11.2">
+      <h3 id="ext-stats"><a id="name-keepalive-with-link-statist" href="#section-11.2">11.2. KEEPALIVE with link statistics</a></h3>
+      <p id="section-11.2-1">A 38-byte KEEPALIVE adds the statistics in <a href="#keepalive">Section 4.6</a>. A receiver that reads the statistics in a KEEPALIVE <strong>MUST</strong> first check its length, magic number and version (<a class="rule" id="EXT-01" href="#EXT-01">EXT-01</a>). Bytes 2 to 9 have the same meaning as in the 10-byte form. A receiver that does not read the statistics answers the packet like any other KEEPALIVE (rule <a class="rule" href="#KA-02">KA-02</a>).</p>
+      <p id="section-11.2-2">This extension reports sender observations. Capacity estimation and encoder bitrate control are outside this document.</p>
+      <p id="section-11.2-3">The statistics come from the sender without any protection, so a receiver cannot know that they are true.</p>
+    </section>
+    <section id="section-11.3">
+      <h3 id="ext-recv"><a id="name-keepalive-from-the-receiver" href="#section-11.3">11.3. KEEPALIVE from the receiver</a></h3>
+      <p id="section-11.3-1">A receiver can send KEEPALIVE on its own, for example to a link that has been silent. A sender recognizes it as a KEEPALIVE (rule <a class="rule" href="#KA-04">KA-04</a>) and takes it as a sign that the link works (rule <a class="rule" href="#KA-06">KA-06</a>). Bytes 2 to 9 of such a packet are not a time stamp of the sender. A sender <strong>SHOULD NOT</strong> compute a round-trip time from a KEEPALIVE whose bytes 2 to 9 are all zero or are later than its own clock (<a class="rule" id="EXT-03" href="#EXT-03">EXT-03</a>). It is only a recommendation because a wrong time hurts only the sender itself. Which other values a sender uses is open.</p>
+    </section>
+    <section id="section-11.4">
+      <h3 id="ext-new"><a id="name-adding-an-extension" href="#section-11.4">11.4. Adding an extension</a></h3>
+      <p id="section-11.4-1">A peer that gets a type from 0x9000 to 0x9FFF that it does not know can drop the datagram or pass it to its SRT endpoint. A program <strong>MUST NOT</strong> send an SRTLA2 peer a packet of its own with a type from 0x9000 to 0x9FFF that this document does not list, unless the peer has shown that it understands the type (<a class="rule" id="EXT-04" href="#EXT-04">EXT-04</a>). How a peer shows this is up to the extension. SRT datagrams that a program only passes on are not packets of its own. The types that this document lists are 0x9000, 0x9100, 0x9200 to 0x9202 and 0x9210 to 0x9212. The last one, REG_NAK, has no meaning that a peer can rely on, so it is of no use for an extension.</p>
+      <p id="section-11.4-2">New fields therefore fit best in the payload of KEEPALIVE. A receiver that follows rule <a class="rule" href="#KA-03">KA-03</a> returns them like any other payload, even if it does not know them. [<a href="#RFC6709">RFC6709</a>] and [<a href="#RFC9170">RFC9170</a>] explain how such an extension point stays usable.</p>
+    </section>
+  </section>
+  <section id="section-12">
+    <h2 id="errors"><a id="name-errors-and-unknown-packets" href="#section-12">12. Errors and Unknown Packets</a></h2>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="tab-errors">
+      <table id="table-4">
+        <caption id="tab-errors"><a id="name-handling-of-bad-input" href="#table-4">Table 4</a>: Handling of bad input</caption>
+        <thead>
+          <tr><th scope="col">Input</th><th scope="col">Sender or receiver</th><th scope="col">Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Datagram shorter than 2 bytes</th><td>receiver</td><td>drop</td></tr>
+          <tr><th scope="row">REG1 that is not 258 bytes</th><td>receiver</td><td>no group (rule <a class="rule" href="#FMT-01">FMT-01</a>). The rest is open</td></tr>
+          <tr><th scope="row">REG2 that is not 258 bytes</th><td>receiver</td><td>no link, and no REG3 to an address that is not registered (rule <a class="rule" href="#FMT-02">FMT-02</a>). It <strong>SHOULD NOT</strong> answer with REG3 on a registered link either (rule <a class="rule" href="#FMT-08">FMT-08</a>). The rest is open</td></tr>
+          <tr><th scope="row">Datagram from an unknown address, not REG1 or REG2</th><td>receiver</td><td>drop without answer (rule <a class="rule" href="#ERR-01">ERR-01</a>)</td></tr>
+          <tr><th scope="row">Datagram shorter than 16 bytes, no SRTLA2 packet</th><td>receiver</td><td>drop (rule <a class="rule" href="#ERR-02">ERR-02</a>)</td></tr>
+          <tr><th scope="row">REG2 with a Sender ID that the sender did not send for its current attempt</th><td>sender</td><td>drop (rule <a class="rule" href="#REG-02">REG-02</a>)</td></tr>
+          <tr><th scope="row">REG_NGP while a link is registered</th><td>sender</td><td>keep the group in use. See <a href="#recovery">Section 12.1</a></td></tr>
+          <tr><th scope="row">REG_ERR</th><td>sender</td><td>the request was refused. The sender can wait, try again within rule <a class="rule" href="#ERR-03">ERR-03</a>, or stop</td></tr>
+          <tr><th scope="row">REG_NAK</th><td>sender</td><td>open, see <a href="#tab-types">Table 1</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="section-12-2">A receiver <strong>MUST NOT</strong> answer a datagram from an unknown address unless it is a REG1 or REG2 of 258 bytes (<a class="rule" id="ERR-01" href="#ERR-01">ERR-01</a>). This keeps the receiver from being used to send traffic to others.</p>
+    <p id="section-12-3">A receiver <strong>SHOULD</strong> drop a datagram that is shorter than 16 bytes and is not an SRTLA2 packet (<a class="rule" id="ERR-02" href="#ERR-02">ERR-02</a>), because the SRT header alone has 16 bytes and a shorter datagram cannot be an SRT packet.</p>
+    <p id="section-12-4">A sender that repeats REG1 or REG2 on a link <strong>SHOULD</strong> do so at most once per second (<a class="rule" id="ERR-03" href="#ERR-03">ERR-03</a>). Each repeat can cost the receiver an answer, and each REG1 a group, within the limit of rule <a class="rule" href="#SEC-06">SEC-06</a>. Many senders use a timer of one second that already runs when the first packet is sent, so their first repeat comes early. For that first repeat, this is a reason not to follow the recommendation, but rule <a class="rule" href="#ERR-03">ERR-03</a> has no exception for it.</p>
+    <section id="section-12.1">
+      <h3 id="recovery"><a id="name-recovery-after-a-lost-group" href="#section-12.1">12.1. Recovery after a lost group</a></h3>
+      <p id="section-12.1-1">This section is informative. After a restart, a receiver does not know the old group. It answers a REG2 from an unregistered address with REG_NGP (rule <a class="rule" href="#REG-05">REG-05</a>).</p>
+      <p id="section-12.1-2">While at least one link is registered, the group still exists, and a sender keeps it. A REG_NGP on another link is then no reason for a new group. When all links are dead, a sender sends REG2 with the group ID that it has (rule <a class="rule" href="#REG-18">REG-18</a>). A REG3 means that the group still exists, and a REG_NGP that it is gone. The sender then sends REG1 (rule <a class="rule" href="#REG-06">REG-06</a>), and all its links join the new group.</p>
+      <p id="section-12.1-3">If nothing answers the REG2, the sender knows neither whether the path works nor whether the group exists. It sends REG2 again on its links, within rule <a class="rule" href="#ERR-03">ERR-03</a>, and waits for REG3 or REG_NGP. Until then it normally sends no SRT datagrams (rules <a class="rule" href="#REG-12">REG-12</a> and <a class="rule" href="#DATA-01">DATA-01</a>). If it follows rule <a class="rule" href="#REG-19">REG-19</a>, it sends REG1 only on a link where REG_NGP has come back. Each REG1 that the receiver accepts can create a group, so one at a time is enough. If the old address of a link is still registered in another group, a REG2 can go unanswered, see <a href="#tab-answers">Table 2</a>. A new socket avoids this.</p>
+      <p id="section-12.1-4">A REG3 carries no group ID. A REG3 that was sent for the old group and arrives late looks like one for the new group. A sender that opens a new socket for each link when it creates a new group cannot mix them up.</p>
+      <p id="section-12.1-5">A new group does not bring the old SRT session back by itself. The SRT endpoint sees a new peer address, so the SRT caller may have to connect again.</p>
+    </section>
+  </section>
+  <section id="section-13">
+    <h2 id="operation"><a id="name-operation" href="#section-13">13. Operation</a></h2>
+    <section id="section-13.1">
+      <h3 id="start"><a id="name-start-of-a-receiver" href="#section-13.1">13.1. Start of a receiver</a></h3>
+      <p id="section-13.1-1">A receiver can be started before its SRT endpoint, and some receivers wait for the endpoint for a short time before they open their port. A sender that follows rule <a class="rule" href="#REG-19">REG-19</a> therefore repeats its probe, within rule <a class="rule" href="#ERR-03">ERR-03</a>, until the receiver answers.</p>
+    </section>
+    <section id="section-13.2">
+      <h3 id="ports"><a id="name-addresses-and-ports" href="#section-13.2">13.2. Addresses and ports</a></h3>
+      <p id="section-13.2-1">There is no assigned port. Many receivers listen on UDP port 5000 by default. IANA lists this number for another service.</p>
+      <p id="section-13.2-2">SRTLA2 works over IPv4 and IPv6. The packets are the same. One group can hold links of both families. A program can support only one of them.</p>
+    </section>
+    <section id="section-13.3">
+      <h3 id="uri"><a id="name-uri" href="#section-13.3">13.3. URI</a></h3>
+      <p id="section-13.3-1">Programs that take a Uniform Resource Identifier (URI) [<a href="#RFC3986">RFC3986</a>] use this form:</p>
+      <figure id="figure-11" tabindex="0">
+        <pre>srtla://HOST:PORT?NAME=VALUE&amp;NAME=VALUE</pre>
+        <figcaption id="fig-uri"><a id="name-form-of-a-uri" href="#figure-11">Figure 11</a>: Form of a URI</figcaption>
+      </figure>
+      <p id="section-13.3-3">HOST and PORT are the address of the receiver. The part after <code>?</code>, the query, holds options for the SRT caller. Nothing in the URI goes into an SRTLA2 packet. The names of the options are those of the SRT tools [<a href="#SRTURI">SRTURI</a>]. A typical URI looks like this:</p>
+      <figure id="figure-12" tabindex="0">
+        <pre>srtla://live.example:5000?streamid=STREAMKEY</pre>
+        <figcaption id="fig-uri-example"><a id="name-uri-with-a-stream-key" href="#figure-12">Figure 12</a>: URI with a stream key</figcaption>
+      </figure>
+      <p id="section-13.3-5">What services call a stream key is the stream ID of SRT. SRT carries it in its own handshake, and the SRT endpoint checks it. An SRTLA2 receiver does not need it.</p>
+      <p id="section-13.3-6">Senders that know both schemes read <code>srt://</code> as SRT without SRTLA2. Neither scheme is registered.</p>
+      <section id="section-13.3.1">
+        <h4 id="reading-a-uri"><a id="name-reading-a-uri" href="#section-13.3.1">13.3.1. Reading a URI</a></h4>
+        <p id="section-13.3.1-1">The query is split first and decoded afterwards, as Section 2.4 of [<a href="#RFC3986">RFC3986</a>] describes it for URIs in general. It is split at each <code>&amp;</code>, and each part at its first <code>=</code>. Then each name and each value is decoded once. So <code>%26</code> in a value stays part of the value.</p>
+        <p id="section-13.3.1-2">A sender that takes a URI <strong>SHOULD</strong> use port 5000 if the URI names no port (<a class="rule" id="URI-01" href="#URI-01">URI-01</a>). Some programs refuse such a URI, so it is best to write the port in every URI.</p>
+        <p id="section-13.3.1-3">A sender <strong>SHOULD</strong> ignore an option in the query whose name it does not know (<a class="rule" id="URI-02" href="#URI-02">URI-02</a>). One URI can then serve several programs.</p>
+        <p id="section-13.3.1-4">A sender <strong>SHOULD</strong> ignore a path in the URI and not use it, for example as the stream key (<a class="rule" id="URI-03" href="#URI-03">URI-03</a>). Programs that do so and programs that ignore the path would send different stream keys for the same URI.</p>
+        <p id="section-13.3.1-5">A sender <strong>SHOULD</strong> tell the user the name, but not the value, of each option that it ignores, and that it ignores a path (<a class="rule" id="URI-04" href="#URI-04">URI-04</a>). A value can be secret, and so can the text of a path. Without a notice, a mistyped name goes unseen.</p>
+        <p id="section-13.3.1-6">A sender <strong>SHOULD NOT</strong> start an unencrypted stream if the URI has an option <code>passphrase</code> (<a class="rule" id="URI-05" href="#URI-05">URI-05</a>). The user would believe that the stream is encrypted.</p>
+      </section>
+      <section id="section-13.3.2">
+        <h4 id="writing-a-uri"><a id="name-writing-a-uri" href="#section-13.3.2">13.3.2. Writing a URI</a></h4>
+        <p id="section-13.3.2-1">A value that consists of letters, digits, <code>-</code>, <code>.</code>, <code>_</code> and <code>~</code> can stand as it is. Other characters can be written as described in Section 2.1 of [<a href="#RFC3986">RFC3986</a>]: <code>%25</code> for the percent sign, <code>%26</code> for <code>&amp;</code>, <code>%23</code> for <code>#</code>, <code>%2B</code> for <code>+</code> and <code>%20</code> for a space. Some programs turn a plain <code>+</code> into a space and others leave it, so <code>%20</code> and <code>%2B</code> are the safe forms. Some programs do not decode a value at all. A stream key of letters, digits, <code>-</code>, <code>.</code> and <code>_</code> is therefore the safest choice. Appendix B of [<a href="#SRT">SRT</a>] recommends a form of the stream ID that starts with <code>#!::</code>. In a URI this is <code>%23!::</code>.</p>
+        <p id="section-13.3.2-2">An IPv6 address stands in square brackets, for example <code>srtla://[2001:db8::10]:5000</code>. An SRTLA2 URI has no user name and no password before the host. What a program does with an option that appears twice is open.</p>
+      </section>
+    </section>
+    <section id="section-13.4">
+      <h3 id="mtu"><a id="name-datagram-size" href="#section-13.4">13.4. Datagram size</a></h3>
+      <p id="section-13.4-1">SRTLA2 adds no framing to SRT datagrams and does not split them. A program <strong>MUST</strong> be able to pass on SRT datagrams of up to 1472 bytes over IPv4 and up to 1452 bytes over IPv6 in full (<a class="rule" id="OPS-02" href="#OPS-02">OPS-02</a>). These sizes fill an IP packet of 1500 bytes. If the links or the SRT endpoint use both versions, the smaller size is enough. The rule concerns the buffers of the program. A path can carry less. What a program does with a longer datagram is open. All sizes here are UDP payload.</p>
+      <p id="section-13.4-2">The smallest link limits the size, since a packet can go over any link. Every IPv6 link can carry an IP packet of 1280 bytes [<a href="#RFC8200">RFC8200</a>]. Without extension headers this leaves 1232 bytes of UDP payload. A mobile link or a tunnel may carry less than 1500 bytes per packet. [<a href="#RFC8899">RFC8899</a>] describes how to find the size of a path.</p>
+    </section>
+    <section id="section-13.5">
+      <h3 id="nat-ka"><a id="name-nat-and-keepalive" href="#section-13.5">13.5. NAT and KEEPALIVE</a></h3>
+      <p id="section-13.5-1">Section 3.5 of [<a href="#RFC8085">RFC8085</a>] recommends that an application which needs keepalive messages for middleboxes sends them at most once every 15 seconds. KEEPALIVE in SRTLA2 runs about once per second and departs from this, because it also finds dead links. With only a few links the extra traffic is small.</p>
+      <p id="section-13.5-2">[<a href="#RFC4787">RFC4787</a>] requires a NAT to keep a UDP entry for at least two minutes. Shorter times are allowed for a destination port from 0 to 1023, where they are made for the application registered for that port. [<a href="#RFC8085">RFC8085</a>] notes that many devices use less time.</p>
+    </section>
+  </section>
+  <section id="section-14">
+    <h2 id="related"><a id="name-other-ways-to-use-several-p" href="#section-14">14. Other Ways to Use Several Paths</a></h2>
+    <p id="section-14-1">This section is informative.</p>
+    <dl id="section-14-2">
+      <dt>Link aggregation in layer 2:</dt>
+      <dd id="section-14-2.2.1">[<a href="#LAG">LAG</a>] joins parallel point-to-point links so that they look like one link. Both ends of the links must take part. Two modems of different operators do not end at the same device, so this does not fit.</dd>
+      <dt>Multipath TCP:</dt>
+      <dd id="section-14-2.4.1">[<a href="#RFC8684">RFC8684</a>] uses several paths for one TCP connection. TCP delivers every byte in order, so a lost packet delays all later ones. Live video often prefers to skip data that is too late.</dd>
+      <dt>Multipath QUIC:</dt>
+      <dd id="section-14-2.6.1">[<a href="#RFC10069">RFC10069</a>] lets one QUIC connection use several paths. Like SRTLA2, it leaves the choice of path to the implementation.</dd>
+      <dt>SRT socket groups:</dt>
+      <dd id="section-14-2.8.1">[<a href="#SRTGROUPS">SRTGROUPS</a>] describes groups inside SRT. Broadcast sends every packet over all links. Backup uses one link until it fails or becomes unstable. The document describes balancing, which would add up the capacity of the links, as under development (SRT 1.5.7).</dd>
+      <dt>RIST:</dt>
+      <dd id="section-14-2.10.1">[<a href="#RIST">RIST</a>] has optional support for splitting one stream over several channels, or sending it over all of them. It is a different protocol from SRT.</dd>
+    </dl>
+    <p id="section-14-3">SRTLA2 needs no change in SRT, in the operating system or in the network. The SRT caller and listener see an ordinary UDP peer.</p>
+  </section>
+  <section id="section-15">
+    <h2 id="security-considerations"><a id="name-security-considerations" href="#section-15">15. Security Considerations</a></h2>
+    <p id="section-15-1">This section looks at two kinds of attackers, in the sense of [<a href="#RFC3552">RFC3552</a>]. One can read, change, hold back and repeat the packets of one or more links. The other can only send packets, also with forged source addresses.</p>
+    <p id="section-15-2">SRTLA2 itself stops neither of them. An attacker on a link can read all SRTLA2 packets, drop or delay traffic, forge ACK and KEEPALIVE, and use a group ID that it has read. A repeated REG2 from another address adds a link as long as the group exists. An attacker on all links can stop the stream. An attacker who can only send has to guess the group ID or a link address, or can fill the group table.</p>
+    <p id="section-15-3">The security of SRT, of the hosts and of the path between a receiver and its SRT endpoint is not covered here.</p>
+    <p id="section-15-4">SRTLA2 has no authentication and no encryption. SRT can encrypt the payload of its data packets. SRT headers, SRT control packets and all SRTLA2 packets stay readable.</p>
+    <section id="section-15.1">
+      <h3 id="groupid"><a id="name-group-id" href="#section-15.1">15.1. Group ID</a></h3>
+      <p id="section-15.1-1">Whoever knows the group ID can add a link to the group. The group ID travels in clear text in each REG2 that adds a link, so anyone who can read one link can try this, within the limits of the receiver. The new link gets a copy of each SRT ACK. It can also receive other return traffic from receivers that use the last-used link.</p>
+      <p id="section-15.1-2">An attacker who cannot read a link has to guess the group ID. How hard this is depends on the random sources of both sides [<a href="#RFC4086">RFC4086</a>]. A program <strong>MUST NOT</strong> write the group ID to a log in readable form (<a class="rule" id="SEC-01" href="#SEC-01">SEC-01</a>). A receiver <strong>SHOULD</strong> compare the group ID in constant time (<a class="rule" id="SEC-02" href="#SEC-02">SEC-02</a>), so that the time of the answer does not show how many bytes were right. The rule concerns the whole search for the group, and a hash table alone does not promise this. It is only a recommendation, because 128 random bytes cannot be guessed and the differences in time are small compared with those of a mobile network.</p>
+    </section>
+    <section id="section-15.2">
+      <h3 id="urisecrets"><a id="name-secrets-in-a-uri" href="#section-15.2">15.2. Secrets in a URI</a></h3>
+      <p id="section-15.2-1">A URI can contain a stream key and a passphrase. Whoever has the stream key can send a stream in the place of the user. Such a URI needs the same care as a password, also in logs, on a screen that viewers see, and in settings that users share.</p>
+      <p id="section-15.2-2">SRTLA2 does not hide the stream key. SRT sends the stream ID in its handshake without encryption, so anyone who can read a link that carries the handshake can read it.</p>
+    </section>
+    <section id="section-15.3">
+      <h3 id="injected-packets"><a id="name-injected-packets" href="#section-15.3">15.3. Injected packets</a></h3>
+      <p id="section-15.3-1">The receiver handles a datagram with the source address and port of a link as a packet of that link. An attacker who can forge this address can insert SRT packets, KEEPALIVE and, with the group ID, REG2. SRT encryption does not protect SRT control packets.</p>
+      <p id="section-15.3-2">A sender that does not look at the source address takes the same packets from anyone who knows its port. A sender <strong>SHOULD</strong> accept packets only from the address of the receiver (<a class="rule" id="SEC-03" href="#SEC-03">SEC-03</a>). A sender whose receiver answers from another address, for example a host with several IP addresses, cannot do this.</p>
+    </section>
+    <section id="section-15.4">
+      <h3 id="exhaustion"><a id="name-exhaustion" href="#section-15.4">15.4. Exhaustion</a></h3>
+      <p id="section-15.4-1">REG1 makes the receiver store state before it knows that the source address is real. A receiver can limit the number of groups. An attacker who fills the table blocks new senders until a place is free. A limit for each IP address also hits senders that share one address behind a NAT.</p>
+      <p id="section-15.4-2">A receiver <strong>SHOULD</strong> limit how many groups it keeps that have not carried an SRT data packet (<a class="rule" id="SEC-04" href="#SEC-04">SEC-04</a>). A limit on all groups does this too. A receiver that only known senders can reach can do without a limit.</p>
+    </section>
+    <section id="section-15.5">
+      <h3 id="amplification"><a id="name-amplification" href="#section-15.5">15.5. Amplification</a></h3>
+      <p id="section-15.5-1">A datagram from an unknown address gets no answer unless it is a REG1 or REG2 of 258 bytes (rule <a class="rule" href="#ERR-01">ERR-01</a>). A datagram with a forged source address still makes the receiver send to the forged address, and a REG1 makes it store a group. A receiver <strong>MUST</strong> limit, for each source IP address, how many REG1 and REG2 it handles in a given time (<a class="rule" id="SEC-06" href="#SEC-06">SEC-06</a>). It can drop the others without an answer. A REG1 or REG2 that it answers counts toward the limit, also when the answer is REG_ERR. Without such a limit, a stream of datagrams with a forged source address makes the receiver send a stream of answers to that address. A receiver needs to answer a REG1 or REG2 only within this limit. A REG1 that it drops creates no group. How many it lets through is up to the receiver. The limit needs to leave room for a sender that registers 8 links from one IP address (rule <a class="rule" href="#REG-17">REG-17</a>), and for several senders behind one NAT, see <a href="#exhaustion">Section 15.4</a>.</p>
+      <p id="section-15.5-2">A receiver <strong>SHOULD NOT</strong> send an answer that is longer than the packet it answers (<a class="rule" id="SEC-07" href="#SEC-07">SEC-07</a>). This holds for the answers to REG1, REG2 and KEEPALIVE, padding included. An ACK and the SRT datagrams from the SRT endpoint are not answers in this sense, and neither is a KEEPALIVE that a receiver sends on its own. A receiver that follows this rule sends no answer with more bytes of UDP payload than the datagram that caused it.</p>
+      <p id="section-15.5-3">One SRT ACK from the endpoint is copied to all links. An attacker who knows a group ID could register a forged address and send this traffic there. A receiver <strong>MUST</strong> limit the number of links in a group (<a class="rule" id="SEC-05" href="#SEC-05">SEC-05</a>).</p>
+    </section>
+  </section>
+  <section id="section-16">
+    <h2 id="privacy-considerations"><a id="name-privacy-considerations" href="#section-16">16. Privacy Considerations</a></h2>
+    <p id="section-16-1">The group ID is the same in the REG2 packets of all links. An observer of two networks who sees them can tell that the links belong to one sender. [<a href="#RFC6973">RFC6973</a>] calls this correlation. SRT headers make it likely too: during a session, the destination SRT socket ID is the same on all links in one direction, and a packet that is sent again on another link has the same sequence number there.</p>
+    <p id="section-16-2">A receiver sees the address of each link. The addresses show which networks the sender uses, and roughly where it is. The 38-byte KEEPALIVE also contains the window, round-trip time and bitrate of each link, in clear text.</p>
+  </section>
+  <section id="section-17">
+    <h2 id="iana-considerations"><a id="name-iana-considerations" href="#section-17">17. IANA Considerations</a></h2>
+    <p id="section-17-1">This document has no IANA actions.</p>
+    <p id="section-17-2">On 2 December 2026 the IANA registries listed neither a port or service name [<a href="#RFC6335">RFC6335</a>] nor a URI scheme [<a href="#RFC7595">RFC7595</a>] called <code>srt</code> or <code>srtla</code>. UDP port 5000 is assigned to another service.</p>
+  </section>
+  <section id="section-18">
+    <h2 id="sec-combined-references"><a id="name-references" href="#section-18">18. References</a></h2>
+    <section id="section-18.1">
+      <h3 id="sec-normative-references"><a id="name-normative-references" href="#section-18.1">18.1. Normative References</a></h3>
+      <dl>
+        <dt id="RFC0768">[RFC0768]</dt>
+        <dd>Postel, J., "<cite>User Datagram Protocol</cite>", STD 6, RFC 768, DOI 10.17487/RFC768, <time datetime="1980-08">August 1980</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc768">https://www.rfc-editor.org/rfc/rfc768</a>&gt;.</dd>
+        <dt id="RFC2119">[RFC2119]</dt>
+        <dd>Bradner, S., "<cite>Key words for use in RFCs to Indicate Requirement Levels</cite>", BCP 14, RFC 2119, DOI 10.17487/RFC2119, <time datetime="1997-03">March 1997</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;.</dd>
+        <dt id="RFC3986">[RFC3986]</dt>
+        <dd>Berners-Lee, T., Fielding, R., and L. Masinter, "<cite>Uniform Resource Identifier (URI): Generic Syntax</cite>", STD 66, RFC 3986, DOI 10.17487/RFC3986, <time datetime="2005-01">January 2005</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc3986">https://www.rfc-editor.org/rfc/rfc3986</a>&gt;.</dd>
+        <dt id="RFC8174">[RFC8174]</dt>
+        <dd>Leiba, B., "<cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite>", BCP 14, RFC 8174, DOI 10.17487/RFC8174, <time datetime="2017-05">May 2017</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;.</dd>
+      </dl>
+    </section>
+    <section id="section-18.2">
+      <h3 id="sec-informative-references"><a id="name-informative-references" href="#section-18.2">18.2. Informative References</a></h3>
+      <dl>
+        <dt id="BELABOX">[BELABOX]</dt>
+        <dd>BELABOX, "<cite>srtla: SRT transport proxy with link aggregation</cite>", <time datetime="2026">2026</time>, &lt;<a href="https://github.com/BELABOX/srtla">https://github.com/BELABOX/srtla</a>&gt;.</dd>
+        <dt id="IMPL">[IMPL]</dt>
+        <dd>IRL Commons, "<cite>SRTLA2 Implementations</cite>", <time datetime="2026-12">December 2026</time>, &lt;<a href="https://srtla2.irlcommons.org/implementations">https://srtla2.irlcommons.org/implementations</a>&gt;.</dd>
+        <dt id="LAG">[LAG]</dt>
+        <dd>IEEE, "<cite>IEEE Standard for Local and Metropolitan Area Networks--Link Aggregation</cite>", IEEE Std 802.1AX-2020, <time datetime="2020">2020</time>, &lt;<a href="https://1.ieee802.org/tsn/802-1ax-rev/">https://1.ieee802.org/tsn/802-1ax-rev/</a>&gt;.</dd>
+        <dt id="RFC3552">[RFC3552]</dt>
+        <dd>Rescorla, E. and B. Korver, "<cite>Guidelines for Writing RFC Text on Security Considerations</cite>", BCP 72, RFC 3552, DOI 10.17487/RFC3552, <time datetime="2003-07">July 2003</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc3552">https://www.rfc-editor.org/rfc/rfc3552</a>&gt;.</dd>
+        <dt id="RFC4086">[RFC4086]</dt>
+        <dd>Eastlake 3rd, D., Schiller, J., and S. Crocker, "<cite>Randomness Requirements for Security</cite>", BCP 106, RFC 4086, DOI 10.17487/RFC4086, <time datetime="2005-06">June 2005</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc4086">https://www.rfc-editor.org/rfc/rfc4086</a>&gt;.</dd>
+        <dt id="RFC4787">[RFC4787]</dt>
+        <dd>Audet, F., Ed. and C. Jennings, "<cite>Network Address Translation (NAT) Behavioral Requirements for Unicast UDP</cite>", BCP 127, RFC 4787, DOI 10.17487/RFC4787, <time datetime="2007-01">January 2007</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc4787">https://www.rfc-editor.org/rfc/rfc4787</a>&gt;.</dd>
+        <dt id="RFC6335">[RFC6335]</dt>
+        <dd>Cotton, M., Eggert, L., Touch, J., Westerlund, M., and S. Cheshire, "<cite>Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry</cite>", BCP 165, RFC 6335, DOI 10.17487/RFC6335, <time datetime="2011-08">August 2011</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc6335">https://www.rfc-editor.org/rfc/rfc6335</a>&gt;.</dd>
+        <dt id="RFC6709">[RFC6709]</dt>
+        <dd>Carpenter, B., Aboba, B., Ed., and S. Cheshire, "<cite>Design Considerations for Protocol Extensions</cite>", RFC 6709, DOI 10.17487/RFC6709, <time datetime="2012-09">September 2012</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc6709">https://www.rfc-editor.org/rfc/rfc6709</a>&gt;.</dd>
+        <dt id="RFC6973">[RFC6973]</dt>
+        <dd>Cooper, A., Tschofenig, H., Aboba, B., Peterson, J., Morris, J., Hansen, M., and R. Smith, "<cite>Privacy Considerations for Internet Protocols</cite>", RFC 6973, DOI 10.17487/RFC6973, <time datetime="2013-07">July 2013</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc6973">https://www.rfc-editor.org/rfc/rfc6973</a>&gt;.</dd>
+        <dt id="RFC7595">[RFC7595]</dt>
+        <dd>Thaler, D., Ed., Hansen, T., and T. Hardie, "<cite>Guidelines and Registration Procedures for URI Schemes</cite>", BCP 35, RFC 7595, DOI 10.17487/RFC7595, <time datetime="2015-06">June 2015</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc7595">https://www.rfc-editor.org/rfc/rfc7595</a>&gt;.</dd>
+        <dt id="RFC8085">[RFC8085]</dt>
+        <dd>Eggert, L., Fairhurst, G., and G. Shepherd, "<cite>UDP Usage Guidelines</cite>", BCP 145, RFC 8085, DOI 10.17487/RFC8085, <time datetime="2017-03">March 2017</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc8085">https://www.rfc-editor.org/rfc/rfc8085</a>&gt;.</dd>
+        <dt id="RFC8200">[RFC8200]</dt>
+        <dd>Deering, S. and R. Hinden, "<cite>Internet Protocol, Version 6 (IPv6) Specification</cite>", STD 86, RFC 8200, DOI 10.17487/RFC8200, <time datetime="2017-07">July 2017</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc8200">https://www.rfc-editor.org/rfc/rfc8200</a>&gt;.</dd>
+        <dt id="RFC8684">[RFC8684]</dt>
+        <dd>Ford, A., Raiciu, C., Handley, M., Bonaventure, O., and C. Paasch, "<cite>TCP Extensions for Multipath Operation with Multiple Addresses</cite>", RFC 8684, DOI 10.17487/RFC8684, <time datetime="2020-03">March 2020</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc8684">https://www.rfc-editor.org/rfc/rfc8684</a>&gt;.</dd>
+        <dt id="RFC8899">[RFC8899]</dt>
+        <dd>Fairhurst, G., Jones, T., Tüxen, M., Rüngeler, I., and T. Völker, "<cite>Packetization Layer Path MTU Discovery for Datagram Transports</cite>", RFC 8899, DOI 10.17487/RFC8899, <time datetime="2020-09">September 2020</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc8899">https://www.rfc-editor.org/rfc/rfc8899</a>&gt;.</dd>
+        <dt id="RFC9170">[RFC9170]</dt>
+        <dd>Thomson, M. and T. Pauly, "<cite>Long-Term Viability of Protocol Extension Mechanisms</cite>", RFC 9170, DOI 10.17487/RFC9170, <time datetime="2021-12">December 2021</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc9170">https://www.rfc-editor.org/rfc/rfc9170</a>&gt;.</dd>
+        <dt id="RFC10069">[RFC10069]</dt>
+        <dd>Liu, Y., Ed., Ma, Y., De Coninck, Q., Ed., Bonaventure, O., Huitema, C., and M. Kühlewind, Ed., "<cite>Managing Multiple Paths for a QUIC Connection</cite>", RFC 10069, DOI 10.17487/RFC10069, <time datetime="2026-11">November 2026</time>, &lt;<a href="https://www.rfc-editor.org/rfc/rfc10069">https://www.rfc-editor.org/rfc/rfc10069</a>&gt;.</dd>
+        <dt id="RIST">[RIST]</dt>
+        <dd>Video Services Forum, "<cite>Reliable Internet Stream Transport (RIST) Protocol Specification - Simple Profile</cite>", VSF TR-06-1:2020, <time datetime="2020-06">June 2020</time>, &lt;<a href="https://static.vsf.tv/download/technical_recommendations/VSF_TR-06-1_2020_06_25.pdf">https://static.vsf.tv/download/technical_recommendations/VSF_TR-06-1_2020_06_25.pdf</a>&gt;.</dd>
+        <dt id="SRT">[SRT]</dt>
+        <dd>Sharabayko, M., Sharabayko, M., Dube, J., Kim, J., and J. Kim, "<cite>The SRT Protocol</cite>", Work in Progress, Internet-Draft, draft-sharabayko-srt-01, <time datetime="2021-09-07">7 September 2021</time>, &lt;<a href="https://datatracker.ietf.org/doc/html/draft-sharabayko-srt-01">https://datatracker.ietf.org/doc/html/draft-sharabayko-srt-01</a>&gt;.</dd>
+        <dt id="SRTGROUPS">[SRTGROUPS]</dt>
+        <dd>Haivision, "<cite>SRT Socket Groups</cite>", <time datetime="2026-08">August 2026</time>, &lt;<a href="https://github.com/Haivision/srt/blob/v1.5.7/docs/features/socket-groups.md">https://github.com/Haivision/srt/blob/v1.5.7/docs/features/socket-groups.md</a>&gt;.</dd>
+        <dt id="SRTOPTIONS">[SRTOPTIONS]</dt>
+        <dd>Haivision, "<cite>SRT API Socket Options</cite>", <time datetime="2026-08">August 2026</time>, &lt;<a href="https://github.com/Haivision/srt/blob/v1.5.7/docs/API/API-socket-options.md">https://github.com/Haivision/srt/blob/v1.5.7/docs/API/API-socket-options.md</a>&gt;.</dd>
+        <dt id="SRTURI">[SRTURI]</dt>
+        <dd>Haivision, "<cite>srt-live-transmit</cite>", <time datetime="2026-08">August 2026</time>, &lt;<a href="https://github.com/Haivision/srt/blob/v1.5.7/docs/apps/srt-live-transmit.md">https://github.com/Haivision/srt/blob/v1.5.7/docs/apps/srt-live-transmit.md</a>&gt;.</dd>
+      </dl>
+    </section>
+  </section>
+  <section id="appendix-A">
+    <h2 id="untested"><a id="name-rules-without-an-outside-te" href="#appendix-A">Appendix A. Rules Without an Outside Test</a></h2>
+    <p id="appendix-A-1">A test that sees only packets cannot tell whether a program follows these rules. Checking them means reading the source code.</p>
+    <dl id="appendix-A-3">
+      <dt><a class="rule" href="#ACK-04">ACK-04</a>:</dt>
+      <dd id="appendix-A-3.2.1">It concerns the bookkeeping of the sender. Packets show only its effect on link selection.</dd>
+      <dt><a class="rule" href="#REG-04">REG-04</a>, <a class="rule" href="#REG-13">REG-13</a>:</dt>
+      <dd id="appendix-A-3.4.1">Packets do not show which random source was used.</dd>
+      <dt><a class="rule" href="#EXT-01">EXT-01</a>, <a class="rule" href="#EXT-03">EXT-03</a>:</dt>
+      <dd id="appendix-A-3.6.1">They concern how a program uses a value. A receiver returns a KEEPALIVE in the same way whether it uses the statistics or not.</dd>
+      <dt><a class="rule" href="#SEC-01">SEC-01</a>, <a class="rule" href="#SEC-02">SEC-02</a>:</dt>
+      <dd id="appendix-A-3.8.1">They concern log files and the time of a comparison inside the receiver.</dd>
+      <dt><a class="rule" href="#SEC-06">SEC-06</a>:</dt>
+      <dd id="appendix-A-3.10.1">The numbers of the limit are up to the receiver. A receiver with a high limit looks the same as one without a limit.</dd>
+      <dt><a class="rule" href="#URI-04">URI-04</a>:</dt>
+      <dd id="appendix-A-3.12.1">It concerns what a program shows to its user.</dd>
+    </dl>
+  </section>
+  <section id="appendix-B">
+    <h2 id="openpoints"><a id="name-open-points" href="#appendix-B">Appendix B. Open Points</a></h2>
+    <p id="appendix-B-1">This document leaves the following choices to the programs on purpose. Programs differ there, and still work together.</p>
+    <dl id="appendix-B-2">
+      <dt>REG_NGP outside rule <a class="rule" href="#REG-06">REG-06</a>:</dt>
+      <dd id="appendix-B-2.2.1">What a sender does with it, see <a href="#recovery">Section 12.1</a>.</dd>
+      <dt>Activity of a link:</dt>
+      <dd id="appendix-B-2.4.1">Packets other than SRT datagrams and KEEPALIVE can count or not count (rules <a class="rule" href="#TMO-01">TMO-01</a> and <a class="rule" href="#TMO-05">TMO-05</a>).</dd>
+      <dt>REG1 or REG2 of a wrong length:</dt>
+      <dd id="appendix-B-2.6.1">A receiver can drop it or treat it like another datagram of the link (rules <a class="rule" href="#FMT-01">FMT-01</a>, <a class="rule" href="#FMT-02">FMT-02</a> and <a class="rule" href="#FMT-08">FMT-08</a>).</dd>
+      <dt>REG_ERR at a sender:</dt>
+      <dd id="appendix-B-2.8.1">A sender can log it, wait, stop or ignore it. The only rule here is <a class="rule" href="#FMT-03">FMT-03</a>: padding makes no difference for registration and for whether a link is alive.</dd>
+      <dt>Short ACK:</dt>
+      <dd id="appendix-B-2.10.1">A receiver can send an ACK with fewer than 10 entries (rule <a class="rule" href="#ACK-02">ACK-02</a>).</dd>
+      <dt>REG2 from an address that sent REG1 for another group:</dt>
+      <dd id="appendix-B-2.12.1">A receiver can answer REG_ERR or REG3, see <a href="#answers">Section 5.3</a>.</dd>
+      <dt>ACK with a length that is not a multiple of 4:</dt>
+      <dd id="appendix-B-2.14.1">A sender can ignore it or read the complete entries.</dd>
+      <dt>Late REG2 answers:</dt>
+      <dd id="appendix-B-2.16.1">A sender can take a late answer of its current attempt (rules <a class="rule" href="#REG-02">REG-02</a> and <a class="rule" href="#REG-15">REG-15</a>). This works only if it then uses that group on all its links. A receiver can refuse a link that is still registered in the old group, see <a href="#answers">Section 5.3</a>.</dd>
+      <dt>REG_NAK:</dt>
+      <dd id="appendix-B-2.18.1">What a sender does with one, see <a href="#tab-types">Table 1</a>.</dd>
+      <dt>Life of a group after its last link:</dt>
+      <dd id="appendix-B-2.20.1">Any time, down to zero. Rules <a class="rule" href="#TMO-04">TMO-04</a> and <a class="rule" href="#TMO-06">TMO-06</a> cover only a pending group.</dd>
+      <dt>Option that appears twice in a URI:</dt>
+      <dd id="appendix-B-2.22.1">A sender can use the first value, use the last one, or refuse the URI.</dd>
+      <dt>Second REG1 before the link is registered:</dt>
+      <dd id="appendix-B-2.24.1">A receiver can refuse it, send the same REG2 again if the Sender ID is the same, or create a second group, see <a href="#answers">Section 5.3</a>.</dd>
+      <dt>SRT NAK from the endpoint:</dt>
+      <dd id="appendix-B-2.26.1">A receiver can send it on all registered links, on some of them, or on one, see <a href="#data">Section 6</a>.</dd>
+      <dt>SRT endpoint is lost:</dt>
+      <dd id="appendix-B-2.28.1">A receiver can remove the group or keep it, see <a href="#endpoint">Section 6.1</a>.</dd>
+      <dt>Datagrams that are longer than rule <a class="rule" href="#OPS-02">OPS-02</a> covers:</dt>
+      <dd id="appendix-B-2.30.1">A program can pass them on, cut them off or drop them, see <a href="#mtu">Section 13.4</a>.</dd>
+      <dt>Link selection:</dt>
+      <dd id="appendix-B-2.32.1">Any method, see <a href="#selection">Section 10</a>.</dd>
+    </dl>
+  </section>
+  <section id="appendix-C">
+    <h2 id="vectors"><a id="name-test-packets" href="#appendix-C">Appendix C. Test Packets</a></h2>
+    <p id="appendix-C-1">Offsets and bytes are in hexadecimal. Numbers in the packets, in network byte order:</p>
+    <dl id="appendix-C-2">
+      <dt>Time stamp:</dt>
+      <dd id="appendix-C-2.2.1">1700000000000 ms.</dd>
+      <dt>keepalive-extended:</dt>
+      <dd id="appendix-C-2.4.1">Connection ID 7, Window 20000, In Flight 12, RTT 45 ms, NAK Count 3, Bitrate 625000 bytes per second.</dd>
+      <dt>ack-10, ack-1:</dt>
+      <dd id="appendix-C-2.6.1">Sequence numbers from 305419896 (0x12345678) on, each one higher.</dd>
+      <dt>reg1, reg2:</dt>
+      <dd id="appendix-C-2.8.1">The Sender ID is 0x00 to 0x7f. The Receiver ID in reg2 is 0x80 to 0xff. Both are made up for this appendix. Rules <a class="rule" href="#REG-04">REG-04</a> and <a class="rule" href="#REG-13">REG-13</a> cover how real ones are made.</dd>
+      <dt>keepalive-bare-padded, keepalive-timestamp-padded:</dt>
+      <dd id="appendix-C-2.10.1">Padded with zero bytes up to 32 bytes, as some receivers answer (rule <a class="rule" href="#FMT-03">FMT-03</a>). The first one can also be read as a time stamp of zero, see rule <a class="rule" href="#EXT-03">EXT-03</a>.</dd>
+      <dt>reg3-padded:</dt>
+      <dd id="appendix-C-2.12.1">A REG3 with zero bytes up to 32 bytes.</dd>
+    </dl>
+    <figure id="figure-13" tabindex="0">
+      <pre>0000  90 00</pre>
+      <figcaption><a id="name-test-packet-keepalive-bare-" href="#figure-13">Figure 13</a>: Test packet keepalive-bare, 2 bytes</figcaption>
+    </figure>
+    <figure id="figure-14" tabindex="0">
+      <pre>0000  90 00 00 00 01 8b cf e5 68 00</pre>
+      <figcaption><a id="name-test-packet-keepalive-times" href="#figure-14">Figure 14</a>: Test packet keepalive-timestamp, 10 bytes</figcaption>
+    </figure>
+    <figure id="figure-15" tabindex="0">
+      <pre>0000  90 00 00 00 01 8b cf e5 68 00 c0 1f 00 01 00 00
+0010  00 07 00 00 4e 20 00 00 00 0c 00 00 00 2d 00 00
+0020  00 03 00 09 89 68</pre>
+      <figcaption><a id="name-test-packet-keepalive-exten" href="#figure-15">Figure 15</a>: Test packet keepalive-extended, 38 bytes</figcaption>
+    </figure>
+    <figure id="figure-16" tabindex="0">
+      <pre>0000  90 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</pre>
+      <figcaption><a id="name-test-packet-keepalive-bare-p" href="#figure-16">Figure 16</a>: Test packet keepalive-bare-padded, 32 bytes</figcaption>
+    </figure>
+    <figure id="figure-17" tabindex="0">
+      <pre>0000  90 00 00 00 01 8b cf e5 68 00 00 00 00 00 00 00
+0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</pre>
+      <figcaption><a id="name-test-packet-keepalive-timest" href="#figure-17">Figure 17</a>: Test packet keepalive-timestamp-padded, 32 bytes</figcaption>
+    </figure>
+    <figure id="figure-18" tabindex="0">
+      <pre>0000  91 00 00 00 12 34 56 78 12 34 56 79 12 34 56 7a
+0010  12 34 56 7b 12 34 56 7c 12 34 56 7d 12 34 56 7e
+0020  12 34 56 7f 12 34 56 80 12 34 56 81</pre>
+      <figcaption><a id="name-test-packet-ack-10-44-bytes" href="#figure-18">Figure 18</a>: Test packet ack-10, 44 bytes</figcaption>
+    </figure>
+    <figure id="figure-19" tabindex="0">
+      <pre>0000  91 00 00 00 12 34 56 78</pre>
+      <figcaption><a id="name-test-packet-ack-1-8-bytes" href="#figure-19">Figure 19</a>: Test packet ack-1, 8 bytes</figcaption>
+    </figure>
+    <figure id="figure-20" tabindex="0">
+      <pre>0000  92 00 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d
+0010  0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d
+0020  1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d
+0030  2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d
+0040  3e 3f 40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d
+0050  4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d
+0060  5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d
+0070  6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d
+0080  7e 7f 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0090  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00a0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00b0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00c0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00d0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00e0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00f0  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0100  00 00</pre>
+      <figcaption><a id="name-test-packet-reg1-258-bytes" href="#figure-20">Figure 20</a>: Test packet reg1, 258 bytes</figcaption>
+    </figure>
+    <figure id="figure-21" tabindex="0">
+      <pre>0000  92 01 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d
+0010  0e 0f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d
+0020  1e 1f 20 21 22 23 24 25 26 27 28 29 2a 2b 2c 2d
+0030  2e 2f 30 31 32 33 34 35 36 37 38 39 3a 3b 3c 3d
+0040  3e 3f 40 41 42 43 44 45 46 47 48 49 4a 4b 4c 4d
+0050  4e 4f 50 51 52 53 54 55 56 57 58 59 5a 5b 5c 5d
+0060  5e 5f 60 61 62 63 64 65 66 67 68 69 6a 6b 6c 6d
+0070  6e 6f 70 71 72 73 74 75 76 77 78 79 7a 7b 7c 7d
+0080  7e 7f 80 81 82 83 84 85 86 87 88 89 8a 8b 8c 8d
+0090  8e 8f 90 91 92 93 94 95 96 97 98 99 9a 9b 9c 9d
+00a0  9e 9f a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 aa ab ac ad
+00b0  ae af b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 ba bb bc bd
+00c0  be bf c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 ca cb cc cd
+00d0  ce cf d0 d1 d2 d3 d4 d5 d6 d7 d8 d9 da db dc dd
+00e0  de df e0 e1 e2 e3 e4 e5 e6 e7 e8 e9 ea eb ec ed
+00f0  ee ef f0 f1 f2 f3 f4 f5 f6 f7 f8 f9 fa fb fc fd
+0100  fe ff</pre>
+      <figcaption><a id="name-test-packet-reg2-258-bytes" href="#figure-21">Figure 21</a>: Test packet reg2, 258 bytes</figcaption>
+    </figure>
+    <figure id="figure-22" tabindex="0">
+      <pre>0000  92 02</pre>
+      <figcaption><a id="name-test-packet-reg3-2-bytes" href="#figure-22">Figure 22</a>: Test packet reg3, 2 bytes</figcaption>
+    </figure>
+    <figure id="figure-23" tabindex="0">
+      <pre>0000  92 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</pre>
+      <figcaption><a id="name-test-packet-reg3-padded-32-" href="#figure-23">Figure 23</a>: Test packet reg3-padded, 32 bytes</figcaption>
+    </figure>
+    <figure id="figure-24" tabindex="0">
+      <pre>0000  92 10</pre>
+      <figcaption><a id="name-test-packet-reg-err-2-bytes" href="#figure-24">Figure 24</a>: Test packet reg-err, 2 bytes</figcaption>
+    </figure>
+    <figure id="figure-25" tabindex="0">
+      <pre>0000  92 11</pre>
+      <figcaption><a id="name-test-packet-reg-ngp-2-bytes" href="#figure-25">Figure 25</a>: Test packet reg-ngp, 2 bytes</figcaption>
+    </figure>
+  </section>
+  <section id="appendix-D">
+    <h2 id="rule-index"><a id="name-rule-index" href="#appendix-D">Appendix D. Rule Index</a></h2>
+    <div class="scroll" role="region" tabindex="0" aria-labelledby="tab-rules">
+      <table id="table-5">
+        <caption id="tab-rules"><a id="name-all-rules" href="#table-5">Table 5</a>: All rules</caption>
+        <thead>
+          <tr><th scope="col">ID</th><th scope="col">Level</th><th scope="col">For</th><th scope="col">Section</th><th scope="col">Outside test</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><a class="rule" href="#ACK-01">ACK-01</a></th><td><strong>MUST</strong></td><td>receiver</td><td>SRTLA ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ACK-02">ACK-02</a></th><td><strong>MUST</strong></td><td>receiver</td><td>SRTLA ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ACK-04">ACK-04</a></th><td><strong>SHOULD NOT</strong></td><td>sender</td><td>SRTLA ACK</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ACK-05">ACK-05</a></th><td><strong>MUST</strong></td><td>receiver</td><td>SRTLA ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ACK-06">ACK-06</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>SRTLA ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ACK-07">ACK-07</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>SRTLA ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-01">DATA-01</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-02">DATA-02</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-03">DATA-03</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-04">DATA-04</a></th><td><strong>MUST</strong></td><td>sender</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-05">DATA-05</a></th><td><strong>MUST NOT</strong></td><td>sender</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-06">DATA-06</a></th><td><strong>SHOULD NOT</strong></td><td>receiver</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#DATA-07">DATA-07</a></th><td><strong>SHOULD NOT</strong></td><td>sender</td><td>Data Transfer</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ERR-01">ERR-01</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>Errors and Unknown Packets</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ERR-02">ERR-02</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Errors and Unknown Packets</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#ERR-03">ERR-03</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Errors and Unknown Packets</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#EXT-01">EXT-01</a></th><td><strong>MUST</strong></td><td>receiver</td><td>KEEPALIVE with link statistics</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#EXT-03">EXT-03</a></th><td><strong>SHOULD NOT</strong></td><td>sender</td><td>KEEPALIVE from the receiver</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#EXT-04">EXT-04</a></th><td><strong>MUST NOT</strong></td><td>both</td><td>Adding an extension</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-01">FMT-01</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>REG1</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-02">FMT-02</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>REG2</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-03">FMT-03</a></th><td><strong>MUST</strong></td><td>sender</td><td>Classification</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-04">FMT-04</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>Classification</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-05">FMT-05</a></th><td><strong>MUST</strong></td><td>receiver</td><td>ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-06">FMT-06</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>ACK</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-07">FMT-07</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>KEEPALIVE</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#FMT-08">FMT-08</a></th><td><strong>SHOULD NOT</strong></td><td>receiver</td><td>REG2</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-01">KA-01</a></th><td><strong>MUST NOT</strong></td><td>sender</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-02">KA-02</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-03">KA-03</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-04">KA-04</a></th><td><strong>MUST</strong></td><td>sender</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-05">KA-05</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#KA-06">KA-06</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Keepalive</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#OPS-02">OPS-02</a></th><td><strong>MUST</strong></td><td>both</td><td>Datagram size</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-01">REG-01</a></th><td><strong>MUST</strong></td><td>sender</td><td>REG1</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-02">REG-02</a></th><td><strong>MUST</strong></td><td>sender</td><td>Creating a group</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-03">REG-03</a></th><td><strong>MUST</strong></td><td>sender</td><td>Creating a group</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-04">REG-04</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Creating a group</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-05">REG-05</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Probing</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-06">REG-06</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Probing</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-07">REG-07</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-08">REG-08</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-09">REG-09</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-10">REG-10</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-11">REG-11</a></th><td><strong>MUST NOT</strong></td><td>sender</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-12">REG-12</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Addresses and NAT</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-13">REG-13</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Creating a group</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-14">REG-14</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Creating a group</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-15">REG-15</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Creating a group</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-16">REG-16</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Creating a group</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-17">REG-17</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Receiver answers</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-18">REG-18</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Probing</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#REG-19">REG-19</a></th><td><strong>SHOULD NOT</strong></td><td>sender</td><td>Probing</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-01">SEC-01</a></th><td><strong>MUST NOT</strong></td><td>both</td><td>Group ID</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-02">SEC-02</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Group ID</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-03">SEC-03</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Injected packets</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-04">SEC-04</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Exhaustion</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-05">SEC-05</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Amplification</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-06">SEC-06</a></th><td><strong>MUST</strong></td><td>receiver</td><td>Amplification</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#SEC-07">SEC-07</a></th><td><strong>SHOULD NOT</strong></td><td>receiver</td><td>Amplification</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-01">TMO-01</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-03">TMO-03</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-04">TMO-04</a></th><td><strong>MUST NOT</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-05">TMO-05</a></th><td><strong>SHOULD NOT</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-06">TMO-06</a></th><td><strong>SHOULD NOT</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#TMO-07">TMO-07</a></th><td><strong>SHOULD</strong></td><td>receiver</td><td>Timers and limits</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#URI-01">URI-01</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Reading a URI</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#URI-02">URI-02</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Reading a URI</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#URI-03">URI-03</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Reading a URI</td><td>yes</td></tr>
+          <tr><th scope="row"><a class="rule" href="#URI-04">URI-04</a></th><td><strong>SHOULD</strong></td><td>sender</td><td>Reading a URI</td><td>no</td></tr>
+          <tr><th scope="row"><a class="rule" href="#URI-05">URI-05</a></th><td><strong>SHOULD NOT</strong></td><td>sender</td><td>Reading a URI</td><td>yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="appendix-E">
+    <h2 id="authors-addresses"><a id="name-authors-address" href="#appendix-E">Author's Address</a></h2>
+    <address>Paul Golmann (pjeweb)<br>IRL Commons</address>
+  </section>
+</main>
+<footer>
+  <p>This document as <a href="draft-pjeweb-srtla2.txt">plain text</a>, <a href="index.html.md">Markdown</a> and <a href="draft-pjeweb-srtla2.xml">source</a>.
+  The <a href="registry/requirements.json">rules</a>, the <a href="registry/packets.json">packets</a> and the <a href="vectors/vectors.json">test packets</a> as JSON.</p>
+  <p>Published by <a href="https://irlcommons.org/">IRL Commons</a>
+  · <a href="implementations/">Implementations</a>
+  · <a href="https://irlcommons.org/legal-notice">Legal notice</a>
+  · <a href="https://irlcommons.org/privacy">Privacy policy</a>
+  · <a href="https://irlcommons.org/impressum" hreflang="de" lang="de">Impressum</a>
+  · <a href="https://irlcommons.org/datenschutz" hreflang="de" lang="de">Datenschutz</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "srtla2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node build.ts write",
+    "text": "xml2rfc --quiet --no-network --text --out site/draft-pjeweb-srtla2.txt draft-pjeweb-srtla2.xml",
+    "check": "tsc && tsc -p tsconfig.browser.json && biome ci --error-on-warnings && node build.ts check && node --test --test-reporter=dot && node checks/main.ts build/www",
+    "validate": "html-validate build/www && node checks/browser.ts build/www"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "0.9.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/node": "26.6.6",
+    "axe-core": "4.14.1",
+    "html-validate": "11.21.1",
+    "marked": "18.2.1",
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2"
+  }
+}

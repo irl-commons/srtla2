@@ -1,0 +1,21 @@
+# SRT Link Aggregation (SRTLA) Version 2
+
+> SRT Link Aggregation version 2 (SRTLA2) carries one Secure Reliable Transport (SRT) session over several User Datagram Protocol (UDP) paths at the same time. A sender splits the SRT datagrams over its links. A receiver collects them and passes them to an ordinary SRT endpoint. This document describes the packets, and the rules that senders and receivers need to follow to work together.
+
+This is an individual draft, published for comments by IRL Commons. It is an independent description. SRTLA was created by the BELABOX project. It has no formal standing in the IETF or in any other standards body.
+
+## Standard
+
+- [Complete text in Markdown](https://srtla2.irlcommons.org/index.html.md): packets, registration, data transfer, timers, states, extensions, URIs, error handling and security
+- [Complete text as plain text](https://srtla2.irlcommons.org/draft-pjeweb-srtla2.txt): the same text in the RFC format
+
+## Data
+
+- [Rules](https://srtla2.irlcommons.org/registry/requirements.json): every rule with its ID, level, role and section
+- [Packets](https://srtla2.irlcommons.org/registry/packets.json): packet types, lengths and fields
+- [Test packets](https://srtla2.irlcommons.org/vectors/vectors.json): one example for each form of a packet
+
+## Optional
+
+- [Source of the text](https://srtla2.irlcommons.org/draft-pjeweb-srtla2.xml): RFCXML
+- [Implementations](https://srtla2.irlcommons.org/implementations/): how programs implement SRTLA version 2 and where they differ

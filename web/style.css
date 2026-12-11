@@ -1,0 +1,319 @@
+:root {
+  color-scheme: light dark;
+  --text: light-dark(#1b1d21, #e4e6ea);
+  --muted: light-dark(#5a606b, #a9afb8);
+  --link: light-dark(#1a47b8, #8ab4f8);
+  --page: light-dark(#ffffff, #16181c);
+  --panel: light-dark(#f4f5f7, #1f2227);
+  --line: light-dark(#d4d8de, #3a3f47);
+  --scrollbar: light-dark(#8c929c, #6b7280);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font: 1rem/1.55 var(--sans);
+  color: var(--text);
+  background: var(--page);
+  overflow-wrap: break-word;
+  scroll-padding-bottom: 4rem;
+}
+
+body {
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+  max-width: 44rem;
+}
+
+h1, h2, h3, h4 {
+  margin: 2em 0 0.6em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-top: 1rem;
+  font-size: 1.8em;
+}
+
+h2 {
+  font-size: 1.4em;
+}
+
+h3 {
+  font-size: 1.15em;
+}
+
+h4 {
+  font-size: 1em;
+}
+
+p, ol, ul, dl, figure, table {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+:is(h2, h3, h4, caption, figcaption, nav li) a, .rule[id] {
+  color: inherit;
+  text-decoration: none;
+}
+
+:is(h2, h3, h4, caption, figcaption, nav li) a:hover, .rule[id]:hover {
+  text-decoration: underline;
+}
+
+.rule {
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  padding: 0.4em 1em;
+  background: var(--page);
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.to-contents {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  padding: 0.3em 0.7em;
+  border: 1px solid var(--line);
+  background: var(--page);
+  font-size: 0.8em;
+}
+
+ol, ul {
+  padding-left: 1.6em;
+}
+
+li {
+  margin-bottom: 0.4em;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  margin: 0 0 0.6em 1.6em;
+}
+
+header dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.1em 1.5em;
+  color: var(--muted);
+}
+
+header :is(dt, dd) {
+  margin: 0;
+  font-weight: normal;
+}
+
+cite, address {
+  font-style: normal;
+}
+
+code, pre, svg text {
+  font-family: var(--mono);
+}
+
+code {
+  font-size: 0.95em;
+}
+
+pre {
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--panel);
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+
+figure, .scroll, nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar) transparent;
+}
+
+figure, .scroll {
+  overflow: auto;
+}
+
+svg {
+  display: block;
+}
+
+figure {
+  margin: 1.5em 0;
+}
+
+figcaption, caption {
+  padding: 0.5em 0.7em;
+  color: var(--muted);
+  text-align: left;
+}
+
+figcaption {
+  position: sticky;
+  left: 0;
+}
+
+caption {
+  caption-side: bottom;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.93em;
+  line-height: 1.4;
+}
+
+th, td {
+  padding: 0.35em 0.7em;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+table time {
+  white-space: nowrap;
+}
+
+thead th {
+  background: var(--panel);
+}
+
+tbody th {
+  font-weight: normal;
+}
+
+nav h2 {
+  font-size: 1em;
+}
+
+nav ol {
+  padding: 0;
+  list-style: none;
+}
+
+nav ol ol {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+nav li {
+  margin: 0.3em 0;
+}
+
+footer {
+  margin-top: 4em;
+  padding-top: 1em;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+@media screen and (width >= 68rem) {
+  :root {
+    scroll-padding-bottom: 0;
+  }
+
+  body:has(nav) {
+    padding-right: 22rem;
+  }
+
+  .to-contents {
+    display: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0;
+    left: calc(50% + 15rem);
+    width: 17rem;
+    max-height: 100dvh;
+    padding-inline: 0.5rem;
+    overflow: auto;
+  }
+}
+
+@media (width < 36rem) {
+  svg {
+    font-size: 0.85rem;
+  }
+
+  pre {
+    padding: 0.5rem;
+    font-size: 0.72em;
+  }
+
+  table {
+    font-size: 0.8em;
+  }
+
+  th, td {
+    padding: 0.3em 0.35em;
+  }
+}
+
+@media (width < 15rem) {
+  h1 {
+    font-size: 1.3em;
+  }
+
+  header dl {
+    display: block;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  figure, tr {
+    break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, dt {
+    break-after: avoid;
+  }
+
+  figure, .scroll {
+    overflow: visible;
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .to-contents {
+    display: none;
+  }
+}
