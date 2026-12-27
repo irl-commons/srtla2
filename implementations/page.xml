@@ -261,7 +261,7 @@
           With an endpoint that stayed silent, BELABOX, irlserver, OpenIRL and go-srtla opened their port 1.0 to 2.1 s after the start.
           With no program on the endpoint's port, all five opened their own port within 0.15 s.
           go-irl contains its SRT endpoint, so the test with a silent endpoint gives no result for it.
-          <xref target="builds"/> names the builds.
+          <xref target="earlier-tests"/> names the builds.
         </t>
         <t anchor="start-without-check">
           srtla-rs (yannismate) exits if no answer comes.
@@ -593,20 +593,20 @@ score = window / (in_flight + 1)        integer division
       </t>
       <ul>
         <li><t anchor="divergence-probe">
-          Sending REG1 on a link before REG_NGP has come back there (rule <eref target="../#REG-19">REG-19</eref>): 5 of the 7 senders tested.
+          Sending REG1 on a link before REG_NGP has come back there (rule <eref target="../#REG-19">REG-19</eref>): 5 of the 9 senders tested.
           gst-plugin-srtla starts with REG1.
           irlserver (Rust), CERALIVE (Rust) and openstreambox (Rust, v4.2.0-osb2) send REG1 when their probes have had no answer for about 2 s.
           freewheel also sends REG1 on its other link, whose probe got no answer.
-          BELABOX and Bond Bunny send REG1 only after REG_NGP has come back on that link.
+          BELABOX, Moblin, srtla-windows and Bond Bunny send REG1 only after REG_NGP has come back on that link.
         </t></li>
         <li><t anchor="divergence-pending">
-          Removing a pending group in less than 10 s (rule <eref target="../#TMO-06">TMO-06</eref>): 4 of the 11 receivers tested.
+          Removing a pending group in less than 10 s (rule <eref target="../#TMO-06">TMO-06</eref>): 4 of the 13 receivers tested.
           They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Each accepted a REG1 and then got no packet for 9.65 s.
           After that, each answered a REG2 for that group with REG_NGP.
         </t></li>
         <li><t anchor="divergence-padding">
-          Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule <eref target="../#SEC-07">SEC-07</eref>): 3 of the 11 receivers tested.
+          Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule <eref target="../#SEC-07">SEC-07</eref>): 3 of the 13 receivers tested.
           They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32.
           OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes.
@@ -615,7 +615,7 @@ score = window / (in_flight + 1)        integer division
           A sender that follows rule <eref target="../#FMT-03">FMT-03</eref> treats a padded answer to the 10-byte KEEPALIVE like one without padding.
         </t></li>
         <li><t anchor="divergence-keepalive">
-          Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule <eref target="../#KA-03">KA-03</eref>): 1 of the 11 receivers tested, MediaMTX branch.
+          Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule <eref target="../#KA-03">KA-03</eref>): 1 of the 13 receivers tested, MediaMTX branch.
         </t></li>
       </ul>
     </section>
@@ -649,9 +649,17 @@ score = window / (in_flight + 1)        integer division
     <section anchor="builds">
       <name>Builds</name>
       <t>
-        Some tested programs were not built from the plain source of the commit in <xref target="programs"/>.
+        Some tested programs were not built from the plain source of the commit in <xref target="programs"/>, or were not tested on Linux.
       </t>
       <ul anchor="build-notes"/>
+      <section anchor="earlier-tests">
+        <name>Earlier tests</name>
+        <t anchor="earlier-builds">
+          The times in <xref target="receiver-start"/> and <xref target="sender-keepalive"/>, and the links over IPv6 in <xref target="addresses"/>, come from earlier tests that are not in results.json.
+          In those, irlserver (C++) and OpenIRL were built with spdlog 1.15, which only changes the logging.
+          CERALIVE (Rust) was built from commit <eref target="https://github.com/CERALIVE/srtla-send-rs/tree/313015853d780e3d1fc1573a24996dd35ee904fd">313015853d</eref>.
+        </t>
+      </section>
     </section>
   </middle>
   <back/>

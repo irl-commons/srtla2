@@ -1,10 +1,10 @@
 {
   "tests": {
     "repository": "https://github.com/irl-commons/srtla2-tests",
-    "commit": "fa4cc30dcb47012a8575c08c525cf9280eac4277",
+    "commit": "628b0f4b9a80580488484dadc8b3e6779b56ba68",
     "spec": "1a7c77b74a497a0cb474c92d4fe9e42a586a31be80d230aa0d3e855bf5fdfc06"
   },
-  "results_sha256": "1f080da631772fc7fc6a840085336aa4d7a8ceaad5ccce2664b1bcd219390dac",
+  "results_sha256": "4a424b15bfb95daf51910ca089f750b121809935d753b5cf7ea933eb3e198c8a",
   "labels": [
     {
       "program": "ARV-Live_gst-plugin-srtla",
@@ -43,36 +43,10 @@
     },
     {
       "program": "BELABOX_srtla",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "BELABOX_srtla",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
-    },
-    {
-      "program": "BELABOX_srtla",
-      "role": "sender",
-      "rule": "REG-02",
-      "label": "not exercised",
-      "exits_after_seconds": 23.018
-    },
-    {
-      "program": "BELABOX_srtla",
       "role": "sender",
       "rule": "REG-12",
       "label": "not exercised",
-      "exits_after_seconds": 23.015
-    },
-    {
-      "program": "BELABOX_srtla",
-      "role": "sender",
-      "rule": "REG-18",
-      "label": "not exercised",
-      "exits_after_seconds": 22.63
+      "exits_after_seconds": 22.818
     },
     {
       "program": "CERALIVE_srtla",
@@ -102,18 +76,6 @@
           "slow_seconds": []
         }
       ]
-    },
-    {
-      "program": "CERALIVE_srtla",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "CERALIVE_srtla",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
     },
     {
       "program": "CERALIVE_srtla-send-rs",
@@ -180,16 +142,74 @@
       ]
     },
     {
-      "program": "OpenIRL_srtla",
+      "program": "abdulkadirozyurt_srtla-windows",
       "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
     },
     {
-      "program": "e04_go-irl",
-      "role": "receiver",
-      "rule": "KA-02",
-      "label": "not observable"
+      "program": "abdulkadirozyurt_srtla-windows",
+      "role": "sender",
+      "rule": "REG-12",
+      "label": "not exercised",
+      "exits_after_seconds": 23.095
+    },
+    {
+      "program": "abdulkadirozyurt_srtla-windows",
+      "role": "sender",
+      "rule": "REG-18",
+      "label": "not exercised",
+      "exits_after_seconds": 22.993
     },
     {
       "program": "e04_go-irl",
@@ -219,18 +239,6 @@
           "slow_seconds": []
         }
       ]
-    },
-    {
-      "program": "e04_go-irl",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "e04_go-irl",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
     },
     {
       "program": "e04_go-srtla",
@@ -262,16 +270,60 @@
       ]
     },
     {
-      "program": "e04_go-srtla",
+      "program": "eerimoq_moblin",
       "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "irlserver_srtla",
-      "role": "receiver",
-      "rule": "KA-02",
-      "label": "not observable"
+      "rule": "SEC-06",
+      "label": "measured",
+      "measurements": [
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "sent": 2000,
+          "answered": 2000,
+          "drops_from_second": null,
+          "answered_after_pause": true,
+          "slow_seconds": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
     },
     {
       "program": "irlserver_srtla",
@@ -301,18 +353,6 @@
           "slow_seconds": []
         }
       ]
-    },
-    {
-      "program": "irlserver_srtla",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "irlserver_srtla",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
     },
     {
       "program": "irlserver_srtla_send",
@@ -350,18 +390,6 @@
       ]
     },
     {
-      "program": "mesmerize08_NexusIRL",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "mesmerize08_NexusIRL",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
-    },
-    {
       "program": "openstreambox_srtla-send-rs_osb2",
       "role": "sender",
       "rule": "REG-06",
@@ -395,18 +423,6 @@
           "slow_seconds": []
         }
       ]
-    },
-    {
-      "program": "rainmanjam_polyemesis",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "rainmanjam_polyemesis",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
     },
     {
       "program": "thejoeejoee_mediamtx",
@@ -468,36 +484,10 @@
     },
     {
       "program": "voila-voila-dev_freewheel",
-      "role": "receiver",
-      "rule": "TMO-01",
-      "label": "not observable"
-    },
-    {
-      "program": "voila-voila-dev_freewheel",
-      "role": "receiver",
-      "rule": "TMO-05",
-      "label": "not observable"
-    },
-    {
-      "program": "voila-voila-dev_freewheel",
-      "role": "sender",
-      "rule": "REG-02",
-      "label": "not exercised",
-      "exits_after_seconds": 22.813
-    },
-    {
-      "program": "voila-voila-dev_freewheel",
       "role": "sender",
       "rule": "REG-12",
       "label": "not exercised",
-      "exits_after_seconds": 22.811
-    },
-    {
-      "program": "voila-voila-dev_freewheel",
-      "role": "sender",
-      "rule": "REG-18",
-      "label": "not exercised",
-      "exits_after_seconds": 22.629
+      "exits_after_seconds": 22.617
     },
     {
       "program": "yannismate_srtla-rs",
