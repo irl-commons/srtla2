@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-22",
  "programs": [
   {
    "id": "BELABOX_srtla",
@@ -164,7 +164,6 @@
    "kind": "derived",
    "based_on": "BELABOX by way of IRLToolkit and OpenIRL",
    "receiver_name": "irlserver",
-   "build": "Receiver built with spdlog 1.15 in place of the pinned 1.9.2 (logging only).",
    "lines": [
     "src/common.c:138",
     "src/common.c:144",
@@ -356,7 +355,6 @@
    "license": "AGPL-3.0-or-later",
    "kind": "derived",
    "based_on": "BELABOX by way of IRLToolkit",
-   "build": "Built with spdlog 1.15 (logging only).",
    "lines": [
     "src/core/config.h:26",
     "src/core/config.h:27",
@@ -803,8 +801,7 @@
    "language": "Go",
    "license": "MIT",
    "kind": "separate",
-   "tested_commit": "e82a40c3710c76b9572152cc25468aafc87830ba",
-   "build": "The tested build has additions outside of the SRTLA2 code.",
+   "build": "Built with one changed function call in its metrics, and with placeholders for two generated files. None of this is in the code that handles SRTLA2 packets.",
    "lines": [
     "internal/servers/srtla/server.go:21",
     "internal/servers/srtla/server.go:28",
@@ -899,6 +896,7 @@
    "language": "Swift",
    "license": "MIT",
    "kind": "separate",
+   "build": "The tests ran on macOS. The tested programs are the SRTLA2 sender and receiver of the app, built without the rest of the app. All links of the tested sender went over stand-ins for Moblink relays.",
    "lines": [
     "Moblin/Media/Srtla/Client/RemoteConnection.swift:211",
     "Moblin/Media/Srtla/Client/RemoteConnection.swift:274",
@@ -1040,6 +1038,7 @@
    "license": "MIT",
    "kind": "derived",
    "based_on": "Moblin, port to Kotlin",
+   "build": "Only the receiver and the parts that it needs were built, without the Android app.",
    "lines": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/Srt.kt:90",
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtStream.kt:75",
@@ -1574,7 +1573,6 @@
    "license": "MIT",
    "kind": "derived",
    "based_on": "irlserver (Rust)",
-   "tested_commit": "313015853d780e3d1fc1573a24996dd35ee904fd",
    "lines": [
     "crates/srtla-core/src/connection/mod.rs:869",
     "crates/srtla-core/src/registration/mod.rs:365",
@@ -2050,6 +2048,7 @@
    "license": "AGPL-3.0-or-later",
    "kind": "derived",
    "based_on": "BELABOX",
+   "build": "The tests ran on Windows. The receiver was built with one more C header, which newer compilers need.",
    "lines": [
     "common.c:146",
     "common.c:151",
@@ -2418,7 +2417,8 @@
    "kind": "launcher",
    "based_on": "OpenIRL (library)",
    "same_receiver": "OpenIRL_srt",
-   "results_note": "The tests send SRT data packets without opening an SRT connection. In the tests with OpenIRL Relay, these packets got no ACK, so the tests could not judge the rules on ACKs and on removing a link for silence.",
+   "results_note": "OpenIRL Relay accepts SRT data packets only on an SRT connection, so the tests open one for each group.",
+   "build": "The tests add one key for a stream to its database before it starts.",
    "lines": [
     ".gitmodules:1",
     ".gitmodules:2",

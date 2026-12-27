@@ -1,6 +1,6 @@
 # SRTLA2 Implementations
 
-- **As of** 7 December 2026
+- **As of** 22 December 2026
 
 ## Abstract
 
@@ -107,71 +107,71 @@ The programs in Table 4 are not covered, because their repositories contain no s
 
 ## 2. Test results
 
-The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [fa4cc30dcb](https://github.com/irl-commons/srtla2-tests/tree/fa4cc30dcb47012a8575c08c525cf9280eac4277).
+The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [628b0f4b9a](https://github.com/irl-commons/srtla2-tests/tree/628b0f4b9a80580488484dadc8b3e6779b56ba68).
 
-| Rule | Level | BELABOX | irlserver | CERALIVE (C++) | OpenIRL | go-irl | go-srtla | MediaMTX branch | NexusIRL | polyemesis | srtla-rs (yannismate) | freewheel | OpenIRL Relay |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [ACK-01](../#ACK-01) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [ACK-02](../#ACK-02) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | inconclusive |
-| [ACK-05](../#ACK-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [ACK-06](../#ACK-06) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [ACK-07](../#ACK-07) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [DATA-02](../#DATA-02) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass |  |
-| [DATA-03](../#DATA-03) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass |  |
-| [DATA-06](../#DATA-06) | SHOULD NOT | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass |  |
-| [ERR-01](../#ERR-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [ERR-02](../#ERR-02) | SHOULD | pass | pass | pass | pass |  | pass |  | not followed | pass | pass | pass |  |
-| [EXT-04](../#EXT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [FMT-01](../#FMT-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [FMT-02](../#FMT-02) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [FMT-04](../#FMT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [FMT-05](../#FMT-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [FMT-06](../#FMT-06) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | inconclusive |
-| [FMT-07](../#FMT-07) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass |
-| [FMT-08](../#FMT-08) | SHOULD NOT | pass | pass | pass | pass | pass | pass | pass | not followed | pass | pass | pass | pass |
-| [KA-02](../#KA-02) | MUST | pass | not observable | inconclusive | pass | not observable | pass | pass | pass | pass | fail | pass | pass |
-| [KA-03](../#KA-03) | SHOULD | pass | pass | pass | pass | pass | pass | not followed | pass | pass | blocked by KA-02 | pass | pass |
-| [OPS-02](../#OPS-02) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass |  |
-| [REG-05](../#REG-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [REG-07](../#REG-07) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [REG-08](../#REG-08) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [REG-09](../#REG-09) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | pass | pass | pass | pass |
-| [REG-10](../#REG-10) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | pass | pass | pass | pass |
-| [REG-16](../#REG-16) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [REG-17](../#REG-17) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [SEC-06](../#SEC-06) | MUST | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) |
-| [SEC-07](../#SEC-07) | SHOULD NOT | pass | not followed | not followed | not followed | pass | pass | pass | pass | pass | inconclusive | pass | not followed |
-| [TMO-01](../#TMO-01) | MUST NOT | not observable | not observable | not observable | not observable | not observable | not observable | pass | not observable | not observable | inconclusive | not observable | inconclusive |
-| [TMO-03](../#TMO-03) | MUST NOT | pass | pass | pass | pass |  | pass |  | pass | pass | fail | pass |  |
-| [TMO-04](../#TMO-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [TMO-05](../#TMO-05) | SHOULD NOT | not observable | not observable | not observable | not followed | not observable | not followed | pass | not observable | not observable | pass | not observable | inconclusive |
-| [TMO-06](../#TMO-06) | SHOULD NOT | pass | not followed | not followed | not followed | pass | not followed | pass | pass | pass | pass | pass | not followed |
-| [TMO-07](../#TMO-07) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass |
+| Rule | Level | BELABOX | irlserver | CERALIVE (C++) | OpenIRL | go-irl | go-srtla | MediaMTX branch | Moblin | NexusIRL | polyemesis | srtla-rs (yannismate) | freewheel | srtla-windows | OpenIRL Relay |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [ACK-01](../#ACK-01) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [ACK-02](../#ACK-02) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | pass | pass |
+| [ACK-05](../#ACK-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [ACK-06](../#ACK-06) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [ACK-07](../#ACK-07) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [DATA-02](../#DATA-02) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass | pass | pass |  |
+| [DATA-03](../#DATA-03) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass | pass | pass |  |
+| [DATA-06](../#DATA-06) | SHOULD NOT | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass | pass | pass |  |
+| [ERR-01](../#ERR-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [ERR-02](../#ERR-02) | SHOULD | pass | pass | pass | pass |  | pass |  | not followed | not followed | pass | pass | pass | pass |  |
+| [EXT-04](../#EXT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [FMT-01](../#FMT-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [FMT-02](../#FMT-02) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [FMT-04](../#FMT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [FMT-05](../#FMT-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [FMT-06](../#FMT-06) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by ACK-02 | pass | pass | pass |
+| [FMT-07](../#FMT-07) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
+| [FMT-08](../#FMT-08) | SHOULD NOT | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
+| [KA-02](../#KA-02) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | pass | pass |
+| [KA-03](../#KA-03) | SHOULD | pass | pass | pass | pass | pass | pass | not followed | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
+| [OPS-02](../#OPS-02) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass | pass | pass |  |
+| [REG-05](../#REG-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-07](../#REG-07) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-08](../#REG-08) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-09](../#REG-09) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
+| [REG-10](../#REG-10) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
+| [REG-16](../#REG-16) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-17](../#REG-17) | SHOULD | pass | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | pass | pass | pass | pass |
+| [SEC-06](../#SEC-06) | MUST | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) |
+| [SEC-07](../#SEC-07) | SHOULD NOT | pass | not followed | not followed | not followed | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | not followed |
+| [TMO-01](../#TMO-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | pass |
+| [TMO-03](../#TMO-03) | MUST NOT | pass | pass | pass | pass |  | pass |  | pass | pass | pass | fail | pass | pass |  |
+| [TMO-04](../#TMO-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [TMO-05](../#TMO-05) | SHOULD NOT | pass | pass | pass | not followed | pass | not followed | pass | pass | pass | pass | pass | pass | pass | pass |
+| [TMO-06](../#TMO-06) | SHOULD NOT | pass | not followed | not followed | not followed | pass | not followed | pass | pass | pass | pass | pass | pass | pass | not followed |
+| [TMO-07](../#TMO-07) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
 
 Table 5: Receivers
 
-| Rule | Level | BELABOX | freewheel | irlserver (Rust) | CERALIVE (Rust) | gst-plugin-srtla | Bond Bunny | openstreambox (Rust, v4.2.0-osb2) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [DATA-01](../#DATA-01) | SHOULD | pass | pass | not followed | not followed |  | pass | not followed |
-| [DATA-04](../#DATA-04) | MUST | pass | pass | pass | pass |  | pass | pass |
-| [DATA-05](../#DATA-05) | MUST NOT | pass | pass | pass | pass |  | pass | pass |
-| [DATA-07](../#DATA-07) | SHOULD NOT | not followed | not followed | not followed | not followed |  | not followed | not followed |
-| [ERR-03](../#ERR-03) | SHOULD | not followed | not followed | pass | pass | pass | not followed | pass |
-| [EXT-04](../#EXT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass |
-| [FMT-03](../#FMT-03) | MUST | pass | pass | pass | pass | pass | pass | pass |
-| [KA-01](../#KA-01) | MUST NOT | pass | pass | pass | pass |  | pass | pass |
-| [KA-06](../#KA-06) | SHOULD | pass | pass | pass | pass | pass | pass | pass |
-| [OPS-02](../#OPS-02) | MUST | pass | pass | pass | pass |  | pass | pass |
-| [REG-01](../#REG-01) | MUST | pass | pass | pass | pass | pass | pass | pass |
-| [REG-02](../#REG-02) | MUST | not exercised (exited after 23.0 s) | not exercised (exited after 22.8 s) | inconclusive | inconclusive | pass | inconclusive | fail |
-| [REG-03](../#REG-03) | MUST | pass | pass | pass | pass | pass | pass | pass |
-| [REG-06](../#REG-06) | SHOULD | pass | pass | not exercised | not exercised | not exercised | pass | not exercised |
-| [REG-11](../#REG-11) | MUST NOT | pass | pass | pass | pass |  | pass | pass |
-| [REG-12](../#REG-12) | SHOULD | not exercised (exited after 23.0 s) | not exercised (exited after 22.8 s) | pass | pass |  | inconclusive | pass |
-| [REG-14](../#REG-14) | SHOULD | pass | not followed | pass | pass | inconclusive | pass | pass |
-| [REG-18](../#REG-18) | SHOULD | not exercised (exited after 22.6 s) | not exercised (exited after 22.6 s) | pass | pass | pass | pass | pass |
-| [REG-19](../#REG-19) | SHOULD NOT | pass | not followed | not followed | not followed | not followed | pass | not followed |
-| [SEC-03](../#SEC-03) | SHOULD | not followed | pass | not followed | not followed |  | not followed | not followed |
+| Rule | Level | BELABOX | Moblin | freewheel | irlserver (Rust) | CERALIVE (Rust) | gst-plugin-srtla | srtla-windows | Bond Bunny | openstreambox (Rust, v4.2.0-osb2) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [DATA-01](../#DATA-01) | SHOULD | pass | inconclusive | pass | not followed | not followed |  | pass | pass | not followed |
+| [DATA-04](../#DATA-04) | MUST | pass | pass | pass | pass | pass |  | pass | pass | pass |
+| [DATA-05](../#DATA-05) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
+| [DATA-07](../#DATA-07) | SHOULD NOT | not followed | pass | not followed | not followed | not followed |  | not followed | not followed | not followed |
+| [ERR-03](../#ERR-03) | SHOULD | not followed | not followed | not followed | pass | pass | pass | not followed | not followed | pass |
+| [EXT-04](../#EXT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [FMT-03](../#FMT-03) | MUST | pass | inconclusive | pass | pass | pass | pass | pass | pass | pass |
+| [KA-01](../#KA-01) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
+| [KA-06](../#KA-06) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [OPS-02](../#OPS-02) | MUST | pass | pass | pass | pass | pass |  | pass | pass | pass |
+| [REG-01](../#REG-01) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-02](../#REG-02) | MUST | pass | inconclusive | pass | inconclusive | inconclusive | pass | inconclusive | pass | fail |
+| [REG-03](../#REG-03) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| [REG-06](../#REG-06) | SHOULD | pass | pass | pass | not exercised | not exercised | not exercised | pass | pass | not exercised |
+| [REG-11](../#REG-11) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
+| [REG-12](../#REG-12) | SHOULD | not exercised (exited after 22.8 s) | pass | not exercised (exited after 22.6 s) | pass | pass |  | not exercised (exited after 23.1 s) | inconclusive | pass |
+| [REG-14](../#REG-14) | SHOULD | pass | pass | not followed | pass | pass | inconclusive | pass | pass | pass |
+| [REG-18](../#REG-18) | SHOULD | pass | pass | pass | pass | pass | pass | not exercised (exited after 23.0 s) | pass | pass |
+| [REG-19](../#REG-19) | SHOULD NOT | pass | pass | not followed | not followed | not followed | not followed | pass | pass | not followed |
+| [SEC-03](../#SEC-03) | SHOULD | not followed | pass | pass | not followed | not followed |  | not followed | not followed | not followed |
 
 Table 6: Senders
 
@@ -185,7 +185,7 @@ Each cell shows how one program did on one rule. An empty cell means there is no
 - Recorded only ([SEC-06](../#SEC-06)): the numbers of the limit are up to the receiver. This row shows how many of 2000 REG2 got an answer.
 - Inconclusive: the tests could not tell, for another reason.
 
-The tests send SRT data packets without opening an SRT connection. In the tests with OpenIRL Relay, these packets got no ACK, so the tests could not judge the rules on ACKs and on removing a link for silence.
+OpenIRL Relay accepts SRT data packets only on an SRT connection, so the tests open one for each group.
 
 All results come from one test run, and each test case runs three times. Some results can change from one run to the next. The full results are in [results.json](results.json), and the reasons are in [labels.json](labels.json).
 
@@ -298,7 +298,7 @@ OpenIRL (library) has the SRT endpoint in the same program, so there is no such 
 
 ### 3.5. Start
 
-BELABOX, irlserver, OpenIRL, go-irl and go-srtla first send an SRT handshake packet to the endpoint. If no answer comes, they wait and then open their port anyway. With an endpoint that stayed silent, BELABOX, irlserver, OpenIRL and go-srtla opened their port 1.0 to 2.1 s after the start. With no program on the endpoint's port, all five opened their own port within 0.15 s. go-irl contains its SRT endpoint, so the test with a silent endpoint gives no result for it. Section 10 names the builds.
+BELABOX, irlserver, OpenIRL, go-irl and go-srtla first send an SRT handshake packet to the endpoint. If no answer comes, they wait and then open their port anyway. With an endpoint that stayed silent, BELABOX, irlserver, OpenIRL and go-srtla opened their port 1.0 to 2.1 s after the start. With no program on the endpoint's port, all five opened their own port within 0.15 s. go-irl contains its SRT endpoint, so the test with a silent endpoint gives no result for it. Section 10.1 names the builds.
 
 srtla-rs (yannismate) exits if no answer comes. freewheel, polyemesis and NexusIRL open the port at once. OpenIRL (library) has no such check.
 
@@ -584,10 +584,10 @@ Some projects recommend which SRT library to use behind the receiver:
 
 Section 2 shows every result of the automated tests. This section describes some of the differences that the tests found between the programs and the rules. Each one is listed with the programs that showed it, out of the programs tested in that role.
 
-- Sending REG1 on a link before REG_NGP has come back there (rule [REG-19](../#REG-19)): 5 of the 7 senders tested. gst-plugin-srtla starts with REG1. irlserver (Rust), CERALIVE (Rust) and openstreambox (Rust, v4.2.0-osb2) send REG1 when their probes have had no answer for about 2 s. freewheel also sends REG1 on its other link, whose probe got no answer. BELABOX and Bond Bunny send REG1 only after REG_NGP has come back on that link.
-- Removing a pending group in less than 10 s (rule [TMO-06](../#TMO-06)): 4 of the 11 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Each accepted a REG1 and then got no packet for 9.65 s. After that, each answered a REG2 for that group with REG_NGP.
-- Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule [SEC-07](../#SEC-07)): 3 of the 11 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32. OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes. The receiver that irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s. Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers. A sender that follows rule [FMT-03](../#FMT-03) treats a padded answer to the 10-byte KEEPALIVE like one without padding.
-- Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule [KA-03](../#KA-03)): 1 of the 11 receivers tested, MediaMTX branch.
+- Sending REG1 on a link before REG_NGP has come back there (rule [REG-19](../#REG-19)): 5 of the 9 senders tested. gst-plugin-srtla starts with REG1. irlserver (Rust), CERALIVE (Rust) and openstreambox (Rust, v4.2.0-osb2) send REG1 when their probes have had no answer for about 2 s. freewheel also sends REG1 on its other link, whose probe got no answer. BELABOX, Moblin, srtla-windows and Bond Bunny send REG1 only after REG_NGP has come back on that link.
+- Removing a pending group in less than 10 s (rule [TMO-06](../#TMO-06)): 4 of the 13 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Each accepted a REG1 and then got no packet for 9.65 s. After that, each answered a REG2 for that group with REG_NGP.
+- Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule [SEC-07](../#SEC-07)): 3 of the 13 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32. OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes. The receiver that irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s. Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers. A sender that follows rule [FMT-03](../#FMT-03) treats a padded answer to the 10-byte KEEPALIVE like one without padding.
+- Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule [KA-03](../#KA-03)): 1 of the 13 receivers tested, MediaMTX branch.
 
 ## 8. Differences from the rules
 
@@ -654,7 +654,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [ERR-02](../#ERR-02): A receiver SHOULD drop a datagram that is shorter than 16 bytes and is not an SRTLA2 packet, because the SRT header alone has 16 bytes and a shorter datagram cannot be an SRT packet.
 
-- Moblin, NexusIRL: on a registered link, passes SRT data datagrams of 4 to 15 bytes and SRT control datagrams of 2 to 15 bytes to the SRT endpoint. Source: Moblin [SrtlaServerClientConnection.swift:77](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L77), [110](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L110), [125](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L125), [131](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L131); NexusIRL [SrtlaServer.kt:387](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L387), [395](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L395), [404](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L404), [411](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L411). Test result for NexusIRL: not followed
+- Moblin, NexusIRL: on a registered link, passes SRT data datagrams of 4 to 15 bytes and SRT control datagrams of 2 to 15 bytes to the SRT endpoint. Source: Moblin [SrtlaServerClientConnection.swift:77](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L77), [110](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L110), [125](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L125), [131](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L131); NexusIRL [SrtlaServer.kt:387](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L387), [395](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L395), [404](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L404), [411](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L411). Test result: not followed
 
 ### ERR-03
 
@@ -681,7 +681,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [FMT-08](../#FMT-08): A receiver SHOULD NOT send REG3 on a registered link for a REG2 with a UDP payload length other than 258 bytes.
 
-- Moblin, NexusIRL: on a registered link, answers a REG2 of any length from 2 bytes with REG3. Source: Moblin [SrtlaServerClientConnection.swift:102-103](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L102-L103), [117](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L117), [120](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L120); NexusIRL [SrtlaServer.kt:153-154](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L153-L154), [182](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L182), [409](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L409). Test result for NexusIRL: not followed
+- Moblin, NexusIRL: on a registered link, answers a REG2 of any length from 2 bytes with REG3. Source: Moblin [SrtlaServerClientConnection.swift:102-103](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L102-L103), [117](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L117), [120](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L120); NexusIRL [SrtlaServer.kt:153-154](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L153-L154), [182](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L182), [409](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L409). Test result: not followed
 
 ### KA-01
 
@@ -731,13 +731,13 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [REG-09](../#REG-09): A receiver SHOULD answer REG1 from a registered address with REG_ERR.
 
-- Moblin, NexusIRL: never sends REG_ERR. On a registered link it ignores the REG1. Source: Moblin [SrtlaServer.swift:210](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServer.swift#L210), [221](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServer.swift#L221), [SrtlaServerClientConnection.swift:104-105](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L104-L105); NexusIRL [SrtlaServer.kt:166](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L166), [178](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L178), [410](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L410). Test result for NexusIRL: not followed
+- Moblin, NexusIRL: never sends REG_ERR. On a registered link it ignores the REG1. Source: Moblin [SrtlaServer.swift:210](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServer.swift#L210), [221](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServer.swift#L221), [SrtlaServerClientConnection.swift:104-105](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L104-L105); NexusIRL [SrtlaServer.kt:166](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L166), [178](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L178), [410](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L410). Test result: not followed
 
 ### REG-10
 
 [REG-10](../#REG-10): A receiver SHOULD answer REG2 for a group it knows, from an address that is registered in another group, with REG_ERR.
 
-- Moblin, NexusIRL: on a registered link, answers a REG2 for any group with REG3. Source: Moblin [SrtlaServerClientConnection.swift:117](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L117), [120](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L120); NexusIRL [SrtlaServer.kt:409](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L409). Test result for NexusIRL: not followed
+- Moblin, NexusIRL: on a registered link, answers a REG2 for any group with REG3. Source: Moblin [SrtlaServerClientConnection.swift:117](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L117), [120](https://github.com/eerimoq/moblin/blob/88799ee3549e1ee5b0c5421c31c55718bfb5d06d/Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift#L120); NexusIRL [SrtlaServer.kt:409](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L409). Test result: not followed
 
 ### REG-12
 
@@ -839,12 +839,17 @@ The repository was not archived on 4 December 2026.
 
 ## 10. Builds
 
-Some tested programs were not built from the plain source of the commit in Section 1.
+Some tested programs were not built from the plain source of the commit in Section 1, or were not tested on Linux.
 
-- irlserver (C++): Receiver built with spdlog 1.15 in place of the pinned 1.9.2 (logging only).
-- OpenIRL: Built with spdlog 1.15 (logging only).
 - go-irl: Built with a placeholder for a web page that is not part of the receiver.
-- MediaMTX branch: The tests ran commit [e82a40c371](https://github.com/thejoeejoee/mediamtx/tree/e82a40c3710c76b9572152cc25468aafc87830ba). The tested build has additions outside of the SRTLA2 code.
+- MediaMTX branch: Built with one changed function call in its metrics, and with placeholders for two generated files. None of this is in the code that handles SRTLA2 packets.
+- Moblin: The tests ran on macOS. The tested programs are the SRTLA2 sender and receiver of the app, built without the rest of the app. All links of the tested sender went over stand-ins for Moblink relays.
+- NexusIRL: Only the receiver and the parts that it needs were built, without the Android app.
 - polyemesis: The tested program is a small wrapper around the package internal/srtla.
-- CERALIVE (Rust): The tests ran commit [313015853d](https://github.com/CERALIVE/srtla-send-rs/tree/313015853d780e3d1fc1573a24996dd35ee904fd).
+- srtla-windows: The tests ran on Windows. The receiver was built with one more C header, which newer compilers need.
 - Bond Bunny: The tested program is the native SRTLA library of the app, built for Linux, with a small stand-in for the Android part that gives it one socket per network.
+- OpenIRL Relay: The tests add one key for a stream to its database before it starts.
+
+### 10.1. Earlier tests
+
+The times in Section 3.5 and Section 4.2, and the links over IPv6 in Section 5, come from earlier tests that are not in results.json. In those, irlserver (C++) and OpenIRL were built with spdlog 1.15, which only changes the logging. CERALIVE (Rust) was built from commit [313015853d](https://github.com/CERALIVE/srtla-send-rs/tree/313015853d780e3d1fc1573a24996dd35ee904fd).
