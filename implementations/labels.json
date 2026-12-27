@@ -1,10 +1,10 @@
 {
   "tests": {
     "repository": "https://github.com/irl-commons/srtla2-tests",
-    "commit": "628b0f4b9a80580488484dadc8b3e6779b56ba68",
+    "commit": "bb06ab1132cea6101ed45df1b1b9cf58822a7ba8",
     "spec": "1a7c77b74a497a0cb474c92d4fe9e42a586a31be80d230aa0d3e855bf5fdfc06"
   },
-  "results_sha256": "4a424b15bfb95daf51910ca089f750b121809935d753b5cf7ea933eb3e198c8a",
+  "results_sha256": "7e1da96765793275e28cf7cb821ab41804b7626ba77421b749583037b606b544",
   "labels": [
     {
       "program": "ARV-Live_gst-plugin-srtla",
@@ -283,10 +283,8 @@
           "slow_seconds": [
             0,
             1,
-            2,
             3,
             4,
-            5,
             6,
             7
           ]
@@ -316,7 +314,6 @@
             0,
             1,
             2,
-            3,
             4,
             5,
             6,

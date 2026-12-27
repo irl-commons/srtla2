@@ -163,28 +163,51 @@
    ]
   },
   {
-   "id": "datarhei_gosrt_0_9_0",
-   "name": "gosrt 0.9.0",
+   "id": "datarhei_gosrt_0_14_0",
+   "name": "gosrt 0.14.0",
    "repository": "https://github.com/datarhei/gosrt",
-   "commit": "8f0b4bd2c653d6449529ad4c79ba6432c53f72be",
-   "date": "2025-02-20",
+   "commit": "e88101f1e96ebd0f779ea2c3e6a05f111b69097d",
+   "date": "2026-12-15",
    "version": "written in Go",
    "setting": "no such setting",
-   "first_nak": "none",
-   "repeated_nak": "the first gap only",
+   "first_nak": "up to LossMaxTTL packets, gets shorter and longer",
+   "repeated_nak": "all missing packets",
    "lines": [
-    "congestion/live/receive.go:236",
-    "congestion/live/receive.go:356",
-    "congestion/live/receive.go:366",
-    "connection.go:310"
+    "config.go:94",
+    "congestion/live/receive.go:326",
+    "congestion/live/receive.go:447",
+    "congestion/live/reorder.go:29",
+    "congestion/live/reorder.go:91",
+    "congestion/live/reorder.go:122",
+    "connection.go:362"
+   ]
+  },
+  {
+   "id": "datarhei_gosrt_0_15_0",
+   "name": "gosrt 0.15.0",
+   "repository": "https://github.com/datarhei/gosrt",
+   "commit": "1a2fda9560e7f4c097ce6e68b44f8c73ae7cda3f",
+   "date": "2026-12-24",
+   "version": "written in Go",
+   "setting": "no such setting",
+   "first_nak": "up to LossMaxTTL packets, gets shorter and longer",
+   "repeated_nak": "all missing packets",
+   "lines": [
+    "config.go:101",
+    "congestion/live/receive.go:406",
+    "congestion/live/receive.go:556",
+    "congestion/live/reorder.go:29",
+    "congestion/live/reorder.go:91",
+    "congestion/live/reorder.go:122",
+    "connection.go:450"
    ]
   },
   {
    "id": "fullbars_gosrt",
    "name": "fullbars, a changed gosrt 0.13.0",
    "repository": "https://github.com/AnnabelleChimpton/fullbars",
-   "commit": "3e310297ac94f8e5fb4aa810b7041b2489dfdcef",
-   "date": "2026-11-29",
+   "commit": "07d053bc687094577dcd59ff61af4e1de69ea07d",
+   "date": "2026-12-20",
    "version": "written in Go",
    "setting": "LossMaxTTL",
    "first_nak": "LossMaxTTL packets (64 in the fullbars server), more at a high bitrate, but at most 1/8 of the SRT latency (20 to 250 ms)",
@@ -192,8 +215,8 @@
    "lines": [
     "server/stay-live/go.mod:7",
     "server/stay-live/go.mod:19",
-    "server/stay-live/main.go:87",
-    "server/stay-live/main.go:210",
+    "server/stay-live/main.go:88",
+    "server/stay-live/main.go:213",
     "server/stay-live/third_party/gosrt/config.go:201",
     "server/stay-live/third_party/gosrt/congestion/live/receive.go:101",
     "server/stay-live/third_party/gosrt/congestion/live/receive.go:128",
@@ -214,12 +237,12 @@
    "library": "its own Swift code (default), or eerimoq (\"Official\")",
    "settings": "",
    "lines": [
-    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124",
-    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:127",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:88",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:91",
     "Moblin/Media/HaishinKit/Srt/SrtStreamMoblin.swift:24",
     "Moblin/Media/HaishinKit/Srt/SrtStreamOfficial.swift:3",
-    "Moblin/Various/Media.swift:153",
-    "Moblin/Various/Media.swift:159"
+    "Moblin/Various/Media.swift:155",
+    "Moblin/Various/Media.swift:161"
    ]
   },
   {
@@ -228,13 +251,13 @@
    "library": "eerimoq, as a binary file",
    "settings": "SRTO_SRTLAPATCHES, SRTO_LOSSMAXTTL 30",
    "lines": [
-    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124",
-    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:127",
-    "Moblin/Media/Srtla/Server/SrtServer.swift:49",
-    "Moblin/Media/Srtla/Server/SrtServer.swift:51",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:88",
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:91",
     "Moblin/Media/Srtla/Server/SrtServer.swift:52",
-    "Moblin/Media/Srtla/Server/SrtServer.swift:107",
-    "Moblin/Media/Srtla/Server/SrtServer.swift:115"
+    "Moblin/Media/Srtla/Server/SrtServer.swift:54",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:55",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:109",
+    "Moblin/Media/Srtla/Server/SrtServer.swift:117"
    ]
   },
   {
@@ -263,6 +286,16 @@
     "docs/PORTING.md:36",
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtSender.kt:39",
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/SrtSender.kt:55"
+   ]
+  },
+  {
+   "program": "Roamery_irlstream",
+   "role": "sender",
+   "library": "RootEncoder 2.8.2",
+   "settings": "",
+   "lines": [
+    "app/build.gradle.kts:61",
+    "app/src/main/java/com/irlstream/app/live/LiveSession.kt:249"
    ]
   },
   {
@@ -314,6 +347,18 @@
    ]
   },
   {
+   "program": "dudcn_srt-sender",
+   "role": "sender",
+   "library": "RootEncoder 2.8.2",
+   "settings": "",
+   "lines": [
+    "app/build.gradle.kts:42",
+    "app/src/main/java/kr/chmbc/srtcast/CastStream.kt:45",
+    "app/src/main/java/kr/chmbc/srtcast/Engine.kt:213",
+    "app/src/main/java/kr/chmbc/srtcast/Engine.kt:217"
+   ]
+  },
+  {
    "program": "saeedkolivand_meta-stream",
    "role": "sender",
    "library": "RootEncoder 2.8.1 (Android), HaishinKit 2.3.0 or later (iOS)",
@@ -327,11 +372,14 @@
   {
    "program": "i30mb1_Bondcast",
    "role": "sender",
-   "library": "SrtDroid 1.10.1",
+   "library": "SrtDroid 1.10.1 (Android), HaishinKit 2.3.3 or a later 2.3 version (iOS)",
    "settings": "",
    "lines": [
     "build-logic/gradle/libs.versions.toml:10",
-    "build-logic/gradle/libs.versions.toml:11"
+    "build-logic/gradle/libs.versions.toml:11",
+    "iosApp/Bondcast.xcodeproj/project.pbxproj:438",
+    "iosApp/Bondcast.xcodeproj/project.pbxproj:440",
+    "iosApp/Bondcast.xcodeproj/project.pbxproj:441"
    ]
   },
   {
@@ -369,12 +417,13 @@
   {
    "program": "dimadesu_LifeStreamer",
    "role": "sender",
-   "library": "a StreamPack fork with SrtDroid, version not visible",
+   "library": "a StreamPack fork with SrtDroid 1.10.1",
    "settings": "",
    "lines": [
     ".gitmodules:3",
-    "app/build.gradle.kts:90",
-    "settings.gradle.kts:37"
+    "app/build.gradle.kts:95",
+    "settings.gradle.kts:40",
+    "StreamPack@4ff700f55a76987a1d3f9b4c272c22ba899b53b8"
    ]
   },
   {
@@ -397,7 +446,7 @@
     ".gitmodules:2",
     ".gitmodules:3",
     "CMakeLists.txt:72",
-    "src/protocols/srt/srt_common.cpp:77",
+    "src/protocols/srt/srt_common.cpp:79",
     "srt@9be77b5f2e074e7c05f9a068e4068ea8e22913b3"
    ]
   },
@@ -411,25 +460,43 @@
    ]
   },
   {
+   "program": "AlexanderWagnerDev_sls-srtla",
+   "role": "receiver",
+   "library": "Haivision 1.5.7",
+   "settings": "SRTO_LOSSMAXTTL 1000 by default, then changed about once a second to the number of packets in 300 ms, from 1 to 1000",
+   "lines": [
+    "third_party/srt/CMakeLists.txt:11",
+    "crates/server/src/config.rs:611",
+    "crates/server/src/loss_ttl.rs:28",
+    "crates/server/src/loss_ttl.rs:40",
+    "crates/server/src/loss_ttl.rs:44",
+    "crates/server/src/loss_ttl.rs:58",
+    "crates/server/src/loss_ttl.rs:59",
+    "crates/server/src/loss_ttl.rs:163",
+    "crates/server/src/worker.rs:344",
+    "crates/server/src/worker.rs:655"
+   ]
+  },
+  {
    "program": "e04_go-irl",
    "role": "receiver",
-   "library": "gosrt 0.9.0",
+   "library": "gosrt 0.15.0",
    "settings": "",
    "lines": [
     "go.mod:10",
-    "srt.go:325",
-    "srt.go:326"
+    "srt.go:390",
+    "srt.go:391"
    ]
   },
   {
    "program": "thejoeejoee_mediamtx",
    "role": "receiver",
-   "library": "gosrt 0.13.0",
+   "library": "gosrt 0.14.0",
    "settings": "",
    "lines": [
     "go.mod:17",
-    "internal/servers/srt/server.go:121",
-    "internal/servers/srt/server.go:122"
+    "internal/servers/srt/server.go:120",
+    "internal/servers/srt/server.go:121"
    ]
   },
   {
@@ -452,7 +519,7 @@
     "CMakeLists.txt:180",
     "CMakeLists.txt:197",
     "src/srtla-source.cpp:54",
-    "src/srtla-source.cpp:562"
+    "src/srtla-source.cpp:726"
    ]
   }
  ]
