@@ -29,7 +29,7 @@
         <dd><t>
           The tests in <eref target="https://github.com/irl-commons/srtla2-tests"/> were written from the rules of the standard alone, as listed in <eref target="../registry/requirements.json">requirements.json</eref>.
           For each trial, they restart the program and send it SRT and SRTLA2 datagrams.
-          They use three trials per case, with builds of the commits on this page, and write one verdict per program, role and rule to results.json.
+          They use three trials per case, with builds of the commits in <xref target="programs"/> or of the older ones named in <xref target="builds"/>, and write one verdict per program, role and rule to results.json.
         </t></dd>
         <dt>Notes on the source code:</dt>
         <dd><t>
@@ -46,8 +46,9 @@
     <section anchor="programs">
       <name>Programs</name>
       <t anchor="one-receiver">
-        irlserver (C++) and CERALIVE (C++) have the same receiver.
+        irlserver (C++) and CERALIVE (C++) have the same receiver, except for what happens when the SRT endpoint is lost.
         This page calls that receiver irlserver, but <xref target="families"/> lists it under irlserver (C++).
+        In <xref target="endpoint-loss"/>, irlserver means only the receiver of irlserver (C++).
         The sender of CERALIVE (C++) is named only in <xref target="programs"/>, <xref target="sender-registration"/> and <xref target="srt-libraries"/>.
       </t>
       <t anchor="openirl-receivers">
@@ -75,13 +76,13 @@
         OpenIRL Relay is source-available under PolyForm Perimeter 1.0.1, and its files that check licenses and plugin signatures are under Elastic-2.0.
         The Android app of fullbars is under GPL-3.0-or-later, and the plugin around the sender in srtla-output-plugin under GPL-2.0-or-later.
         According to its Cargo file, gst-plugin-srtla is under MIT OR Apache-2.0, while its LICENSE file is MIT.
-        According to its README, obs-srtla-input-plugin is under AGPL-3.0, but it has no LICENSE file.
+        According to its README, ctrlirl-obs-srtla-source is under AGPL-3.0, but it has no LICENSE file.
       </t>
       <t anchor="other-role">
         The role is that of the examined code, and "both" means sender and receiver.
         "Based on" names a program. The code can come from an older version of it than the one listed here.
         The repository of dimadesu also contains a receiver, which is not covered here.
-        The repository of obs-srtla-input-plugin moved to majklovec/ctrlirl-obs-srtla-source in December 2026.
+        ctrlirl-obs-srtla-source got its name in December 2026. Its repository was called obs-srtla-input-plugin before.
       </t>
       <t anchor="clock">
         The sender of irlserver (C++) reads its clock for link selection and timers inside assertions.
@@ -198,10 +199,9 @@
       <section anchor="receiver-keepalive">
         <name>KEEPALIVE</name>
         <t anchor="keepalive-answers">
-          Two receivers do not always return the first 10 bytes of a KEEPALIVE.
-          MediaMTX branch answers each form with 2 bytes.
-          srtla-rs (yannismate) answers only the 2-byte form.
-          srtla-rs (yannismate) drops the 10-byte form without an answer, and passes the 32-byte and the 38-byte form to the SRT endpoint.
+          srtla-rs (yannismate) does not always return the first 10 bytes of a KEEPALIVE.
+          It answers only the 2-byte form.
+          It drops the 10-byte form without an answer, and passes the 32-byte and the 38-byte form to the SRT endpoint.
         </t>
         <t anchor="link-statistics">
           irlserver stores the link statistics of the 38-byte KEEPALIVE and uses the round-trip time, the NAK rate and the window in its rating of a link.
@@ -221,9 +221,9 @@
             <tr><th>Event</th><th>Group is removed</th><th>Group stays</th></tr>
           </thead>
           <tbody>
-            <tr><td>A receive fails, for example because the port is closed</td><td>BELABOX, irlserver, OpenIRL, go-irl, go-srtla, freewheel, srtla-rs (yannismate)</td><td>MediaMTX branch, polyemesis, Moblin, NexusIRL</td></tr>
-            <tr><td>Datagram of fewer than 16 bytes arrives</td><td>BELABOX, irlserver, go-irl, freewheel</td><td>OpenIRL, go-srtla, MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate)</td></tr>
-            <tr><td>A send fails</td><td>BELABOX, go-irl, go-srtla, freewheel; irlserver and OpenIRL unless the error is a temporary one</td><td>MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate)</td></tr>
+            <tr><td>A receive fails, for example because the port is closed</td><td>BELABOX, irlserver, OpenIRL, go-irl, go-srtla, freewheel, srtla-rs (yannismate)</td><td>MediaMTX branch, polyemesis, Moblin, NexusIRL; CERALIVE (C++) if the port is closed or the error is a temporary one</td></tr>
+            <tr><td>Datagram of fewer than 16 bytes arrives</td><td>BELABOX, irlserver, CERALIVE (C++), go-irl, freewheel</td><td>OpenIRL, go-srtla, MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate)</td></tr>
+            <tr><td>A send fails</td><td>BELABOX, go-irl, go-srtla, freewheel; irlserver and OpenIRL unless the error is a temporary one; CERALIVE (C++) unless the port is closed or the error is a temporary one</td><td>MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate)</td></tr>
             <tr><td>Nothing arrives from the endpoint for 5 s</td><td>srtla-rs (yannismate)</td><td>all others, which have no such timer</td></tr>
           </tbody>
         </table>
@@ -236,15 +236,17 @@
         <t anchor="temporary-errors">
           A receive that fails only for a moment also removes the group in BELABOX, irlserver and freewheel.
           OpenIRL ignores the error "would block".
+          CERALIVE (C++) ignores that error, a lack of buffer space and an interrupted call.
           After a failed receive, MediaMTX branch and NexusIRL pass nothing more from the endpoint to the sender in that group.
         </t>
         <t anchor="derived-receivers">
           Programs based on these receivers can differ.
-          srtla-oracle and obs-srtla-input-plugin also remove the group on a temporary error.
+          srtla-oracle and ctrlirl-obs-srtla-source also remove the group on a temporary error.
           srtla-windows by default keeps it on a short datagram.
         </t>
         <t anchor="rejected-handshake">
-          irlserver also removes a group when the SRT endpoint rejects the SRT handshake, or sends an SRT SHUTDOWN packet before the first SRT ACK.
+          irlserver and CERALIVE (C++) also remove a group when the SRT endpoint rejects the SRT handshake, or sends an SRT SHUTDOWN packet before the first SRT ACK.
+          In CERALIVE (C++), this also applies to a new SRT connection after the endpoint was lost.
           MediaMTX branch removes the group when its own SRT connection for the group ends.
         </t>
         <t anchor="endpoint-in-library">
@@ -331,6 +333,7 @@
         <t anchor="probe">
           irlserver (C++) and CERALIVE (C++) fill only the first half of the group ID of their probe with random bytes.
           irlserver (Rust), CERALIVE (Rust) and srtla-output-plugin also send REG1 if no answer to the probe has come after 2 s.
+          Bondcast does so after 0.35 s. After a REG_ERR for a REG1, it sends REG1 again from a new socket.
         </t>
         <t anchor="early-repeat">
           In many senders, a timer of one second decides when REG1 or REG2 is repeated, and it is already running when the first packet is sent.
@@ -347,7 +350,9 @@
             <tr><th>When</th><th>Senders</th></tr>
           </thead>
           <tbody>
-            <tr><td>At a REG_NGP, once all links of the sender are dead</td><td>BELABOX, irlserver (C++ and Rust), CERALIVE (C++ and Rust), freewheel, fullbars, Bondcast, meta-stream</td></tr>
+            <tr><td>At a REG_NGP, once all links of the sender are dead</td><td>BELABOX, irlserver (C++), CERALIVE (C++ and Rust), freewheel, fullbars, meta-stream</td></tr>
+            <tr><td>At a REG_NGP, once nothing has come on any registered link for 1.5 s, or for 1 s and two round-trip times if that is longer</td><td>irlserver (Rust)</td></tr>
+            <tr><td>At a REG_NGP on a registered link, or once all links of the sender are dead</td><td>Bondcast</td></tr>
             <tr><td>At the first REG_NGP</td><td>gst-plugin-srtla</td></tr>
             <tr><td>Only when the transport is started again</td><td>Moblin, NexusIRL, Brix, swae</td></tr>
           </tbody>
@@ -363,8 +368,10 @@
           BELABOX passes a datagram of 1 to 15 bytes to its SRT endpoint if it is not an SRTLA2 packet that it knows.
         </t>
         <t anchor="unexpected-answers">
-          irlserver (Rust) and CERALIVE (Rust) pass a REG3 or REG_ERR that they do not expect at that moment to the SRT caller, and a REG_NAK always.
-          Such a packet counts as activity.
+          irlserver (Rust) and CERALIVE (Rust) always pass a REG_NAK to the SRT caller.
+          CERALIVE (Rust) also passes on a REG3 or REG_ERR that it does not expect at that moment.
+          Such a packet counts as activity on a registered link.
+          On a link that has never been registered, it also counts in irlserver (Rust), and in CERALIVE (Rust) in the first 5 s after the link was opened.
         </t>
       </section>
       <section anchor="sender-keepalive">
@@ -379,11 +386,11 @@
         </t>
         <t anchor="proof">
           fullbars keeps a link only if something proves that its own packets arrive: REG3, an ACK that lists a packet of the link, or a KEEPALIVE of 10 bytes or more whose time stamp is less than 60 s old.
-          A receiver that answers with 2 bytes, such as MediaMTX branch, gives no such proof on an idle link.
+          A receiver that answers with fewer than 10 bytes gives no such proof on an idle link.
           fullbars then declares the link dead after the time in <xref target="sender-behavior"/>.
         </t>
         <t anchor="round-trip-time">
-          For the round-trip time, Brix uses only its last four time stamps, fullbars only values that are less than 60 s old, and irlserver (Rust) and CERALIVE (Rust) only values that give 1 to 10000 ms.
+          For the round-trip time, Brix uses only its last four time stamps, fullbars only values that are less than 60 s old, Bondcast only values that are at most 4 s old, and irlserver (Rust) and CERALIVE (Rust) only values that give 1 to 10000 ms.
           As proof of delivery, irlserver (Rust) and CERALIVE (Rust) also accept 0 ms.
           Moblin and NexusIRL use every KEEPALIVE of 10 bytes or more.
         </t>
@@ -426,7 +433,7 @@ score = window / (in_flight + 1)        integer division
             The weight fades out as the window shrinks from 20000 to 10000.
           </t></li>
           <li><t anchor="enhanced-mode">
-            The enhanced mode of irlserver (Rust) adds quality, round-trip time and a rate limit to the score.
+            The enhanced mode of irlserver (Rust) adds quality, round-trip time and a limit for the packets in flight to the score.
             In its normal selection it changes the link only when the new score is at least 1.10 times the old one.
             Keyframes, retransmitted packets and the case that all links are weak follow other criteria.
           </t></li>
@@ -466,11 +473,14 @@ score = window / (in_flight + 1)        integer division
             <tr><td>It stays, and a later ACK entry lowers in_flight</td><td>gst-plugin-srtla, fullbars</td></tr>
           </tbody>
         </table>
+        <t anchor="experimental-nak">
+          In the mode "Experimental" of Moblin, which is off by default, the link forgets the packet, but in_flight goes down only at the next SRT ACK.
+        </t>
         <t anchor="missing-entry">
           In most senders nothing happens if an ACK entry does not come.
           gst-plugin-srtla drops a packet from those in flight after 2 s.
           For Brix and fullbars, a missing ACK entry is a sign that the link is bad.
-          irlserver (Rust) and CERALIVE (Rust) can hold back a link without ACK entries while another one works.
+          irlserver (Rust), CERALIVE (Rust) and Bondcast can hold back a link without ACK entries while another one works.
         </t>
       </section>
       <section anchor="copies">
@@ -487,6 +497,10 @@ score = window / (in_flight + 1)        integer division
             <tr><td>openstreambox (Rust, v4.2.0-osb2)</td><td>the same</td></tr>
           </tbody>
         </table>
+        <t anchor="test-copies">
+          Bondcast tests a link that it holds in reserve with copies of data packets: first 3, and 12 more if the first ones arrive without much delay.
+          It marks the copies as retransmitted.
+        </t>
       </section>
     </section>
     <section anchor="addresses">
@@ -499,11 +513,11 @@ score = window / (in_flight + 1)        integer division
         "As configured" means that whether IPv4 or IPv6 is used depends on the listen address.
         OpenIRL Relay listens on IPv4 only.
         In the tests, irlserver, go-irl, go-srtla and NexusIRL accepted a link over IPv6 in a group that was created over IPv4.
-        On each network, Bondcast and the Android version of meta-stream use the one address that the system returns for the name of the receiver.
-        fullbars prefers IPv4 in its Android app.
+        On each network, the Android versions of Bondcast and meta-stream use the one address that the system returns for the name of the receiver.
+        fullbars prefers IPv4 in its Android app, and Bondcast in its iOS app.
       </t>
       <t anchor="ports">
-        The default port for SRTLA2 is 5000 in irlserver, OpenIRL, OpenIRL Relay, go-irl, go-srtla, Moblin, NexusIRL and obs-srtla-input-plugin, and 8891 in MediaMTX branch.
+        The default port for SRTLA2 is 5000 in irlserver, OpenIRL, OpenIRL Relay, go-irl, go-srtla, Moblin, NexusIRL and ctrlirl-obs-srtla-source, and 8891 in MediaMTX branch.
         BELABOX, freewheel, srtla-rs (yannismate) and OpenIRL (library) have no default.
         In polyemesis SRTLA2 is off by default, and its documentation uses 5000.
         No receiver uses one UDP port for SRT and SRTLA2 together.
@@ -558,7 +572,8 @@ score = window / (in_flight + 1)        integer division
       </t>
       <t anchor="gosrt-nak">
         gosrt 0.13.0 reads the option lossmaxttl but does not use it.
-        It repeats a NAK after half of the round-trip time plus twice its variation, and not before 20 ms.
+        gosrt 0.14.0 and 0.15.0 use it as the limit of the wait. It is 0 by default, and then there is no wait.
+        All three repeat a NAK after half of the round-trip time plus twice its variation, and not before 20 ms.
       </t>
       <t>
         The programs in <xref target="library-uses"/> contain SRT code or come with an SRT library.
@@ -581,7 +596,7 @@ score = window / (in_flight + 1)        integer division
         <li><t anchor="advice-ceralive">CERALIVE (C++): its tests use the tag srt-v1.5.7+ceralive.2.</t></li>
         <li><t anchor="advice-freewheel">freewheel: its test scripts use <tt>srt-live-transmit</tt> from Debian with SRTO_LOSSMAXTTL 40.</t></li>
         <li><t anchor="advice-fullbars">fullbars: its server uses the receiver of BELABOX and the changed gosrt from <xref target="library-versions"/>.</t></li>
-        <li><t anchor="advice-bondcast">Bondcast: its server files use the receiver of BELABOX and SRS v6.0-r3. A comment there names SRT 1.5.6.</t></li>
+        <li><t anchor="advice-bondcast">Bondcast: its server files use the receiver of irlserver (C++), and SRS v6.0-r3 with the irlserver library and the changes of Haivision 1.5.7. They turn on SRTO_SRTLAPATCHES, and set SRTO_LOSSMAXTTL to the number of packets in 250 ms, but at least 10 and at most 200.</t></li>
       </ul>
     </section>
     <section anchor="divergences">
@@ -601,21 +616,22 @@ score = window / (in_flight + 1)        integer division
         </t></li>
         <li><t anchor="divergence-pending">
           Removing a pending group in less than 10 s (rule <eref target="../#TMO-06">TMO-06</eref>): 4 of the 13 receivers tested.
-          They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
+          They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Each accepted a REG1 and then got no packet for 9.65 s.
           After that, each answered a REG2 for that group with REG_NGP.
         </t></li>
         <li><t anchor="divergence-padding">
           Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule <eref target="../#SEC-07">SEC-07</eref>): 3 of the 13 receivers tested.
-          They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
+          They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32.
           OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes.
-          The receiver that irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s.
+          The receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s.
           Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers.
           A sender that follows rule <eref target="../#FMT-03">FMT-03</eref> treats a padded answer to the 10-byte KEEPALIVE like one without padding.
         </t></li>
         <li><t anchor="divergence-keepalive">
           Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule <eref target="../#KA-03">KA-03</eref>): 1 of the 13 receivers tested, MediaMTX branch.
+          The tests ran an older commit of it. At the commit in <xref target="programs"/>, it returns the bytes of the KEEPALIVE.
         </t></li>
       </ul>
     </section>
@@ -650,6 +666,7 @@ score = window / (in_flight + 1)        integer division
       <name>Builds</name>
       <t>
         Some tested programs were not built from the plain source of the commit in <xref target="programs"/>, or were not tested on Linux.
+        For some programs, the tests ran an older commit than the one listed there.
       </t>
       <ul anchor="build-notes"/>
       <section anchor="earlier-tests">

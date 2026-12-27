@@ -101,6 +101,9 @@ export const PAGE = `\
       <table anchor="library-versions"><name>Libraries</name></table>
       <table anchor="library-behavior"><name>Behavior</name></table>
       <table anchor="library-uses"><name>Uses</name></table>
+    </section>
+    <section anchor="builds">
+      <name>Builds</name>
       <ul anchor="build-notes"/>
     </section>
     <section anchor="differences">

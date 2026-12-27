@@ -251,7 +251,8 @@ function resultSection(results: Results, tested: Omit<Tested, "spec">): string {
   return `\
 <section anchor="results">
   <name>Test results</name>
-  <t>The tests are in <eref target="${escapeAttribute(tests.repository)}"/> at commit ${commitLink(tests)}.</t>
+  <t>The tests are in <eref target="${escapeAttribute(tests.repository)}"/> at commit ${commitLink(tests)}.
+  For some programs, they ran an older commit than the one in <xref target="programs"/> (see <xref target="builds"/>).</t>
   ${resultTable("receiver", "Receivers", resultRows(results, tested, "receiver"))}
   ${resultTable("sender", "Senders", resultRows(results, tested, "sender"))}
   <section anchor="reading-results">

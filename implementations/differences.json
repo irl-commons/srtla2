@@ -70,21 +70,21 @@
   "role": "sender",
   "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
   "lines": [
-   "crates/srtla-core/src/connection/mod.rs:1222",
-   "src/sender/packet_handler.rs:401",
-   "src/sender/packet_handler.rs:551"
+   "crates/srtla-core/src/connection/mod.rs:1293",
+   "src/sender/packet_handler.rs:377",
+   "src/sender/packet_handler.rs:537"
   ]
  },
  {
   "rule": "DATA-01",
   "program": "CERALIVE_srtla-send-rs",
   "role": "sender",
-  "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
+  "text": "before the first REG3, sends on a link in the first 5 s after it was opened, and up to 5 s after the last packet that arrived in that time",
   "lines": [
    "crates/srtla-core/src/connection/mod.rs:26",
-   "crates/srtla-core/src/connection/mod.rs:1222",
-   "crates/srtla-core/src/connection/mod.rs:1229",
-   "src/sender/mod.rs:573",
+   "crates/srtla-core/src/connection/mod.rs:1228",
+   "crates/srtla-core/src/connection/mod.rs:1235",
+   "src/sender/mod.rs:672",
    "src/sender/packet_handler.rs:401",
    "src/sender/packet_handler.rs:419",
    "src/sender/packet_handler.rs:551"
@@ -94,10 +94,14 @@
   "rule": "DATA-01",
   "program": "i30mb1_Bondcast",
   "role": "sender",
-  "text": "sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 s, without a check for REG3",
+  "text": "sends on a link that received a datagram other than REG2, REG_NGP, REG_ERR and REG_NAK in the last 4 s, without a check for REG3. On the link that brought the REG2 of a new group, it sends without waiting for REG3",
   "lines": [
-   "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:139",
-   "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:198"
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:102",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:103",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:104",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:114",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:203",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:87"
   ]
  },
  {
@@ -168,8 +172,8 @@
   "text": "in the mode \"Experimental\", which is off by default, drops an SRT ACK packet that is not newer than the last one",
   "lines": [
    "Moblin/Media/Srtla/Client/LocalListener.swift:35",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:506",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:510",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:516",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:520",
    "Moblin/Media/Srtla/Client/SrtAckDeduplicator.swift:7",
    "Moblin/Media/Srtla/Client/SrtlaClient.swift:487"
   ]
@@ -180,10 +184,10 @@
   "role": "sender",
   "text": "while the SRT caller is in its handshake, drops SRT control packets from the receiver except handshake and shutdown",
   "lines": [
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:290",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:828",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:829",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:834"
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:294",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:868",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:869",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:874"
   ]
  },
  {
@@ -225,17 +229,6 @@
   "text": "passes REG_ERR to the SRT caller",
   "lines": [
    "crates/bonding-sender/src/srtla/sender.rs:217"
-  ]
- },
- {
-  "rule": "DATA-07",
-  "program": "irlserver_srtla_send",
-  "role": "sender",
-  "text": "passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller",
-  "lines": [
-   "crates/srtla-core/src/registration/mod.rs:230",
-   "crates/srtla-core/src/registration/mod.rs:234",
-   "src/sender/uplink_recv.rs:161"
   ]
  },
  {
@@ -301,28 +294,16 @@
  },
  {
   "rule": "ERR-03",
-  "program": "irlserver_srtla_send",
-  "role": "sender",
-  "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
-  "lines": [
-   "crates/srtla-core/src/registration/mod.rs:354",
-   "src/sender/housekeeping.rs:105",
-   "src/sender/housekeeping.rs:151",
-   "src/sender/mod.rs:74"
-  ]
- },
- {
-  "rule": "ERR-03",
   "program": "CERALIVE_srtla-send-rs",
   "role": "sender",
   "text": "when a link times out in the same pass in which a new group is announced on all links, sends the same REG2 twice at once on it",
   "lines": [
    "crates/srtla-core/src/registration/mod.rs:389",
    "crates/srtla-core/src/registration/mod.rs:391",
-   "src/sender/housekeeping.rs:81",
-   "src/sender/housekeeping.rs:116",
-   "src/sender/housekeeping.rs:155",
-   "src/sender/housekeeping.rs:265",
+   "src/sender/housekeeping.rs:84",
+   "src/sender/housekeeping.rs:119",
+   "src/sender/housekeeping.rs:158",
+   "src/sender/housekeeping.rs:269",
    "src/sender/mod.rs:91"
   ]
  },
@@ -333,9 +314,23 @@
   "text": "repeats REG2 every 500 ms",
   "lines": [
    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:33",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:440",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:442",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:35"
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:445",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:447",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:38"
+  ]
+ },
+ {
+  "rule": "ERR-03",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "sends REG1 or REG2 again at once from a new socket after a REG_ERR, and REG2 again at once on its live links when the SRT connection is rejected, or closed before the first SRT ACK",
+  "lines": [
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:110",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:111",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:119",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:163",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SessionSetup.kt:57",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SessionSetup.kt:59"
   ]
  },
  {
@@ -394,10 +389,10 @@
   "role": "sender",
   "text": "uses all zero bytes as a time, and treats a later time as 0 ms",
   "lines": [
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:382",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:400",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:401",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:405"
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:392",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:410",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:411",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:415"
   ]
  },
  {
@@ -418,9 +413,9 @@
   "role": "sender",
   "text": "uses a time of 0 in the first 60 s after its start",
   "lines": [
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:391",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:392",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:36",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:396",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:397",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:39",
    "srtla-kt/src/main/kotlin/srtlakt/protocol/Protocol.kt:243"
   ]
  },
@@ -442,10 +437,10 @@
   "role": "sender",
   "text": "in the first 60 s after its start, accepts a KEEPALIVE of 2 bytes that is padded to 32 bytes as proof that the link works, but not one without padding",
   "lines": [
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:390",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:394",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:429",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:36"
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:395",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:399",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:434",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:39"
   ]
  },
  {
@@ -496,25 +491,14 @@
   ]
  },
  {
-  "rule": "KA-03",
-  "program": "thejoeejoee_mediamtx",
-  "role": "receiver",
-  "text": "the answer is always a new packet of 2 bytes",
-  "lines": [
-   "internal/servers/srtla/server.go:388",
-   "internal/servers/srtla/server.go:727",
-   "internal/servers/srtla/server.go:728"
-  ]
- },
- {
   "rule": "KA-06",
   "program": "AnnabelleChimpton_fullbars",
   "role": "sender",
   "text": "accepts an answer as proof that the link works only if its time stamp is less than 60 s old. A 2-byte answer does not count",
   "lines": [
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:390",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:394",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:429"
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:395",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:399",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:434"
   ]
  },
  {
@@ -544,8 +528,9 @@
   "role": "sender",
   "text": "uses a random source that is not cryptographic",
   "lines": [
-   "feature/bonding/domain/src/main/kotlin/n7/srtla/protocol/GroupId.kt:7",
-   "feature/bonding/impl/src/main/kotlin/n7/bondcast/bonding/SrtlaClientImpl.kt:28"
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/protocol/GroupId.kt:7",
+   "feature/bonding/impl/src/androidMain/kotlin/n7/bondcast/bonding/SrtlaClientImpl.kt:34",
+   "feature/bonding/impl/src/iosMain/kotlin/n7/bondcast/bonding/SrtlaClientImpl.ios.kt:39"
   ]
  },
  {
@@ -612,8 +597,8 @@
   "role": "receiver",
   "text": "never sends REG_ERR. On a registered link it ignores the REG1",
   "lines": [
-   "Moblin/Media/Srtla/Server/SrtlaServer.swift:210",
-   "Moblin/Media/Srtla/Server/SrtlaServer.swift:221",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:229",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:240",
    "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:104",
    "Moblin/Media/Srtla/Server/SrtlaServerClientConnection.swift:105"
   ]
@@ -654,14 +639,14 @@
   "role": "sender",
   "text": "after a reconnect, can send datagrams that were waiting before REG2. A link over a Moblink relay stays in use after its timeout until the relay is restarted",
   "lines": [
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:158",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:285",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:299",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:300",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:362",
-   "Moblin/Media/Srtla/Client/RemoteConnection.swift:445",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:159",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:295",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:309",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:310",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:372",
+   "Moblin/Media/Srtla/Client/RemoteConnection.swift:455",
    "Moblin/Media/Srtla/Client/SrtlaClient.swift:258",
-   "Moblin/Various/Model/ModelStream.swift:1084"
+   "Moblin/Various/Model/ModelStream.swift:1120"
   ]
  },
  {
@@ -682,32 +667,16 @@
  },
  {
   "rule": "REG-12",
-  "program": "irlserver_srtla_send",
-  "role": "sender",
-  "text": "before the first REG3, can use a link in the first 5 s after it was opened without a REG2",
-  "lines": [
-   "crates/srtla-core/src/connection/mod.rs:78",
-   "crates/srtla-core/src/connection/mod.rs:1222",
-   "crates/srtla-core/src/registration/mod.rs:347",
-   "crates/srtla-core/src/registration/mod.rs:354",
-   "src/sender/housekeeping.rs:151",
-   "src/sender/mod.rs:285",
-   "src/sender/packet_handler.rs:419",
-   "src/sender/packet_handler.rs:551"
-  ]
- },
- {
-  "rule": "REG-12",
   "program": "CERALIVE_srtla-send-rs",
   "role": "sender",
   "text": "before the first REG3, can use a link in the first 5 s after it was opened without a REG2",
   "lines": [
    "crates/srtla-core/src/connection/mod.rs:78",
-   "crates/srtla-core/src/connection/mod.rs:1222",
+   "crates/srtla-core/src/connection/mod.rs:1228",
    "crates/srtla-core/src/registration/mod.rs:384",
    "crates/srtla-core/src/registration/mod.rs:391",
-   "src/sender/housekeeping.rs:155",
-   "src/sender/mod.rs:573",
+   "src/sender/housekeeping.rs:158",
+   "src/sender/mod.rs:672",
    "src/sender/packet_handler.rs:419",
    "src/sender/packet_handler.rs:551"
   ]
@@ -764,6 +733,30 @@
   ]
  },
  {
+  "rule": "REG-14",
+  "program": "irlserver_srtla_send",
+  "role": "sender",
+  "text": "if no answer has come after 2 s, sends REG1 on one link. If the first REG_NGP then comes on another link, sends REG1 there at once, even if less than one second has passed",
+  "lines": [
+   "crates/srtla-core/src/registration.rs:253",
+   "crates/srtla-core/src/registration.rs:256",
+   "crates/srtla-core/src/registration.rs:261",
+   "crates/srtla-core/src/registration.rs:403"
+  ]
+ },
+ {
+  "rule": "REG-14",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "sends REG1 on another link if no answer has come after 0.5 s",
+  "lines": [
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:62",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:125",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:187",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:190"
+  ]
+ },
+ {
   "rule": "REG-15",
   "program": "eerimoq_moblin",
   "role": "sender",
@@ -800,8 +793,19 @@
   "role": "sender",
   "text": "accepts a REG2 on every link on which it sent REG1 in this round",
   "lines": [
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:205",
-   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:742"
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:209",
+   "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:776"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "while it needs a new group, accepts a REG2 on every link",
+  "lines": [
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:75",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:76",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:81"
   ]
  },
  {
@@ -833,7 +837,7 @@
   "text": "uses a hash table for the group ID, without a promise of constant time",
   "lines": [
    "Moblin/Media/Srtla/Server/SrtlaServer.swift:22",
-   "Moblin/Media/Srtla/Server/SrtlaServer.swift:231"
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:250"
   ]
  },
  {
@@ -882,7 +886,7 @@
   "role": "sender",
   "text": "does not check the source address of a datagram",
   "lines": [
-   "src/sender/uplink.rs:66"
+   "src/sender/uplink.rs:68"
   ]
  },
  {
@@ -891,8 +895,8 @@
   "role": "sender",
   "text": "does not check the source address of a datagram, except while it moves a link to a new socket",
   "lines": [
-   "src/sender/handoff.rs:77",
-   "src/sender/handoff.rs:97",
+   "src/sender/handoff.rs:83",
+   "src/sender/handoff.rs:103",
    "src/sender/uplink.rs:131"
   ]
  },
@@ -923,8 +927,8 @@
   "text": "has no limit on the number of groups",
   "lines": [
    "Moblin/Media/Srtla/Server/SrtlaServer.swift:22",
-   "Moblin/Media/Srtla/Server/SrtlaServer.swift:217",
-   "Moblin/Media/Srtla/Server/SrtlaServer.swift:220",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:236",
+   "Moblin/Media/Srtla/Server/SrtlaServer.swift:239",
    "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:8"
   ]
  },

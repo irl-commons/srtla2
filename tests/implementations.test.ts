@@ -393,7 +393,7 @@ function contents(html: string): string[] {
 }
 
 test("rules are not in the contents", () => {
-  assert.deepEqual(contents(HTML), ["1. Programs", "2. Differences"]);
+  assert.deepEqual(contents(HTML), ["1. Programs", "2. Builds", "3. Differences"]);
 });
 
 test("lists and definitions in the note", () => {
@@ -505,7 +505,8 @@ test("results after the programs", () => {
     "1. Programs",
     "2. Test results",
     "2.1. How to read the results",
-    "3. Differences",
+    "3. Builds",
+    "4. Differences",
   ]);
 });
 

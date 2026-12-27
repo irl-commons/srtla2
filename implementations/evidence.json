@@ -2,7 +2,10 @@
  "lines": {
   "one-receiver": {
    "CERALIVE_srtla": [
-    "src/receiver_main.cpp:127"
+    "src/receiver_main.cpp:127",
+    "src/protocol/srt_handler.cpp:134",
+    "src/protocol/srt_handler.cpp:296",
+    "src/protocol/forward_policy.h:45"
    ],
    "irlserver_srtla": [
     "src/receiver_main.cpp:127"
@@ -22,7 +25,7 @@
     ".gitmodules:2",
     ".gitmodules:3",
     "CMakeLists.txt:72",
-    "src/protocols/srt/srt_common.cpp:77",
+    "src/protocols/srt/srt_common.cpp:79",
     "srt@9be77b5f2e074e7c05f9a068e4068ea8e22913b3"
    ],
    "OpenIRL_srtla": [
@@ -35,13 +38,13 @@
     "LICENSE:1"
    ],
    "AnnabelleChimpton_fullbars": [
-    "README.md:196"
+    "README.md:212"
    ],
    "OpenIRL_srt": [
     "LICENSE:1"
    ],
    "majklovec_obs-srtla-input-plugin": [
-    "README.md:429"
+    "README.md:525"
    ],
    "matiaspl_srtla-output-plugin": [
     "README.md:402"
@@ -61,7 +64,7 @@
     "Makefile:8"
    ],
    "majklovec_obs-srtla-input-plugin": [
-    "8f7eef9056ecedf76a978f6e7d4a2e6a63c3d63c"
+    "14947564e84b7dd5963910eaa80b6d557aa96bc4"
    ]
   },
   "clock": {
@@ -81,8 +84,8 @@
   },
   "no-packet-code": {
    "Captando_RatoNet": [
-    "ratonet/field/bonding.py:30",
-    "ratonet/server/srt_receiver.py:50"
+    "ratonet/field/bonding.py:31",
+    "ratonet/server/srt_receiver.py:51"
    ],
    "datagutt_moblink-rust": [
     "README.md:3"
@@ -172,7 +175,7 @@
    ],
    "eerimoq_moblin": [
     "Moblin/Media/Srtla/Server/SrtlaServer.swift:11",
-    "Moblin/Media/Srtla/Server/SrtlaServer.swift:116",
+    "Moblin/Media/Srtla/Server/SrtlaServer.swift:135",
     "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:8",
     "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:65",
     "Moblin/Media/Srtla/Server/SrtlaServerClient.swift:210"
@@ -192,8 +195,8 @@
    ],
    "thejoeejoee_mediamtx": [
     "internal/servers/srtla/server.go:328",
-    "internal/servers/srtla/server.go:580",
-    "internal/servers/srtla/server.go:618"
+    "internal/servers/srtla/server.go:583",
+    "internal/servers/srtla/server.go:621"
    ],
    "voila-voila-dev_freewheel": [
     "crates/bonding-receiver/src/server/event_loop.rs:41",
@@ -240,7 +243,7 @@
     "main.go:231"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Server/SrtlaServer.swift:236"
+    "Moblin/Media/Srtla/Server/SrtlaServer.swift:255"
    ],
    "irlserver_srtla": [
     "src/protocol/srtla_handler.cpp:338"
@@ -436,9 +439,6 @@
    ]
   },
   "keepalive-answers": {
-   "thejoeejoee_mediamtx": [
-    "internal/servers/srtla/server.go:727"
-   ],
    "yannismate_srtla-rs": [
     "src/net/packets.rs:60",
     "src/net/packets.rs:66"
@@ -484,6 +484,17 @@
     "srtla_rec.c:361",
     "srtla_rec.c:461",
     "srtla_rec.c:485"
+   ],
+   "CERALIVE_srtla": [
+    "src/common.h:50",
+    "src/protocol/forward_policy.h:29",
+    "src/protocol/forward_policy.h:45",
+    "src/protocol/srt_handler.cpp:134",
+    "src/protocol/srt_handler.cpp:296",
+    "src/protocol/srt_handler.cpp:145",
+    "src/protocol/srt_handler.cpp:300",
+    "src/protocol/srt_handler.cpp:167",
+    "src/protocol/srt_handler.cpp:308"
    ],
    "OpenIRL_srtla": [
     "src/net/srt_handler.cpp:48",
@@ -551,12 +562,12 @@
    ],
    "thejoeejoee_mediamtx": [
     "internal/servers/srtla/server.go:39",
-    "internal/servers/srtla/server.go:461",
-    "internal/servers/srtla/server.go:462",
-    "internal/servers/srtla/server.go:463",
-    "internal/servers/srtla/server.go:474",
-    "internal/servers/srtla/server.go:517",
-    "internal/servers/srtla/server.go:526"
+    "internal/servers/srtla/server.go:464",
+    "internal/servers/srtla/server.go:465",
+    "internal/servers/srtla/server.go:466",
+    "internal/servers/srtla/server.go:477",
+    "internal/servers/srtla/server.go:520",
+    "internal/servers/srtla/server.go:529"
    ],
    "voila-voila-dev_freewheel": [
     "crates/bonding-protocol/src/srtla/lengths.rs:10",
@@ -597,6 +608,11 @@
     "srtla_rec.c:461",
     "srtla_rec.c:485"
    ],
+   "CERALIVE_srtla": [
+    "src/protocol/forward_policy.h:29",
+    "src/protocol/srt_handler.cpp:145",
+    "src/protocol/srt_handler.cpp:300"
+   ],
    "OpenIRL_srtla": [
     "src/net/srt_handler.cpp:48",
     "src/net/srt_handler.cpp:50",
@@ -620,12 +636,12 @@
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:281"
    ],
    "thejoeejoee_mediamtx": [
-    "internal/servers/srtla/server.go:447",
-    "internal/servers/srtla/server.go:448",
-    "internal/servers/srtla/server.go:491",
-    "internal/servers/srtla/server.go:497",
-    "internal/servers/srtla/server.go:516",
-    "internal/servers/srtla/server.go:522"
+    "internal/servers/srtla/server.go:450",
+    "internal/servers/srtla/server.go:451",
+    "internal/servers/srtla/server.go:494",
+    "internal/servers/srtla/server.go:500",
+    "internal/servers/srtla/server.go:519",
+    "internal/servers/srtla/server.go:525"
    ],
    "voila-voila-dev_freewheel": [
     "crates/bonding-receiver/src/server/event_loop.rs:68",
@@ -653,6 +669,15 @@
    ]
   },
   "rejected-handshake": {
+   "CERALIVE_srtla": [
+    "src/connection/connection_group.h:53",
+    "src/connection/connection_group.h:98",
+    "src/protocol/srt_handler.cpp:142",
+    "src/protocol/srt_handler.cpp:183",
+    "src/protocol/srt_handler.cpp:192",
+    "src/protocol/srt_handler.cpp:193",
+    "src/protocol/srt_handler.cpp:269"
+   ],
    "irlserver_srtla": [
     "src/common.c:125",
     "src/common.c:134",
@@ -688,8 +713,8 @@
     "src/main.cpp:128"
    ],
    "e04_go-irl": [
-    "main.go:135",
-    "main.go:196",
+    "main.go:146",
+    "main.go:207",
     "srtla.go:547",
     "srtla.go:564"
    ],
@@ -762,6 +787,11 @@
     "crates/srtla-core/src/registration/probing.rs:56",
     "crates/srtla-core/src/registration/probing.rs:92"
    ],
+   "i30mb1_Bondcast": [
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:124",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:111",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:191"
+   ],
    "irlserver_srtla": [
     "src/common.h:52",
     "src/sender.cpp:365",
@@ -769,7 +799,9 @@
     "src/sender.cpp:757"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/registration/probing.rs:56"
+    "crates/srtla-core/src/registration.rs:38",
+    "crates/srtla-core/src/registration.rs:401",
+    "crates/srtla-core/src/registration.rs:403"
    ],
    "matiaspl_srtla-output-plugin": [
     "third_party/srtla_send/crates/srtla-core/src/registration/probing.rs:57"
@@ -852,6 +884,12 @@
     "src/sender.cpp:641",
     "src/sender.cpp:813"
    ],
+   "irlserver_srtla_send": [
+    "src/sender/mod.rs:163",
+    "src/sender/packet_handler.rs:302",
+    "src/sender/housekeeping.rs:70",
+    "src/sender/housekeeping.rs:71"
+   ],
    "manueldev_srtla-win": [
     "src/sender.cpp:39",
     "src/sender.cpp:347",
@@ -913,21 +951,21 @@
     "srtla_send.c:381"
    ],
    "CERALIVE_srtla-send-rs": [
-    "src/sender/mod.rs:573",
+    "src/sender/mod.rs:672",
     "src/sender/packet_handler.rs:551",
     "src/sender/packet_handler.rs:553",
     "src/sender/packet_handler.rs:555"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:139",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:198"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:114",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:203"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:194",
     "src/sender.cpp:378"
    ],
    "irlserver_srtla_send": [
-    "src/sender/packet_handler.rs:553"
+    "src/sender/packet_handler.rs:539"
    ],
    "saeedkolivand_meta-stream": [
     "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:210",
@@ -946,7 +984,7 @@
     "src/srtla.rs:534"
    ],
    "AnnabelleChimpton_fullbars": [
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:733"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:767"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:350"
@@ -963,15 +1001,22 @@
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:451"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:111",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:112",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:119"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:54",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:60",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:61",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt:65"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:345"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/registration/mod.rs:316"
+    "crates/srtla-core/src/connection/reconnection.rs:27",
+    "crates/srtla-core/src/connection/reconnection.rs:58",
+    "crates/srtla-core/src/connection/reconnection.rs:59",
+    "crates/srtla-core/src/connection/mod.rs:978",
+    "crates/srtla-core/src/registration.rs:254",
+    "crates/srtla-core/src/registration.rs:261",
+    "src/sender/packet_handler.rs:284"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:374"
@@ -991,11 +1036,11 @@
   "restart": {
    "0rb1ta_Brix": [
     "streaming/src/main/kotlin/app/brix/streaming/ReconnectPolicy.kt:11",
-    "streaming/src/main/kotlin/app/brix/streaming/SrtlaReconnectController.kt:161"
+    "streaming/src/main/kotlin/app/brix/streaming/SrtlaReconnectController.kt:173"
    ],
    "eerimoq_moblin": [
-    "Moblin/Various/Media.swift:250",
-    "Moblin/Various/Model/ModelStream.swift:588"
+    "Moblin/Various/Media.swift:252",
+    "Moblin/Various/Model/ModelStream.swift:602"
    ],
    "mesmerize08_NexusIRL": [
     "app/src/main/kotlin/io/github/mesmerize08/nexusirl/stream/StreamSession.kt:339",
@@ -1014,7 +1059,7 @@
     "src/srtla.rs:167"
    ],
    "AnnabelleChimpton_fullbars": [
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:159"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt:201"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:334"
@@ -1029,13 +1074,14 @@
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:354"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/impl/src/main/kotlin/n7/bondcast/bonding/io/LinkIoLoop.kt:149"
+    "feature/bonding/impl/src/androidMain/kotlin/n7/bondcast/bonding/io/LinkIoLoop.kt:261",
+    "feature/bonding/impl/src/iosMain/kotlin/n7/bondcast/bonding/io/IosLinkIoLoop.kt:335"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:328"
    ],
    "irlserver_srtla_send": [
-    "src/sender/uplink.rs:66"
+    "src/sender/uplink.rs:68"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/net/UdpLink.kt:111"
@@ -1061,14 +1107,14 @@
     "crates/srtla-core/src/registration/mod.rs:276",
     "crates/srtla-core/src/registration/mod.rs:436",
     "src/sender/uplink_recv.rs:86",
-    "src/sender/uplink_recv.rs:161"
+    "src/sender/uplink_recv.rs:161",
+    "crates/srtla-core/src/connection/mod.rs:950"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/registration/mod.rs:230",
-    "crates/srtla-core/src/registration/mod.rs:234",
-    "crates/srtla-core/src/registration/mod.rs:403",
-    "src/sender/uplink_recv.rs:86",
-    "src/sender/uplink_recv.rs:161"
+    "crates/srtla-core/src/registration.rs:245",
+    "src/sender/uplink_recv.rs:92",
+    "src/sender/uplink_recv.rs:156",
+    "crates/srtla-core/src/connection/mod.rs:1026"
    ]
   },
   "first-keepalive": {
@@ -1078,11 +1124,11 @@
     "srtla_send.c:650"
    ],
    "CERALIVE_srtla-send-rs": [
-    "crates/srtla-core/src/connection/mod.rs:1015",
+    "crates/srtla-core/src/connection/mod.rs:1018",
     "crates/srtla-protocol/src/constants.rs:86"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/connection/mod.rs:1015"
+    "crates/srtla-core/src/connection/mod.rs:1080"
    ],
    "voila-voila-dev_freewheel": [
     "crates/bonding-sender/src/srtla/limits.rs:17",
@@ -1095,18 +1141,15 @@
     "crates/srtla-protocol/src/constants.rs:80",
     "crates/srtla-protocol/src/constants.rs:100",
     "crates/srtla-protocol/src/keepalive.rs:25",
-    "src/sender/handoff.rs:87",
-    "src/sender/handoff.rs:88",
-    "src/sender/handoff.rs:89"
+    "src/sender/handoff.rs:93",
+    "src/sender/handoff.rs:94",
+    "src/sender/handoff.rs:95"
    ]
   },
   "proof": {
    "AnnabelleChimpton_fullbars": [
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:392",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:429"
-   ],
-   "thejoeejoee_mediamtx": [
-    "internal/servers/srtla/server.go:727"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:397",
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:434"
    ]
   },
   "round-trip-time": {
@@ -1115,7 +1158,7 @@
     "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:987"
    ],
    "AnnabelleChimpton_fullbars": [
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:392"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:397"
    ],
    "CERALIVE_srtla-send-rs": [
     "crates/srtla-core/src/connection/rtt.rs:18",
@@ -1124,7 +1167,11 @@
     "crates/srtla-core/src/connection/rtt.rs:56"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:401"
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:411"
+   ],
+   "i30mb1_Bondcast": [
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:145",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:11"
    ],
    "irlserver_srtla_send": [
     "crates/srtla-core/src/connection/rtt.rs:18",
@@ -1141,7 +1188,7 @@
     "srtla_send.c:207"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:166"
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:167"
    ],
    "irlserver_srtla_send": [
     "crates/srtla-core/src/selection/classic.rs:36"
@@ -1162,7 +1209,7 @@
   },
   "weight": {
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:168"
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:169"
    ],
    "irlserver_srtla_send": [
     "crates/srtla-core/src/selection/classic.rs:36"
@@ -1170,7 +1217,8 @@
   },
   "enhanced-mode": {
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/selection/enhanced.rs:29",
+    "crates/srtla-core/src/selection/enhanced.rs:19",
+    "crates/srtla-core/src/selection/enhanced.rs:206",
     "crates/srtla-core/src/selection/quality.rs:60"
    ]
   },
@@ -1206,9 +1254,9 @@
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:445",
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:468",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:41",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:407",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:412",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:415"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:417",
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:420"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:34",
@@ -1229,20 +1277,20 @@
     "src/sender/packet_handler.rs:154"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:220",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:227",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:228",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:231",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:222",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:232",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:233",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:236",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:502",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:504"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:227",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:242",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:247",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:253",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:262",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:249",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:264",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:269",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:275",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:284",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:37",
@@ -1255,14 +1303,14 @@
     "src/sender.cpp:295"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/connection/ack_nak.rs:128",
-    "crates/srtla-core/src/connection/ack_nak.rs:197",
-    "crates/srtla-core/src/connection/ack_nak.rs:294",
-    "crates/srtla-core/src/connection/ack_nak.rs:323",
-    "src/sender/packet_handler.rs:141",
-    "src/sender/packet_handler.rs:142",
-    "src/sender/packet_handler.rs:148",
-    "src/sender/packet_handler.rs:154"
+    "crates/srtla-core/src/connection/ack_nak.rs:129",
+    "crates/srtla-core/src/connection/ack_nak.rs:203",
+    "crates/srtla-core/src/connection/ack_nak.rs:300",
+    "crates/srtla-core/src/connection/ack_nak.rs:329",
+    "src/sender/packet_handler.rs:138",
+    "src/sender/packet_handler.rs:139",
+    "src/sender/packet_handler.rs:145",
+    "src/sender/packet_handler.rs:151"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:92",
@@ -1312,9 +1360,9 @@
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:445",
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:468",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:41",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:407",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:412",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:415"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:417",
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:420"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:34",
@@ -1338,20 +1386,20 @@
     "src/sender/packet_handler.rs:154"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:220",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:227",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:228",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:231",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:222",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:232",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:233",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:236",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:502",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:504"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:227",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:242",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:247",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:253",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:262",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:249",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:264",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:269",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:275",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:284",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:37",
@@ -1364,17 +1412,17 @@
     "src/sender.cpp:295"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/connection/ack_nak.rs:23",
-    "crates/srtla-core/src/connection/ack_nak.rs:29",
-    "crates/srtla-core/src/connection/ack_nak.rs:128",
-    "crates/srtla-core/src/connection/ack_nak.rs:197",
-    "crates/srtla-core/src/connection/ack_nak.rs:294",
-    "crates/srtla-core/src/connection/ack_nak.rs:323",
-    "crates/srtla-core/src/connection/mod.rs:282",
-    "src/sender/packet_handler.rs:141",
-    "src/sender/packet_handler.rs:142",
-    "src/sender/packet_handler.rs:148",
-    "src/sender/packet_handler.rs:154"
+    "crates/srtla-core/src/connection/ack_nak.rs:24",
+    "crates/srtla-core/src/connection/ack_nak.rs:30",
+    "crates/srtla-core/src/connection/ack_nak.rs:129",
+    "crates/srtla-core/src/connection/ack_nak.rs:203",
+    "crates/srtla-core/src/connection/ack_nak.rs:300",
+    "crates/srtla-core/src/connection/ack_nak.rs:329",
+    "crates/srtla-core/src/connection/mod.rs:293",
+    "src/sender/packet_handler.rs:138",
+    "src/sender/packet_handler.rs:139",
+    "src/sender/packet_handler.rs:145",
+    "src/sender/packet_handler.rs:151"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:92",
@@ -1424,9 +1472,9 @@
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:445",
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:468",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:41",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:407",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:412",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:415"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:417",
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:420"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:34",
@@ -1451,20 +1499,20 @@
     "src/sender/packet_handler.rs:159"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:220",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:227",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:228",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:231",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:222",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:232",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:233",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:236",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:502",
     "Moblin/Media/Srtla/Client/SrtlaClient.swift:504"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:227",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:242",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:247",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:253",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:262",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:249",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:264",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:269",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:275",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:284",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:10"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:37",
@@ -1477,14 +1525,14 @@
     "src/sender.cpp:295"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/connection/ack_nak.rs:128",
-    "crates/srtla-core/src/connection/ack_nak.rs:197",
-    "crates/srtla-core/src/connection/ack_nak.rs:294",
-    "crates/srtla-core/src/connection/ack_nak.rs:323",
-    "src/sender/packet_handler.rs:141",
-    "src/sender/packet_handler.rs:142",
-    "src/sender/packet_handler.rs:148",
-    "src/sender/packet_handler.rs:154"
+    "crates/srtla-core/src/connection/ack_nak.rs:129",
+    "crates/srtla-core/src/connection/ack_nak.rs:203",
+    "crates/srtla-core/src/connection/ack_nak.rs:300",
+    "crates/srtla-core/src/connection/ack_nak.rs:329",
+    "src/sender/packet_handler.rs:138",
+    "src/sender/packet_handler.rs:139",
+    "src/sender/packet_handler.rs:145",
+    "src/sender/packet_handler.rs:151"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt:92",
@@ -1531,7 +1579,7 @@
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:150",
     "srtla-kt/src/main/kotlin/srtlakt/LinkState.kt:369",
     "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:19",
-    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:430"
+    "srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt:435"
    ],
    "BELABOX_srtla": [
     "srtla_send.c:35",
@@ -1548,18 +1596,21 @@
     "crates/srtla-protocol/src/constants.rs:83"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:216",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:274",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:442",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:445",
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:446"
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:217",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:283",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:452",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:455",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:456"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/LinkState.kt:20",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/LinkState.kt:29",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:176",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:209",
-    "feature/bonding/domain/src/main/kotlin/n7/srtla/scheduler/WindowParams.kt:11"
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkState.kt:82",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkState.kt:86",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkState.kt:147",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:19",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:21",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/WindowParams.kt:25",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:205",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:192"
    ],
    "irlserver_srtla": [
     "src/sender.cpp:38",
@@ -1569,10 +1620,10 @@
     "src/sender.cpp:629"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/connection/ack_nak.rs:64",
-    "crates/srtla-core/src/connection/ack_nak.rs:111",
-    "crates/srtla-core/src/connection/mod.rs:261",
-    "crates/srtla-core/src/connection/mod.rs:1216",
+    "crates/srtla-core/src/connection/ack_nak.rs:65",
+    "crates/srtla-core/src/connection/ack_nak.rs:112",
+    "crates/srtla-core/src/connection/mod.rs:272",
+    "crates/srtla-core/src/connection/mod.rs:1287",
     "crates/srtla-protocol/src/constants.rs:72"
    ],
    "mesmerize08_NexusIRL": [
@@ -1602,7 +1653,7 @@
     "crates/srtla-core/src/config_snapshot.rs:139"
    ],
    "irlserver_srtla_send": [
-    "crates/srtla-core/src/config_snapshot.rs:139"
+    "crates/srtla-core/src/config_snapshot.rs:145"
    ],
    "openstreambox_srtla-send-rs_osb2": [
     "crates/srtla-core/src/config_snapshot.rs:95",
@@ -1624,8 +1675,8 @@
     "main.go:548"
    ],
    "i30mb1_Bondcast": [
-    "feature/bonding/impl/src/main/kotlin/n7/bondcast/bonding/io/LinkIoLoop.kt:60",
-    "feature/bonding/impl/src/main/kotlin/n7/bondcast/bonding/io/LinkIoLoop.kt:147"
+    "feature/bonding/impl/src/androidMain/kotlin/n7/bondcast/bonding/io/ServerAddress.kt:20",
+    "feature/bonding/impl/src/commonMain/kotlin/n7/bondcast/bonding/net/InterfaceSelection.kt:85"
    ],
    "irlserver_srtla": [
     "src/receiver_main.cpp:134"
@@ -1638,8 +1689,8 @@
     "android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt:67"
    ],
    "OpenIRL_openirl-relay": [
-    "src/protocols/srt/srt_common.cpp:90",
-    "src/protocols/srt/srt_common.cpp:91"
+    "src/protocols/srt/srt_common.cpp:92",
+    "src/protocols/srt/srt_common.cpp:93"
    ]
   },
   "ports": {
@@ -1663,8 +1714,8 @@
    "e04_go-irl": [
     "main.go:20",
     "main.go:23",
-    "main.go:146",
-    "main.go:185"
+    "main.go:157",
+    "main.go:196"
    ],
    "e04_go-srtla": [
     "main.go:338",
@@ -1674,7 +1725,7 @@
    "eerimoq_moblin": [
     "Moblin/Various/Network/Ports.swift:14",
     "Moblin/Various/Network/Ports.swift:15",
-    "Moblin/Various/Settings/SettingsIngests.swift:177"
+    "Moblin/Various/Settings/SettingsIngests.swift:182"
    ],
    "irlserver_srtla": [
     "src/protocol/srtla_handler.cpp:122",
@@ -1686,8 +1737,8 @@
     "src/srtla-receiver.cpp:259",
     "src/srtla-source.cpp:40",
     "src/srtla-source.cpp:44",
-    "src/srtla-source.cpp:573",
-    "src/srtla-source.cpp:804"
+    "src/srtla-source.cpp:737",
+    "src/srtla-source.cpp:968"
    ],
    "mesmerize08_NexusIRL": [
     "tools/srtla-receiver/src/main/kotlin/io/github/mesmerize08/nexusirl/tools/srtlareceiver/SrtlaReceiver.kt:16",
@@ -1702,7 +1753,7 @@
     "internal/db/settings.go:2688"
    ],
    "thejoeejoee_mediamtx": [
-    "internal/conf/conf.go:581"
+    "internal/conf/conf.go:603"
    ],
    "voila-voila-dev_freewheel": [
     "crates/bonding-receiver/src/server/arguments.rs:12",
@@ -1733,7 +1784,7 @@
     "srtcore/core.h:550"
    ],
    "eerimoq_moblin": [
-    "Moblin/Media/Srtla/Client/RemoteConnection.swift:331"
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:341"
    ],
    "mesmerize08_NexusIRL": [
     "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:116",
@@ -1878,11 +1929,31 @@
     "connection.go:948",
     "connection.go:951",
     "connection.go:981"
+   ],
+   "datarhei_gosrt_0_14_0": [
+    "config.go:210",
+    "config.go:358",
+    "congestion/live/reorder.go:91",
+    "congestion/live/reorder.go:122",
+    "connection.go:111",
+    "connection.go:112",
+    "connection.go:362",
+    "connection.go:1125"
+   ],
+   "datarhei_gosrt_0_15_0": [
+    "config.go:242",
+    "config.go:393",
+    "congestion/live/reorder.go:91",
+    "congestion/live/reorder.go:122",
+    "connection.go:141",
+    "connection.go:142",
+    "connection.go:450",
+    "connection.go:1340"
    ]
   },
   "binary-libraries": {
    "eerimoq_moblin": [
-    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:124"
+    "Moblin.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved:88"
    ],
    "swaedev_swae": [
     "swae/Media/HaishinKit/Vendor/SRT/libsrt.xcframework/ios-arm64/Headers/version.h:29"
@@ -1932,7 +2003,7 @@
    ],
    "irlserver_srtla_send": [
     "Cargo.toml:6",
-    "README.md:325"
+    "README.md:326"
    ],
    "mesmerize08_NexusIRL": [
     "docs/PORTING.md:43",
@@ -1987,9 +2058,15 @@
   },
   "advice-bondcast": {
    "i30mb1_Bondcast": [
-    "server/stream/docker-compose.yml:28",
-    "server/stream/docker-compose.yml:30",
-    "server/stream/srtla-rec/Dockerfile:5"
+    "server/stream/srtla-rec/Dockerfile:9",
+    "server/stream/srtla-rec/Dockerfile:10",
+    "server/stream/srs/Dockerfile:17",
+    "server/stream/srs/Dockerfile:18",
+    "server/stream/srs/Dockerfile:19",
+    "server/stream/srs/Dockerfile:20",
+    "server/stream/srs/srtla.patch:131",
+    "server/stream/srs/srtla.patch:139",
+    "server/stream/srs/srtla.patch:163"
    ]
   },
   "belabox-commits": {
@@ -2013,6 +2090,24 @@
     "CMakeLists.txt:9",
     "CMakeLists.txt:12"
    ]
+  },
+  "experimental-nak": {
+   "eerimoq_moblin": [
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:219",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:227",
+    "Moblin/Media/Srtla/Client/RemoteConnection.swift:266",
+    "Moblin/Various/Settings/SettingsStream.swift:544"
+   ]
+  },
+  "test-copies": {
+   "i30mb1_Bondcast": [
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkReserve.kt:179",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkReserve.kt:183",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkReserve.kt:190",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/LinkReserve.kt:223",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/ReserveParams.kt:28",
+    "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/ReserveParams.kt:29"
+   ]
   }
  },
  "mentions": {
@@ -2020,7 +2115,8 @@
    "BELABOX_srtla"
   ],
   "advice-bondcast": [
-   "BELABOX_srtla"
+   "irlserver_srtla",
+   "Haivision_srt"
   ]
  }
 }
