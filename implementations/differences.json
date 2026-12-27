@@ -242,6 +242,17 @@
   ]
  },
  {
+  "rule": "DATA-04",
+  "program": "i30mb1_Bondcast",
+  "role": "sender",
+  "text": "once the SRT caller has sent the second packet of its handshake, drops late answers to the first one",
+  "lines": [
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SessionSetup.kt:26",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SessionSetup.kt:47",
+   "feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt:161"
+  ]
+ },
+ {
   "rule": "DATA-06",
   "program": "irlserver_srtla",
   "role": "receiver",
