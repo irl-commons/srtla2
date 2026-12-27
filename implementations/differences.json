@@ -10,6 +10,19 @@
   ]
  },
  {
+  "rule": "ACK-02",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "by default, holds back ACK packets on a link that has more reordered or repeated packets than the other links of its group. It then sends an ACK only after every 20, 30 or 40 packets there",
+  "lines": [
+   "crates/srtla/src/receiver.rs:78",
+   "crates/srtla/src/receiver.rs:547",
+   "crates/srtla/src/receiver.rs:559",
+   "crates/srtla/src/receiver.rs:1315",
+   "crates/srtla/src/receiver.rs:1633"
+  ]
+ },
+ {
   "rule": "ACK-04",
   "program": "0rb1ta_Brix",
   "role": "sender",
@@ -19,6 +32,18 @@
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:708",
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1111",
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1115"
+  ]
+ },
+ {
+  "rule": "ACK-05",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "an ACK holds only the last 10 packets, so after ACK packets that were held back, the earlier packets are missing",
+  "lines": [
+   "crates/srtla/src/receiver.rs:121",
+   "crates/srtla/src/receiver.rs:1314",
+   "crates/srtla/src/receiver.rs:1315",
+   "crates/srtla/src/receiver.rs:1322"
   ]
  },
  {
@@ -130,6 +155,20 @@
   ]
  },
  {
+  "rule": "DATA-01",
+  "program": "irlserver_bloodbond",
+  "role": "sender",
+  "text": "before the first REG3, sends on links that were opened, or received something, less than 5 s ago",
+  "lines": [
+   "bond/link_life.blood:195",
+   "bond/link_life.blood:197",
+   "bond/reconnection.blood:16",
+   "bond/routing.blood:12",
+   "srtla-send/packets.blood:32",
+   "srtla-send/packets.blood:33"
+  ]
+ },
+ {
   "rule": "DATA-02",
   "program": "irlserver_srtla",
   "role": "receiver",
@@ -163,6 +202,18 @@
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:267",
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:329",
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt:331"
+  ]
+ },
+ {
+  "rule": "DATA-02",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "adds four zero bytes to an SRT KEEPALIVE, SHUTDOWN or ACKACK packet of 16 bytes",
+  "lines": [
+   "crates/srtla/src/packet.rs:507",
+   "crates/srtla/src/packet.rs:511",
+   "crates/srtla/src/packet.rs:541",
+   "crates/srtla/src/receiver.rs:1335"
   ]
  },
  {
@@ -233,6 +284,15 @@
  },
  {
   "rule": "DATA-07",
+  "program": "dudcn_srt-sender",
+  "role": "sender",
+  "text": "passes REG_ERR to the SRT caller",
+  "lines": [
+   "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:172"
+  ]
+ },
+ {
+  "rule": "DATA-07",
   "program": "CERALIVE_srtla-send-rs",
   "role": "sender",
   "text": "passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller",
@@ -266,6 +326,20 @@
    "src/sender/packet_handler.rs:138",
    "src/sender/uplink_recv.rs:45",
    "src/sender/uplink_recv.rs:158"
+  ]
+ },
+ {
+  "rule": "ERR-01",
+  "program": "dudcn_srt-sender",
+  "role": "receiver",
+  "text": "in its default mode, takes plain SRT on the same port. It opens a relay for an SRT handshake packet from an unknown address, and passes the answers of the SRT endpoint back to that address",
+  "lines": [
+   "수신기/SRT수신기.pyw:138",
+   "수신기/SRT수신기.pyw:140",
+   "수신기/SRT수신기.pyw:141",
+   "수신기/SRT수신기.pyw:185",
+   "수신기/SRT수신기.pyw:460",
+   "수신기/SRT수신기.pyw:603"
   ]
  },
  {
@@ -409,6 +483,16 @@
  },
  {
   "rule": "EXT-03",
+  "program": "Roamery_irlstream",
+  "role": "sender",
+  "text": "uses all zero bytes as a time, and treats a later time as 0 ms",
+  "lines": [
+   "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:279",
+   "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:280"
+  ]
+ },
+ {
+  "rule": "EXT-03",
   "program": "AnnabelleChimpton_fullbars",
   "role": "sender",
   "text": "uses a time of 0 in the first 60 s after its start",
@@ -429,6 +513,16 @@
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:987",
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:995",
    "bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt:1035"
+  ]
+ },
+ {
+  "rule": "EXT-04",
+  "program": "dudcn_srt-sender",
+  "role": "sender",
+  "text": "about once a second, sends a packet of type 0x9F10 on each link that is not dead. It holds the kind of network, the signal strength and the round-trip time. The sender does not check whether the receiver knows the type",
+  "lines": [
+   "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:230",
+   "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:238"
   ]
  },
  {
@@ -491,6 +585,17 @@
   ]
  },
  {
+  "rule": "KA-02",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "drops a KEEPALIVE with another length than 2, 10, 32 or 38 bytes",
+  "lines": [
+   "crates/srtla/src/packet.rs:285",
+   "crates/srtla/src/packet.rs:288",
+   "crates/srtla/src/receiver.rs:1058"
+  ]
+ },
+ {
   "rule": "KA-06",
   "program": "AnnabelleChimpton_fullbars",
   "role": "sender",
@@ -544,6 +649,16 @@
   ]
  },
  {
+  "rule": "REG-05",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "answers with REG_ERR if the address has sent a REG1 for a group that is still pending",
+  "lines": [
+   "crates/srtla/src/receiver.rs:1522",
+   "crates/srtla/src/receiver.rs:1523"
+  ]
+ },
+ {
   "rule": "REG-06",
   "program": "eerimoq_moblin",
   "role": "sender",
@@ -565,6 +680,15 @@
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:311",
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:314",
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:326"
+  ]
+ },
+ {
+  "rule": "REG-06",
+  "program": "Roamery_irlstream",
+  "role": "sender",
+  "text": "does so only at the start. Later it ignores REG_NGP",
+  "lines": [
+   "app/src/main/java/com/irlstream/app/srtla/SrtlaClient.kt:229"
   ]
  },
  {
@@ -757,6 +881,18 @@
   ]
  },
  {
+  "rule": "REG-14",
+  "program": "irlserver_bloodbond",
+  "role": "sender",
+  "text": "if no answer has come after 2 s, sends REG1 on one link. If the first REG_NGP then comes on another link, sends REG1 there at once, even if less than one second has passed",
+  "lines": [
+   "bond/registration.blood:195",
+   "bond/registration.blood:197",
+   "bond/registration.blood:202",
+   "bond/registration.blood:303"
+  ]
+ },
+ {
   "rule": "REG-15",
   "program": "eerimoq_moblin",
   "role": "sender",
@@ -774,6 +910,17 @@
   "lines": [
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:310",
    "transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt:318"
+  ]
+ },
+ {
+  "rule": "REG-15",
+  "program": "Roamery_irlstream",
+  "role": "sender",
+  "text": "accepts a REG2 on every link",
+  "lines": [
+   "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:290",
+   "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:297",
+   "app/src/main/java/com/irlstream/app/srtla/SrtlaClient.kt:235"
   ]
  },
  {
@@ -861,6 +1008,16 @@
   ]
  },
  {
+  "rule": "SEC-02",
+  "program": "dudcn_srt-sender",
+  "role": "receiver",
+  "text": "uses a hash table for the group ID, without a promise of constant time",
+  "lines": [
+   "수신기/SRT수신기.pyw:82",
+   "수신기/SRT수신기.pyw:118"
+  ]
+ },
+ {
   "rule": "SEC-03",
   "program": "BELABOX_srtla",
   "role": "sender",
@@ -878,6 +1035,16 @@
   "lines": [
    "src/sender.cpp:328",
    "src/sender.cpp:526"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "dudcn_srt-sender",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:102",
+   "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:151"
   ]
  },
  {
@@ -918,6 +1085,16 @@
   "text": "does not check the source address of a datagram",
   "lines": [
    "src/sender/uplink.rs:124"
+  ]
+ },
+ {
+  "rule": "SEC-03",
+  "program": "irlserver_bloodbond",
+  "role": "sender",
+  "text": "does not check the source address of a datagram",
+  "lines": [
+   "srtla-send/uplink_socket.blood:10",
+   "srtla-send/uplink_socket.blood:75"
   ]
  },
  {
@@ -999,6 +1176,18 @@
   ]
  },
  {
+  "rule": "TMO-01",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity. By default, links are removed after 10 s or more",
+  "lines": [
+   "crates/srtla/src/packet.rs:285",
+   "crates/srtla/src/receiver.rs:29",
+   "crates/srtla/src/receiver.rs:1058",
+   "crates/srtla/src/receiver.rs:1094"
+  ]
+ },
+ {
   "rule": "TMO-03",
   "program": "yannismate_srtla-rs",
   "role": "receiver",
@@ -1009,6 +1198,19 @@
    "src/net/receiver.rs:86",
    "src/net/receiver.rs:96",
    "src/net/receiver.rs:103"
+  ]
+ },
+ {
+  "rule": "TMO-03",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity, so a group whose links send nothing else is removed. By default, links are removed after 10 s or more, and the group is removed together with its last link",
+  "lines": [
+   "crates/srtla/src/packet.rs:285",
+   "crates/srtla/src/receiver.rs:29",
+   "crates/srtla/src/receiver.rs:1058",
+   "crates/srtla/src/receiver.rs:1094",
+   "crates/srtla/src/receiver.rs:1121"
   ]
  },
  {
@@ -1044,6 +1246,18 @@
    "src/net/packets.rs:74",
    "src/net/receiver.rs:86",
    "src/net/receiver.rs:96"
+  ]
+ },
+ {
+  "rule": "TMO-05",
+  "program": "AlexanderWagnerDev_sls-srtla",
+  "role": "receiver",
+  "text": "a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity. By default, links are removed after 10 s or more",
+  "lines": [
+   "crates/srtla/src/packet.rs:285",
+   "crates/srtla/src/receiver.rs:29",
+   "crates/srtla/src/receiver.rs:1058",
+   "crates/srtla/src/receiver.rs:1094"
   ]
  },
  {

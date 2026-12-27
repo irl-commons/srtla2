@@ -33,7 +33,9 @@ OpenIRL publishes two receivers. The one called OpenIRL here is a program of its
 | Moblin | both | Swift | MIT | [d7460406c1](https://github.com/eerimoq/moblin/tree/d7460406c1c9ee0f437585469c5dc42e323f81f0) | 2026-12-26 |
 | polyemesis | receiver | Go | MIT | [ea5cd44bbc](https://github.com/rainmanjam/polyemesis/tree/ea5cd44bbc20d0d75574d460b4868915c36534b0) | 2026-12-23 |
 | srtla-rs (yannismate) | receiver | Rust | MIT | [a11a8c70f9](https://github.com/yannismate/srtla-rs/tree/a11a8c70f9a957c6d6e1a74551fd2e884c350236) | 2025-01-15 |
+| sls-srtla | receiver | Rust | MIT | [f1ad125dc6](https://github.com/AlexanderWagnerDev/sls-srtla/tree/f1ad125dc6e61ac804b00c83f053f6c9834462b9) | 2026-12-26 |
 | freewheel | both | Rust | MIT | [b7edf64e66](https://github.com/voila-voila-dev/freewheel/tree/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72) | 2026-11-25 |
+| srt-sender | both | Kotlin and Python | none declared | [cc8758984a](https://github.com/dudcn/srt-sender/tree/cc8758984afc32812705987639bdbaf89321d63c) | 2026-12-16 |
 | gst-plugin-srtla | sender | Rust | MIT | [930eea3b41](https://github.com/ARV-Live/gst-plugin-srtla/tree/930eea3b4178b04ee4ce50cf865f09599433a778) | 2026-08-07 |
 | fullbars | sender | Kotlin | Apache-2.0 | [07d053bc68](https://github.com/AnnabelleChimpton/fullbars/tree/07d053bc687094577dcd59ff61af4e1de69ea07d) | 2026-12-20 |
 | Bondcast | sender | Kotlin | none declared | [aee5e5d339](https://github.com/i30mb1/Bondcast/tree/aee5e5d3398270df163cd203b1130f61fdc62c5b) | 2026-12-26 |
@@ -51,6 +53,7 @@ Table 1: Separate code bases
 | go-irl | receiver | irlserver (C++), port to Go | AGPL-3.0 | [b4220a8bff](https://github.com/e04/go-irl/tree/b4220a8bff63983c474afface19d2ab360ea7711) | 2026-12-26 |
 | go-srtla | receiver |  | AGPL-3.0 | [8a3b55ba56](https://github.com/e04/go-srtla/tree/8a3b55ba562891ddc6d272cb015e136035bbffc8) | 2026-02-16 |
 | NexusIRL | both | Moblin, port to Kotlin | MIT | [c291e4ea14](https://github.com/mesmerize08/NexusIRL/tree/c291e4ea14246a947fbff6b2ccd093edac7e15d0) | 2026-11-15 |
+| IRL Stream | sender | Moblin, port to Kotlin | MIT | [3e0f571191](https://github.com/Roamery/irlstream/tree/3e0f57119166c3d84e336b7b1d3390eb449681dd) | 2026-12-26 |
 | irlserver (Rust) | sender | BELABOX, rewritten in Rust | MIT | [2474ac4f03](https://github.com/irlserver/srtla_send/tree/2474ac4f031ccd7d707b04efe261385ba029eb2f) | 2026-12-23 |
 | CERALIVE (Rust) | sender | irlserver (Rust) | MIT | [ca92f0cf3d](https://github.com/CERALIVE/srtla-send-rs/tree/ca92f0cf3ddbdd154d90faab53501abcec0f878a) | 2026-12-19 |
 | IRLToolkit | both | BELABOX | AGPL-3.0-or-later | [f138fb424d](https://github.com/IRLToolkit/srtla/tree/f138fb424d9239bc0fe70609c6f43e4963486499) | 2023-10-02 |
@@ -68,6 +71,7 @@ Table 1: Separate code bases
 | openstreambox (Rust) | sender | same commit as CERALIVE (Rust) | MIT | [ca92f0cf3d](https://github.com/openstreambox/srtla-send-rs/tree/ca92f0cf3ddbdd154d90faab53501abcec0f878a) | 2026-12-19 |
 | openstreambox (Rust, v4.2.0-osb2) | sender | CERALIVE (Rust) | MIT | [2cf38b8095](https://github.com/openstreambox/srtla-send-rs/tree/2cf38b809570f676c5423066e8a0e4d634edda8b) | 2026-11-30 |
 | openstreambox (Rust, branch) | sender | openstreambox (Rust) | MIT | [9ea1ee54ef](https://github.com/openstreambox/srtla-send-rs/tree/9ea1ee54ef21f377246c442b85ca2cd2cb08be71) | 2026-11-23 |
+| bloodbond | sender | irlserver (Rust), rewritten in Blood | MIT | [9f415b446d](https://github.com/irlserver/bloodbond/tree/9f415b446d2d77788b3acdc535010f2508fb6994) | 2026-12-23 |
 | openstreambox (Moblin) | both | Moblin | MIT | [b0ec12635b](https://github.com/openstreambox/moblin/tree/b0ec12635b00abdf20ac886979759b854b1b2218) | 2026-12-23 |
 | swae | both | Moblin | GPL-3.0 | [60f548e683](https://github.com/swaedev/swae/tree/60f548e683961cb29d55d08f0ebbc0cd0212d880) | 2025-09-18 |
 
@@ -88,7 +92,7 @@ Table 3: Programs without SRTLA2 packet code of their own
 
 The license is that of the SRTLA2 code. The rest of the library that OpenIRL (library) belongs to is under MPL-2.0. OpenIRL Relay is source-available under PolyForm Perimeter 1.0.1, and its files that check licenses and plugin signatures are under Elastic-2.0. The Android app of fullbars is under GPL-3.0-or-later, and the plugin around the sender in srtla-output-plugin under GPL-2.0-or-later. According to its Cargo file, gst-plugin-srtla is under MIT OR Apache-2.0, while its LICENSE file is MIT. According to its README, ctrlirl-obs-srtla-source is under AGPL-3.0, but it has no LICENSE file.
 
-The role is that of the examined code, and "both" means sender and receiver. "Based on" names a program. The code can come from an older version of it than the one listed here. The repository of dimadesu also contains a receiver, which is not covered here. ctrlirl-obs-srtla-source got its name in December 2026. Its repository was called obs-srtla-input-plugin before.
+The role is that of the examined code, and "both" means sender and receiver. "Based on" names a program. The code can come from an older version of it than the one listed here. The repository of dimadesu also contains a receiver, which is not covered here. srt-sender has two receivers. This page describes the one with a window, and names the other one the command-line receiver of srt-sender. ctrlirl-obs-srtla-source got its name in December 2026. Its repository was called obs-srtla-input-plugin before.
 
 The sender of irlserver (C++) reads its clock for link selection and timers inside assertions. Its default build type leaves assertions out. This page describes the sender with assertions. CERALIVE (C++) reads the clock outside of assertions.
 
@@ -96,7 +100,7 @@ The programs in Table 3 have no SRTLA2 packet code of their own. moblink-rust st
 
 | Program | Commit | Date |
 | --- | --- | --- |
-| IRL4YOU Cam Net | [4cc963e224](https://github.com/IRL4YOU/IRL4YOU-Cam/tree/4cc963e224669006c8ea3796aab2f70086d8d922) | 2026-11-29 |
+| IRL4YOU Cam | [4c8e8d593b](https://github.com/IRL4YOU/IRL4YOU-Cam/tree/4c8e8d593bd25c59bc2337bb290c6b886ad8963f) | 2026-12-26 |
 | LOLSIRL | [29da7e84dd](https://github.com/LOLSIRL/LOLSIRL/tree/29da7e84dde2578dd84fbb4f5c392b0ec69568f8) | 2026-11-30 |
 | pocketSRT | [54dac1578d](https://github.com/romestylez/pocketSRT/tree/54dac1578de7a663906900c85cf9c548c6494406) | 2026-10-22 |
 | swae (2026) | [6162138e4a](https://github.com/suhailsaqan/swae/tree/6162138e4a9496e2f7663286623962fa34183aae) | 2026-11-29 |
@@ -213,13 +217,15 @@ If a cell of a table in this section is empty, this page has no information abou
 | NexusIRL | 10 s or more | no limit | no limit | when older than 10 s |
 | polyemesis | more than 10 s | 8 | 200, and a rate limit per IP address | after more than 10 s without links |
 | srtla-rs (yannismate) | 10 s or more | no limit | no limit | at once |
+| sls-srtla | 10 s or more by default | 32 by default | 1024 by default, then a pending group is removed | at once |
 | freewheel | more than 10 s | 8 | 200 | when older than 10 s |
+| srt-sender | more than 10 s | 8 | 200 | when older than 10 s |
 
 Table 7: Timers and limits of receivers
 
-The check for dead links runs every 3 s in BELABOX, irlserver, OpenIRL, go-irl, go-srtla, Moblin, NexusIRL and freewheel. It runs every 1 s in MediaMTX branch and polyemesis, and every 5 s in srtla-rs (yannismate). So a link can live a few seconds longer than the time in the table.
+The check for dead links runs every 3 s in BELABOX, irlserver, OpenIRL, go-irl, go-srtla, Moblin, NexusIRL, freewheel and srt-sender. It runs every 1 s in MediaMTX branch and polyemesis, and every 5 s in srtla-rs (yannismate). In sls-srtla it runs at least every 100 ms. So in most receivers a link can live a few seconds longer than the time in the table.
 
-In BELABOX, irlserver, OpenIRL, go-irl, go-srtla, Moblin, NexusIRL and freewheel the age of a group counts from its creation. A group that has run for a minute is therefore removed in the first check that finds no links. In polyemesis the time counts from the moment the last link was removed. MediaMTX branch and srtla-rs (yannismate) remove a group in the check that removes its last link. MediaMTX branch also removes a group, with its links, when more than 10 s have passed since the last KEEPALIVE, new registration or SRT datagram of 16 bytes or more in that group.
+In BELABOX, irlserver, OpenIRL, go-irl, go-srtla, Moblin, NexusIRL, freewheel and srt-sender the age of a group counts from its creation. A group that has run for a minute is therefore removed in the first check that finds no links. In polyemesis the time counts from the moment the last link was removed. MediaMTX branch, srtla-rs (yannismate) and sls-srtla remove a group in the check that removes its last link. MediaMTX branch also removes a group, with its links, when more than 10 s have passed since the last KEEPALIVE, new registration or SRT datagram of 16 bytes or more in that group.
 
 | Receiver | Padding of short SRTLA2 packets | KEEPALIVE answer | Own KEEPALIVE | SRT NAK goes to | Second REG1 from the same address before a REG2 |
 | --- | --- | --- | --- | --- | --- |
@@ -235,7 +241,9 @@ In BELABOX, irlserver, OpenIRL, go-irl, go-srtla, Moblin, NexusIRL and freewheel
 | NexusIRL | none | same bytes | none | all links | REG2 for a second group |
 | polyemesis | none | same bytes | none | last link | REG_ERR, or REG2 for another Sender ID |
 | srtla-rs (yannismate) | none | 2 bytes, only to the 2-byte form | none | last link | REG_ERR |
+| sls-srtla | none | same bytes, only to one of 2, 10, 32 or 38 bytes | none | all links | REG2 for a new group that replaces the first one |
 | freewheel | none | same bytes | none | last link | REG_ERR |
+| srt-sender | none | same bytes | none | last link | REG2 for a second group |
 
 Table 8: Answers of receivers
 
@@ -243,17 +251,17 @@ Table 8: Answers of receivers
 
 ### 3.1. Registration
 
-MediaMTX branch and srtla-rs (yannismate) make the address of the REG1 a link at once. The group still stays pending until a REG2 arrives. Moblin and NexusIRL look only at the address: a registered link gets REG3 for any REG2 and no answer to REG1.
+MediaMTX branch and srtla-rs (yannismate) make the address of the REG1 a link at once. The group still stays pending until a REG2 arrives. In sls-srtla the address of the REG1 becomes a link when an SRT data packet comes from it, even without a REG2. Moblin and NexusIRL look only at the address: a registered link gets REG3 for any REG2 and no answer to REG1.
 
-When a REG2 comes from an address that has sent REG1 for another group, BELABOX, irlserver, OpenIRL, go-irl, go-srtla and freewheel answer with REG_ERR. So do MediaMTX branch and srtla-rs (yannismate), where the address is already registered in the group of that REG1. OpenIRL (library), polyemesis, Moblin and NexusIRL accept the link. In polyemesis the two REG1 need different Sender IDs, since it refuses a second group with the same one.
+When a REG2 comes from an address that has sent REG1 for another group, BELABOX, irlserver, OpenIRL, go-irl, go-srtla and freewheel answer with REG_ERR. So do MediaMTX branch and srtla-rs (yannismate), where the address is already registered in the group of that REG1. OpenIRL (library), polyemesis, Moblin, NexusIRL, srt-sender and sls-srtla accept the link. In polyemesis the two REG1 need different Sender IDs, since it refuses a second group with the same one.
 
-A repeated REG2 counts as activity on the link in MediaMTX branch, polyemesis, Moblin, NexusIRL and the receivers based on Moblin. It does not count in BELABOX, irlserver, OpenIRL, OpenIRL (library), go-irl, freewheel and srtla-rs (yannismate). In MediaMTX branch it refreshes the link but not the group.
+A repeated REG2 counts as activity on the link in MediaMTX branch, polyemesis, Moblin, NexusIRL and the receivers based on Moblin. It does not count in BELABOX, irlserver, OpenIRL, OpenIRL (library), go-irl, freewheel, srt-sender, srtla-rs (yannismate) and sls-srtla. In MediaMTX branch it refreshes the link but not the group.
 
 Limits against too many groups:
 
-- When the maximum number of groups is reached and Table 7 allows no removal, irlserver, OpenIRL and OpenIRL (library) answer REG_ERR.
+- When the maximum number of groups is reached and Table 7 allows no removal, irlserver, OpenIRL and OpenIRL (library) answer REG_ERR. sls-srtla gives no answer.
 - irlserver refuses REG1 for 60 seconds from an IP address with 5 failed SRT connections within 60 seconds. A connection has failed if the SRT endpoint rejects the handshake, or sends an SRT SHUTDOWN packet before the first SRT ACK. The failure counts against the IP address that the return traffic of the group goes to at that moment.
-- polyemesis allows 4 REG1 packets at once and 2 more per second from one IP address. It drops the rest without an answer.
+- polyemesis allows 4 REG1 packets at once and 2 more per second from one IP address. sls-srtla by default allows 16 at once and 8 more per second. Both drop the rest without an answer.
 
 ### 3.2. Data
 
@@ -263,19 +271,19 @@ OpenIRL (library) and openirl-srt send an SRT NAK to at most two links. One of t
 
 Moblin and NexusIRL, when used as receivers, pass each SRT NAK to all links. They also keep a list of missing packets. A timer of 100 ms sends it as an extra SRT NAK on the link that was used last, if packets are missing.
 
-irlserver limits repeated SRT NAK packets that come from the sender. Two of them count as the same if a hash of the bytes after the SRT header, at most the first 128, is the same. It drops a copy that arrives less than 100 ms after the last one it passed on. Later it passes one more copy, and then none for the life of the group.
+irlserver limits repeated SRT NAK packets that come from the sender. Two of them count as the same if a hash of the bytes after the SRT header, at most the first 128, is the same. It drops a copy that arrives less than 100 ms after the last one it passed on. Later it passes one more copy, and then none for the life of the group. sls-srtla drops an SRT NAK packet from the SRT endpoint if the same packet, of at most 512 bytes, came less than 10 ms before.
 
 srtla-rs (yannismate) writes the first four bytes of an SRTLA ACK in another order than the standard: the packet starts with 00 00 91 00. It still has 10 entries. Tests of the running program showed this too. By the rules of the standard, such a datagram is SRT data.
 
-A datagram of 16 bytes or more with an unassigned type from 0x9000 to 0x9FFF on a registered link goes to the SRT endpoint in BELABOX, irlserver and OpenIRL. MediaMTX branch and OpenIRL (library) drop it.
+A datagram of 16 bytes or more with an unassigned type from 0x9000 to 0x9FFF on a registered link goes to the SRT endpoint in BELABOX, irlserver and OpenIRL. MediaMTX branch and OpenIRL (library) drop it. sls-srtla drops it up to type 0x92FF, and passes on the later types. srt-sender passes on all types except 0x9F10, which its own sender uses for information about a link.
 
 OpenIRL (library) and openirl-srt do not wait for 10 packets before they send an SRTLA ACK. They also send one when the oldest packet has waited 10 ms, with 1 to 10 entries.
 
 ### 3.3. KEEPALIVE
 
-srtla-rs (yannismate) does not always return the first 10 bytes of a KEEPALIVE. It answers only the 2-byte form. It drops the 10-byte form without an answer, and passes the 32-byte and the 38-byte form to the SRT endpoint.
+srtla-rs (yannismate) does not always return the first 10 bytes of a KEEPALIVE. It answers only the 2-byte form. It drops the 10-byte form without an answer, and passes the 32-byte and the 38-byte form to the SRT endpoint. sls-srtla answers a KEEPALIVE of 2, 10, 32 or 38 bytes, and drops one of any other length.
 
-irlserver stores the link statistics of the 38-byte KEEPALIVE and uses the round-trip time, the NAK rate and the window in its rating of a link. The other receivers do not read them.
+irlserver stores the link statistics of the 38-byte KEEPALIVE and uses the round-trip time, the NAK rate and the window in its rating of a link. sls-srtla reads only the round-trip time, and only shows it in its own statistics. The other receivers do not read them.
 
 irlserver and go-irl check about every 3 s and send a KEEPALIVE of their own to each link from which nothing has arrived for about a second, irlserver with 32 bytes and go-irl with 2. OpenIRL sends it only to a link that came back after more than 4 s of silence, and can send two at once. OpenIRL (library) sends it about once a second for 5 s to a link that came back after more than 4 s of silence.
 
@@ -283,9 +291,9 @@ irlserver and go-irl check about every 3 s and send a KEEPALIVE of their own to 
 
 | Event | Group is removed | Group stays |
 | --- | --- | --- |
-| A receive fails, for example because the port is closed | BELABOX, irlserver, OpenIRL, go-irl, go-srtla, freewheel, srtla-rs (yannismate) | MediaMTX branch, polyemesis, Moblin, NexusIRL; CERALIVE (C++) if the port is closed or the error is a temporary one |
-| Datagram of fewer than 16 bytes arrives | BELABOX, irlserver, CERALIVE (C++), go-irl, freewheel | OpenIRL, go-srtla, MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate) |
-| A send fails | BELABOX, go-irl, go-srtla, freewheel; irlserver and OpenIRL unless the error is a temporary one; CERALIVE (C++) unless the port is closed or the error is a temporary one | MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate) |
+| A receive fails, for example because the port is closed | BELABOX, irlserver, OpenIRL, go-irl, go-srtla, freewheel, srtla-rs (yannismate) | MediaMTX branch, polyemesis, Moblin, NexusIRL, srt-sender, sls-srtla; CERALIVE (C++) if the port is closed or the error is a temporary one |
+| Datagram of fewer than 16 bytes arrives | BELABOX, irlserver, CERALIVE (C++), go-irl, freewheel | OpenIRL, go-srtla, MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate), srt-sender, sls-srtla |
+| A send fails | BELABOX, go-irl, go-srtla, freewheel; irlserver and OpenIRL unless the error is a temporary one; CERALIVE (C++) unless the port is closed or the error is a temporary one | MediaMTX branch, polyemesis, Moblin, NexusIRL, srtla-rs (yannismate), srt-sender, sls-srtla |
 | Nothing arrives from the endpoint for 5 s | srtla-rs (yannismate) | all others, which have no such timer |
 
 Table 9: Events on the socket to the SRT endpoint
@@ -294,7 +302,7 @@ srtla-rs (yannismate) treats a KEEPALIVE of 32 or 38 bytes as an SRT datagram an
 
 A receive that fails only for a moment also removes the group in BELABOX, irlserver and freewheel. OpenIRL ignores the error "would block". CERALIVE (C++) ignores that error, a lack of buffer space and an interrupted call. After a failed receive, MediaMTX branch and NexusIRL pass nothing more from the endpoint to the sender in that group.
 
-Programs based on these receivers can differ. srtla-oracle and ctrlirl-obs-srtla-source also remove the group on a temporary error. srtla-windows by default keeps it on a short datagram.
+Programs based on these receivers can differ. srtla-oracle and ctrlirl-obs-srtla-source also remove the group on a temporary error. srtla-windows by default keeps it on a short datagram. The command-line receiver of srt-sender removes the group in the first three rows of the table.
 
 irlserver and CERALIVE (C++) also remove a group when the SRT endpoint rejects the SRT handshake, or sends an SRT SHUTDOWN packet before the first SRT ACK. In CERALIVE (C++), this also applies to a new SRT connection after the endpoint was lost. MediaMTX branch removes the group when its own SRT connection for the group ends.
 
@@ -304,7 +312,7 @@ OpenIRL (library) has the SRT endpoint in the same program, so there is no such 
 
 BELABOX, irlserver, OpenIRL, go-irl and go-srtla first send an SRT handshake packet to the endpoint. If no answer comes, they wait and then open their port anyway. With an endpoint that stayed silent, BELABOX, irlserver, OpenIRL and go-srtla opened their port 1.0 to 2.1 s after the start. With no program on the endpoint's port, all five opened their own port within 0.15 s. go-irl contains its SRT endpoint, so the test with a silent endpoint gives no result for it. Section 10.1 names the builds.
 
-srtla-rs (yannismate) exits if no answer comes. freewheel, polyemesis and NexusIRL open the port at once. OpenIRL (library) has no such check.
+srtla-rs (yannismate) exits if no answer comes. freewheel, polyemesis, NexusIRL, srt-sender and sls-srtla open the port at once. OpenIRL (library) has no such check.
 
 ### 3.6. Packets to the SRT endpoint
 
@@ -349,7 +357,9 @@ Each entry has seven 32-bit fields: hash of the link address, bitrate without re
 | irlserver (C++) | more than 4 s | REG2 | 2 bytes, idle links | exits after more than 10 s | passes it to the SRT caller, counts as activity |
 | Moblin | more than 5 s | REG2 | 10 bytes, always | keeps trying | writes a log line, counts as activity |
 | NexusIRL | more than 5 s | REG2 | 10 bytes, always | keeps trying | counts as activity |
+| IRL Stream | more than 5 s | REG2 | 10 bytes, always | keeps trying | writes a log line, counts as activity |
 | freewheel | more than 4 s | REG2 | 2 bytes, idle links | stops after more than 10 s | passes it to the SRT caller, counts as activity |
+| srt-sender | more than 4 s | REG2 | 2 bytes, always | keeps trying | passes it to the SRT caller, counts as activity |
 | irlserver (Rust) | 5 s or more by default | REG2 | 38 bytes, always | keeps trying | ends its wait for REG2 or REG3 and opens the link again with a new socket; if it is not waiting for either, ignores the REG_ERR |
 | CERALIVE (Rust) | 5 s or more by default | REG2 | 38 bytes, always | keeps trying | ends its wait for REG2 or REG3; if it is not waiting for either, passes the REG_ERR to the SRT caller, and counts it as activity if the link is registered, or if it was opened less than 5 s ago and has never been registered |
 | gst-plugin-srtla | more than 6 s | REG1 | 2 bytes, always | keeps trying | pauses for 5 s, counts as activity |
@@ -357,6 +367,7 @@ Each entry has seven 32-bit fields: hash of the link address, bitrate without re
 | Bondcast | more than 4 s | REG2 | 10 bytes, idle links | keeps trying | ignores it on a registered link that is alive; otherwise opens a new socket, at most every 2 s, and sends the REG1 or REG2 again |
 | Brix | more than 5 s, or more than 3 s and 10000 bytes sent since the last ACK for one of its packets | REG2 | 10 bytes, always | starts the transport again, up to 5 times | link waits 5 s, doubling to 60 s, counts as activity |
 | meta-stream | more than 4 s | REG2 | 2 bytes, idle links | keeps trying | writes a log line |
+| bloodbond | 5 s or more by default | REG2 | 38 bytes, always | keeps trying | ends its wait for REG2 or REG3 and opens the link again with a new socket; if it is not waiting for either, ignores the REG_ERR |
 
 Table 10: Behavior of senders
 
@@ -364,29 +375,29 @@ Table 10: Behavior of senders
 
 ### 4.1. Registration
 
-irlserver (C++) and CERALIVE (C++) fill only the first half of the group ID of their probe with random bytes. irlserver (Rust), CERALIVE (Rust) and srtla-output-plugin also send REG1 if no answer to the probe has come after 2 s. Bondcast does so after 0.35 s. After a REG_ERR for a REG1, it sends REG1 again from a new socket.
+irlserver (C++) and CERALIVE (C++) fill only the first half of the group ID of their probe with random bytes. irlserver (Rust), CERALIVE (Rust), bloodbond and srtla-output-plugin also send REG1 if no answer to the probe has come after 2 s. Bondcast does so after 0.35 s. After a REG_ERR for a REG1, it sends REG1 again from a new socket.
 
 In many senders, a timer of one second decides when REG1 or REG2 is repeated, and it is already running when the first packet is sent. So the first repeat can come after less than 1 s. The standard names this as a reason not to follow [ERR-03](../#ERR-03) for that repeat.
 
-BELABOX, irlserver (C++), freewheel, Bondcast and meta-stream send SRT datagrams on a link that has recently received something, without checking that it is registered. irlserver (Rust) and CERALIVE (Rust) can send on a link before it is registered.
+BELABOX, irlserver (C++), freewheel, Bondcast and meta-stream send SRT datagrams on a link that has recently received something, without checking that it is registered. irlserver (Rust), CERALIVE (Rust) and bloodbond can send on a link before it is registered.
 
 | When | Senders |
 | --- | --- |
-| At a REG_NGP, once all links of the sender are dead | BELABOX, irlserver (C++), CERALIVE (C++ and Rust), freewheel, fullbars, meta-stream |
-| At a REG_NGP, once nothing has come on any registered link for 1.5 s, or for 1 s and two round-trip times if that is longer | irlserver (Rust) |
+| At a REG_NGP, once all links of the sender are dead | BELABOX, irlserver (C++), CERALIVE (C++ and Rust), freewheel, fullbars, meta-stream, srt-sender |
+| At a REG_NGP, once nothing has come on any registered link for 1.5 s, or for 1 s and two round-trip times if that is longer | irlserver (Rust), bloodbond |
 | At a REG_NGP on a registered link, or once all links of the sender are dead | Bondcast |
 | At the first REG_NGP | gst-plugin-srtla |
-| Only when the transport is started again | Moblin, NexusIRL, Brix, swae |
+| Only when the transport is started again | Moblin, NexusIRL, IRL Stream, Brix, swae |
 
 Table 11: When a sender sends REG1 again after a lost group
 
-Moblin, NexusIRL, Brix and swae start the transport again by themselves when the SRT connection is lost.
+Moblin, NexusIRL, IRL Stream, Brix and swae start the transport again by themselves when the SRT connection is lost.
 
-BELABOX, irlserver (C++ and Rust), CERALIVE (C++ and Rust) and gst-plugin-srtla do not check in normal operation where an answer comes from. Moblin, NexusIRL, freewheel, fullbars, Bondcast, Brix and meta-stream connect the UDP socket, so the system drops packets from other addresses.
+BELABOX, irlserver (C++ and Rust), CERALIVE (C++ and Rust), bloodbond, srt-sender and gst-plugin-srtla do not check in normal operation where an answer comes from. Moblin, NexusIRL, IRL Stream, freewheel, fullbars, Bondcast, Brix and meta-stream connect the UDP socket, so the system drops packets from other addresses.
 
 BELABOX passes a datagram of 1 to 15 bytes to its SRT endpoint if it is not an SRTLA2 packet that it knows.
 
-irlserver (Rust) and CERALIVE (Rust) always pass a REG_NAK to the SRT caller. CERALIVE (Rust) also passes on a REG3 or REG_ERR that it does not expect at that moment. Such a packet counts as activity on a registered link. On a link that has never been registered, it also counts in irlserver (Rust), and in CERALIVE (Rust) in the first 5 s after the link was opened.
+irlserver (Rust), CERALIVE (Rust) and bloodbond always pass a REG_NAK to the SRT caller. CERALIVE (Rust) also passes on a REG3 or REG_ERR that it does not expect at that moment. Such a packet counts as activity on a registered link. On a link that has never been registered, it also counts in irlserver (Rust) and bloodbond, and in CERALIVE (Rust) in the first 5 s after the link was opened.
 
 ### 4.2. KEEPALIVE
 
@@ -396,11 +407,11 @@ While CERALIVE (Rust) moves a link to a new socket, it can send a KEEPALIVE of 1
 
 fullbars keeps a link only if something proves that its own packets arrive: REG3, an ACK that lists a packet of the link, or a KEEPALIVE of 10 bytes or more whose time stamp is less than 60 s old. A receiver that answers with fewer than 10 bytes gives no such proof on an idle link. fullbars then declares the link dead after the time in Table 10.
 
-For the round-trip time, Brix uses only its last four time stamps, fullbars only values that are less than 60 s old, Bondcast only values that are at most 4 s old, and irlserver (Rust) and CERALIVE (Rust) only values that give 1 to 10000 ms. As proof of delivery, irlserver (Rust) and CERALIVE (Rust) also accept 0 ms. Moblin and NexusIRL use every KEEPALIVE of 10 bytes or more.
+For the round-trip time, Brix uses only its last four time stamps, fullbars only values that are less than 60 s old, Bondcast only values that are at most 4 s old, and irlserver (Rust), CERALIVE (Rust) and bloodbond only values that give 1 to 10000 ms. As proof of delivery, irlserver (Rust), CERALIVE (Rust) and bloodbond also accept 0 ms. Moblin, NexusIRL and IRL Stream use every KEEPALIVE of 10 bytes or more.
 
 ### 4.3. Link selection
 
-The method below is used by the BELABOX sender. Moblin and the classic mode of irlserver (Rust) are built on it too.
+The method below is used by the BELABOX sender. Moblin, IRL Stream, srt-sender and the classic modes of irlserver (Rust) and bloodbond are built on it too.
 
 Each link has a window in thousandths of a packet. The window starts at 20000, and stays between 1000 and 60000. A link also counts its packets in flight: sent, but not yet acknowledged.
 
@@ -424,8 +435,9 @@ Table 12: Changes of the window and of the packets in flight
 
 Known differences:
 
-- Moblin and the classic mode of irlserver (Rust) multiply the score by a weight the user sets. The weight fades out as the window shrinks from 20000 to 10000.
-- The enhanced mode of irlserver (Rust) adds quality, round-trip time and a limit for the packets in flight to the score. In its normal selection it changes the link only when the new score is at least 1.10 times the old one. Keyframes, retransmitted packets and the case that all links are weak follow other criteria.
+- In srt-sender the window of a link starts at 1000.
+- Moblin, IRL Stream and the classic modes of irlserver (Rust) and bloodbond multiply the score by a weight the user sets. The weight fades out as the window shrinks from 20000 to 10000.
+- The enhanced mode of irlserver (Rust) and bloodbond adds quality, round-trip time and a limit for the packets in flight to the score. In its normal selection it changes the link only when the new score is at least 1.10 times the old one. Keyframes, retransmitted packets and the case that all links are weak follow other criteria.
 - gst-plugin-srtla, and sanlega in its mode rtt-threshold, do not send on a link whose window is full.
 
 ### 4.4. Counting of ACK entries
@@ -434,26 +446,26 @@ When one entry of an SRTLA ACK arrives on a link, the senders lower the packets 
 
 | Link whose count goes down | Senders |
 | --- | --- |
-| The first link, in the order of its list, that still remembers the packet | BELABOX, irlserver (C++), freewheel, Bondcast, meta-stream |
-| Every link that still remembers the packet | Moblin, NexusIRL, Brix |
-| The link of the ACK if it remembers the packet, otherwise the first other one that does | irlserver (Rust), CERALIVE (Rust), fullbars |
+| The first link, in the order of its list, that still remembers the packet | BELABOX, irlserver (C++), freewheel, Bondcast, meta-stream, srt-sender |
+| Every link that still remembers the packet | Moblin, NexusIRL, IRL Stream, Brix |
+| The link of the ACK if it remembers the packet, otherwise the first other one that does | irlserver (Rust), CERALIVE (Rust), bloodbond, fullbars |
 | The link that sent the packet last | gst-plugin-srtla |
 
 Table 13: Link on which one ACK entry lowers the packets in flight
 
-A sender remembers its last 255 packets per link (BELABOX, irlserver (C++), freewheel, Bondcast), 256 (meta-stream) or 2048 (fullbars). gst-plugin-srtla remembers 32768 packets in total, each for 2 s. Moblin, NexusIRL, Brix, irlserver (Rust) and CERALIVE (Rust) have no limit.
+A sender remembers its last 255 packets per link (BELABOX, irlserver (C++), freewheel, Bondcast), 256 (meta-stream, srt-sender) or 2048 (fullbars). gst-plugin-srtla remembers 32768 packets in total, each for 2 s. Moblin, NexusIRL, IRL Stream, Brix, irlserver (Rust), CERALIVE (Rust) and bloodbond have no limit.
 
 | After an SRT NAK for a packet | Senders |
 | --- | --- |
-| The link forgets it and in_flight stays, so a later ACK entry does not lower it | BELABOX, irlserver (C++), freewheel, Bondcast, meta-stream |
-| The link forgets it and in_flight goes down by one | Moblin, NexusIRL, Brix, irlserver (Rust), CERALIVE (Rust) |
+| The link forgets it and in_flight stays, so a later ACK entry does not lower it | BELABOX, irlserver (C++), freewheel, Bondcast, meta-stream, srt-sender |
+| The link forgets it and in_flight goes down by one | Moblin, NexusIRL, IRL Stream, Brix, irlserver (Rust), CERALIVE (Rust), bloodbond |
 | It stays, and a later ACK entry lowers in_flight | gst-plugin-srtla, fullbars |
 
 Table 14: Packets in flight after an SRT NAK
 
 In the mode "Experimental" of Moblin, which is off by default, the link forgets the packet, but in_flight goes down only at the next SRT ACK.
 
-In most senders nothing happens if an ACK entry does not come. gst-plugin-srtla drops a packet from those in flight after 2 s. For Brix and fullbars, a missing ACK entry is a sign that the link is bad. irlserver (Rust), CERALIVE (Rust) and Bondcast can hold back a link without ACK entries while another one works.
+In most senders nothing happens if an ACK entry does not come. gst-plugin-srtla drops a packet from those in flight after 2 s. For Brix and fullbars, a missing ACK entry is a sign that the link is bad. irlserver (Rust), CERALIVE (Rust), bloodbond and Bondcast can hold back a link without ACK entries while another one works.
 
 ### 4.5. Copies of data packets
 
@@ -463,6 +475,7 @@ In most senders nothing happens if an ACK entry does not come. gst-plugin-srtla 
 | CERALIVE (Rust) | the same |
 | openstreambox (Rust, branch) | the same |
 | openstreambox (Rust, v4.2.0-osb2) | the same |
+| bloodbond | the same |
 
 Table 15: When senders sent copies
 
@@ -482,9 +495,12 @@ Bondcast tests a link that it holds in reserve with copies of data packets: firs
 | MediaMTX branch |  | IPv4 and IPv6 |
 | Moblin | IPv4 and IPv6 | IPv4 |
 | NexusIRL | IPv4 and IPv6 | IPv4 and IPv6 |
+| IRL Stream | IPv4 and IPv6 |  |
 | polyemesis |  | as configured |
 | srtla-rs (yannismate) |  | IPv4 |
+| sls-srtla |  | as configured |
 | freewheel | IPv4 | IPv4 |
+| srt-sender | IPv4 | IPv4 |
 | irlserver (Rust) | IPv4 and IPv6 |  |
 | CERALIVE (Rust) | IPv4 and IPv6 |  |
 | gst-plugin-srtla | IPv4 and IPv6 |  |
@@ -492,16 +508,17 @@ Bondcast tests a link that it holds in reserve with copies of data packets: firs
 | Bondcast | IPv4 and IPv6 |  |
 | Brix | IPv4 and IPv6 |  |
 | meta-stream | IPv4 and IPv6 |  |
+| bloodbond | IPv4 and IPv6 |  |
 
 Table 16: Address families
 
 If a cell is empty, the program does not have this role.
 
-"As configured" means that whether IPv4 or IPv6 is used depends on the listen address. OpenIRL Relay listens on IPv4 only. In the tests, irlserver, go-irl, go-srtla and NexusIRL accepted a link over IPv6 in a group that was created over IPv4. On each network, the Android versions of Bondcast and meta-stream use the one address that the system returns for the name of the receiver. fullbars prefers IPv4 in its Android app, and Bondcast in its iOS app.
+"As configured" means that whether IPv4 or IPv6 is used depends on the listen address. OpenIRL Relay listens on IPv4 only. In the tests, irlserver, go-irl, go-srtla and NexusIRL accepted a link over IPv6 in a group that was created over IPv4. On each network, the Android versions of Bondcast and meta-stream use the one address that the system returns for the name of the receiver. fullbars prefers IPv4 in its Android app, and Bondcast in its iOS app. IRL Stream also prefers IPv4.
 
-The default port for SRTLA2 is 5000 in irlserver, OpenIRL, OpenIRL Relay, go-irl, go-srtla, Moblin, NexusIRL and ctrlirl-obs-srtla-source, and 8891 in MediaMTX branch. BELABOX, freewheel, srtla-rs (yannismate) and OpenIRL (library) have no default. In polyemesis SRTLA2 is off by default, and its documentation uses 5000. No receiver uses one UDP port for SRT and SRTLA2 together.
+The default port for SRTLA2 is 5000 in irlserver, OpenIRL, OpenIRL Relay, go-irl, go-srtla, Moblin, NexusIRL, srt-sender, sls-srtla and ctrlirl-obs-srtla-source, and 8891 in MediaMTX branch. BELABOX, freewheel, srtla-rs (yannismate) and OpenIRL (library) have no default. In polyemesis SRTLA2 is off by default, and its documentation uses 5000. Only srt-sender can use one UDP port for SRT and SRTLA2 together, and does so by default.
 
-Many programs have a buffer of 1500 bytes and cut off the rest of a longer datagram. OpenIRL (library) and openirl-srt have one of 1488 bytes for IPv4 and 1468 bytes for IPv6, and drop a longer datagram. MediaMTX branch and the NexusIRL receiver have one of 2048 bytes. polyemesis drops a datagram of more than 1500 bytes. swae always pads short media packets. Moblin does so if the user turns it on.
+Many programs have a buffer of 1500 bytes and cut off the rest of a longer datagram. OpenIRL (library) and openirl-srt have one of 1488 bytes for IPv4 and 1468 bytes for IPv6, and drop a longer datagram. MediaMTX branch, srt-sender, IRL Stream and the NexusIRL receiver have one of 2048 bytes, and sls-srtla has one of 65536 bytes. polyemesis drops a datagram of more than 1500 bytes. swae always pads short media packets. Moblin does so if the user turns it on.
 
 ## 6. SRT libraries
 
@@ -560,10 +577,12 @@ The programs in Table 19 contain SRT code or come with an SRT library. If the la
 | Moblin | receiver | eerimoq, as a binary file | SRTO_SRTLAPATCHES, SRTO_LOSSMAXTTL 30 |
 | openstreambox (Moblin) | both | like Moblin | like Moblin |
 | NexusIRL | sender | its own Kotlin code, after Moblin |  |
+| IRL Stream | sender | RootEncoder 2.8.2 |  |
 | Brix | sender | its own Kotlin code |  |
 | swae | sender | SRT 1.5.3 as a binary file (default), or its own Swift code ("New SRT") |  |
 | swae | receiver | SRT 1.5.3 as a binary file | SRTO_SRTLAPATCHES, SRTO_LOSSMAXTTL 30 |
 | fullbars | sender | RootEncoder 2.8.2 |  |
+| srt-sender | sender | RootEncoder 2.8.2 |  |
 | meta-stream | sender | RootEncoder 2.8.1 (Android), HaishinKit 2.3.0 or later (iOS) |  |
 | Bondcast | sender | SrtDroid 1.10.1 (Android), HaishinKit 2.3.3 or a later 2.3 version (iOS) |  |
 | gst-plugin-srtla | sender | the SRT library of the installed GStreamer |  |
@@ -573,6 +592,7 @@ The programs in Table 19 contain SRT code or come with an SRT library. If the la
 | OpenIRL (library) | receiver | OpenIRL, the same library | SRTO_SRTLA |
 | OpenIRL Relay | receiver | OpenIRL 1.5.7, as a Git submodule: [srt @ 9be77b5f2e](https://github.com/OpenIRL/openirl-relay/tree/69a8a6119f40c8065b099377fab739e1c916816b) | SRTO_SRTLA |
 | openirl-srt | receiver | openirl-srt, the same library | SRTO_SRTLA |
+| sls-srtla | receiver | Haivision 1.5.7 | SRTO_LOSSMAXTTL 1000 by default, then changed about once a second to the number of packets in 300 ms, from 1 to 1000 |
 | go-irl | receiver | gosrt 0.15.0 |  |
 | MediaMTX branch | receiver | gosrt 0.14.0 |  |
 | polyemesis | receiver | gosrt 0.13.0 |  |
@@ -582,7 +602,7 @@ Table 19: SRT code in programs
 
 Moblin gets the binary file from the Swift package SrtSwift, at commit 8e1e72bf43. It is not known which commit of the library the binary files of Moblin and swae were built from.
 
-BELABOX, irlserver (C++ and Rust), CERALIVE (C++ and Rust), OpenIRL, go-srtla, srtla-rs (yannismate), freewheel, srtla-oracle, avixes and the NexusIRL receiver have no SRT code. They pass the packets to another program.
+BELABOX, irlserver (C++ and Rust), CERALIVE (C++ and Rust), OpenIRL, go-srtla, srtla-rs (yannismate), freewheel, srtla-oracle, avixes, bloodbond and the receivers of NexusIRL and srt-sender have no SRT code. They pass the packets to another program.
 
 Some projects recommend which SRT library to use behind the receiver:
 
@@ -612,12 +632,19 @@ Some entries end with a test result. It means that the tests recorded a failure 
 [ACK-02](../#ACK-02): A receiver MUST send an ACK on a link when it has counted 10 packets there since its last ACK, without waiting for another packet.
 
 - srtla-rs (yannismate): the first two bytes of the ACK are 00 00 and the type is at byte 2, so no packet with type 0x9100 is sent. Source: [packets.rs:102](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L102), [receiver.rs:271](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L271). Test result: fail
+- sls-srtla: by default, holds back ACK packets on a link that has more reordered or repeated packets than the other links of its group. It then sends an ACK only after every 20, 30 or 40 packets there. Source: [receiver.rs:78](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L78), [547](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L547), [559](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L559), [1315](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1315), [1633](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1633)
 
 ### ACK-04
 
 [ACK-04](../#ACK-04): A sender SHOULD NOT react to a missing ACK for up to 9 packets as it does to an SRT NAK, or declare the link dead for it, because the receiver may be waiting for a full batch.
 
 - Brix: registers a link again when more than 3 s and more than 10000 bytes sent have passed since the last ACK for one of its packets. Eight packets of 1332 bytes are enough. Source: [SrtlaConnection.kt:696](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L696), [708](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L708), [1111](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L1111), [1115](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L1115)
+
+### ACK-05
+
+[ACK-05](../#ACK-05): An ACK MUST hold one sequence number for each packet counted on its link since the last ACK on that link, with repeats.
+
+- sls-srtla: an ACK holds only the last 10 packets, so after ACK packets that were held back, the earlier packets are missing. Source: [receiver.rs:121](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L121), [1314-1315](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1314-L1315), [1322](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1322)
 
 ### ACK-07
 
@@ -631,7 +658,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 - BELABOX, irlserver (C++): sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 s, without a check for REG3. Source: BELABOX [srtla_send.c:202](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L202), [381](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L381); irlserver (C++) [sender.cpp:194](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L194), [378](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L378)
 - freewheel: sends on a link that received a datagram other than REG2 and REG_NGP in the last 4 to 5 s, without a check for REG3. The range is there because freewheel counts time in whole seconds. Source: [link_activity.rs:24](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/link_activity.rs#L24), [sender.rs:189](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L189), [296](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L296)
-- irlserver (Rust), openstreambox (Rust, v4.2.0-osb2): before the first REG3, sends on links that were opened, or received something, less than 5 s ago. Source: irlserver (Rust) [connection/mod.rs:1293](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/connection/mod.rs#L1293), [packet_handler.rs:377](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/packet_handler.rs#L377), [537](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/packet_handler.rs#L537); openstreambox (Rust, v4.2.0-osb2) [connection/mod.rs:25](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L25), [1342](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L1342), [1350](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L1350), [sender/mod.rs:480](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/mod.rs#L480), [packet_handler.rs:296](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/packet_handler.rs#L296), [332](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/packet_handler.rs#L332). Test result: not followed
+- irlserver (Rust), openstreambox (Rust, v4.2.0-osb2), bloodbond: before the first REG3, sends on links that were opened, or received something, less than 5 s ago. Source: irlserver (Rust) [connection/mod.rs:1293](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/connection/mod.rs#L1293), [packet_handler.rs:377](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/packet_handler.rs#L377), [537](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/packet_handler.rs#L537); openstreambox (Rust, v4.2.0-osb2) [connection/mod.rs:25](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L25), [1342](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L1342), [1350](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/connection/mod.rs#L1350), [sender/mod.rs:480](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/mod.rs#L480), [packet_handler.rs:296](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/packet_handler.rs#L296), [332](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/packet_handler.rs#L332); bloodbond [link_life.blood:195](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/link_life.blood#L195), [197](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/link_life.blood#L197), [reconnection.blood:16](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/reconnection.blood#L16), [routing.blood:12](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/routing.blood#L12), [packets.blood:32-33](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/srtla-send/packets.blood#L32-L33). Test result for irlserver (Rust), openstreambox (Rust, v4.2.0-osb2): not followed
 - CERALIVE (Rust): before the first REG3, sends on a link in the first 5 s after it was opened, and up to 5 s after the last packet that arrived in that time. Source: [connection/mod.rs:26](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/connection/mod.rs#L26), [1228](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/connection/mod.rs#L1228), [1235](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/connection/mod.rs#L1235), [sender/mod.rs:672](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/mod.rs#L672), [packet_handler.rs:401](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/packet_handler.rs#L401), [419](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/packet_handler.rs#L419), [551](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/packet_handler.rs#L551). Test result: not followed
 - Bondcast: sends on a link that received a datagram other than REG2, REG_NGP, REG_ERR and REG_NAK in the last 4 s, without a check for REG3. On the link that brought the REG2 of a new group, it sends without waiting for REG3. Source: [SrtlaScheduler.kt:102-104](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt#L102-L104), [114](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt#L114), [203](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/SrtlaScheduler.kt#L203), [GroupRegistration.kt:87](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L87)
 - meta-stream: sends on a link that received a datagram other than REG2, REG_NGP, REG_ERR and REG_NAK in the last 4 s, without a check for REG3. Source: [Srtla.swift:224](https://github.com/saeedkolivand/meta-stream/blob/89cfc72cedf006c4f6749b59df2024995a685f30/Packages/MetaStreamKit/Sources/Engine/Uplink/Srtla.swift#L224), [Srtla.kt:210](https://github.com/saeedkolivand/meta-stream/blob/89cfc72cedf006c4f6749b59df2024995a685f30/android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt#L210), [266](https://github.com/saeedkolivand/meta-stream/blob/89cfc72cedf006c4f6749b59df2024995a685f30/android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt#L266)
@@ -642,6 +669,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 - irlserver: two different SRT NAK packets count as the same if a hash of the first bytes after the SRT header, at most 128, is the same, so the second one can be dropped. Source: [srtla_handler.cpp:44](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/protocol/srtla_handler.cpp#L44), [157](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/protocol/srtla_handler.cpp#L157), [nak_dedup.h:23-24](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/utils/nak_dedup.h#L23-L24)
 - Moblin, NexusIRL: collects SRT data packets and passes them on when a data packet arrives more than 25 ms after it last passed packets on. Nothing else starts this, so the last packets can stay in the program. Source: Moblin [SrtlaServerClient.swift:69](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServerClient.swift#L69), [77](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServerClient.swift#L77), [218](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServerClient.swift#L218), [220](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServerClient.swift#L220); NexusIRL [SrtlaServer.kt:258](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L258), [267](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L267), [329](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L329), [331](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L331)
+- sls-srtla: adds four zero bytes to an SRT KEEPALIVE, SHUTDOWN or ACKACK packet of 16 bytes. Source: [packet.rs:507](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L507), [511](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L511), [541](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L541), [receiver.rs:1335](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1335)
 
 ### DATA-04
 
@@ -660,9 +688,15 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [DATA-07](../#DATA-07): A sender SHOULD NOT pass a REG2, REG3, REG_ERR or REG_NGP to its SRT endpoint either.
 
-- BELABOX, irlserver (C++), freewheel: passes REG_ERR to the SRT caller. Source: BELABOX [srtla_send.c:423](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L423), [430](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L430); irlserver (C++) [sender.cpp:420](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L420), [428](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L428); freewheel [sender.rs:217](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L217). Test result for BELABOX, freewheel: not followed
+- BELABOX, irlserver (C++), freewheel, srt-sender: passes REG_ERR to the SRT caller. Source: BELABOX [srtla_send.c:423](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L423), [430](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L430); irlserver (C++) [sender.cpp:420](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L420), [428](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L428); freewheel [sender.rs:217](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L217); srt-sender [Srtla.kt:172](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/app/src/main/java/kr/chmbc/srtcast/Srtla.kt#L172). Test result for BELABOX, freewheel: not followed
 - CERALIVE (Rust), openstreambox (Rust, v4.2.0-osb2): passes a REG3 or REG_ERR that it does not expect at that moment to the SRT caller. Source: CERALIVE (Rust) [registration/mod.rs:267](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/registration/mod.rs#L267), [269](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/registration/mod.rs#L269), [271](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/crates/srtla-core/src/registration/mod.rs#L271), [uplink_recv.rs:68](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/uplink_recv.rs#L68), [161](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/uplink_recv.rs#L161); openstreambox (Rust, v4.2.0-osb2) [registration/mod.rs:223](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/registration/mod.rs#L223), [228](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/crates/srtla-core/src/registration/mod.rs#L228), [packet_handler.rs:138](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/packet_handler.rs#L138), [uplink_recv.rs:45](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/uplink_recv.rs#L45), [158](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/uplink_recv.rs#L158). Test result: not followed
 - gst-plugin-srtla: passes a REG2 of fewer than 258 bytes to the SRT caller. Source: [srtla.rs:442](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L442), [476](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L476), [517](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L517)
+
+### ERR-01
+
+[ERR-01](../#ERR-01): A receiver MUST NOT answer a datagram from an unknown address unless it is a REG1 or REG2 of 258 bytes.
+
+- srt-sender: in its default mode, takes plain SRT on the same port. It opens a relay for an SRT handshake packet from an unknown address, and passes the answers of the SRT endpoint back to that address. Source: [SRT수신기.pyw:138](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L138), [140-141](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L140-L141), [185](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L185), [460](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L460), [603](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L603)
 
 ### ERR-02
 
@@ -682,9 +716,15 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [EXT-03](../#EXT-03): A sender SHOULD NOT compute a round-trip time from a KEEPALIVE whose bytes 2 to 9 are all zero or are later than its own clock.
 
-- Moblin, NexusIRL: uses all zero bytes as a time, and treats a later time as 0 ms. Source: Moblin [RemoteConnection.swift:392](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L392), [410-411](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L410-L411), [415](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L415); NexusIRL [RemoteConnection.kt:307](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L307), [318-319](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L318-L319), [326](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L326)
+- Moblin, NexusIRL, IRL Stream: uses all zero bytes as a time, and treats a later time as 0 ms. Source: Moblin [RemoteConnection.swift:392](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L392), [410-411](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L410-L411), [415](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/RemoteConnection.swift#L415); NexusIRL [RemoteConnection.kt:307](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L307), [318-319](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L318-L319), [326](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L326); IRL Stream [RemoteConnection.kt:279-280](https://github.com/Roamery/irlstream/blob/3e0f57119166c3d84e336b7b1d3390eb449681dd/app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt#L279-L280)
 - fullbars: uses a time of 0 in the first 60 s after its start. Source: [SrtlaCore.kt:396-397](https://github.com/AnnabelleChimpton/fullbars/blob/07d053bc687094577dcd59ff61af4e1de69ea07d/srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt#L396-L397), [SrtlaSender.kt:39](https://github.com/AnnabelleChimpton/fullbars/blob/07d053bc687094577dcd59ff61af4e1de69ea07d/srtla-kt/src/main/kotlin/srtlakt/SrtlaSender.kt#L39), [Protocol.kt:243](https://github.com/AnnabelleChimpton/fullbars/blob/07d053bc687094577dcd59ff61af4e1de69ea07d/srtla-kt/src/main/kotlin/srtlakt/protocol/Protocol.kt#L243)
 - Brix: uses a time of 0, or one later than its clock after a new registration, if it is among the last four that it sent. Source: [SrtlaConnection.kt:676](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L676), [987](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L987), [995](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L995), [1035](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaConnection.kt#L1035)
+
+### EXT-04
+
+[EXT-04](../#EXT-04): A program MUST NOT send an SRTLA2 peer a packet of its own with a type from 0x9000 to 0x9FFF that this document does not list, unless the peer has shown that it understands the type.
+
+- srt-sender: about once a second, sends a packet of type 0x9F10 on each link that is not dead. It holds the kind of network, the signal strength and the round-trip time. The sender does not check whether the receiver knows the type. Source: [Srtla.kt:230](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/app/src/main/java/kr/chmbc/srtcast/Srtla.kt#L230), [238](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/app/src/main/java/kr/chmbc/srtcast/Srtla.kt#L238)
 
 ### FMT-03
 
@@ -709,6 +749,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 [KA-02](../#KA-02): A receiver MUST answer each KEEPALIVE that arrives on a registered link, on that link.
 
 - srtla-rs (yannismate): answers only a KEEPALIVE of 2 bytes. It drops one of 10 bytes and passes those of 32 and 38 bytes to the SRT endpoint. Source: [packets.rs:7](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L7), [60](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L60), [66](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L66). Test result: fail
+- sls-srtla: drops a KEEPALIVE with another length than 2, 10, 32 or 38 bytes. Source: [packet.rs:285](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L285), [288](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L288), [receiver.rs:1058](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1058)
 
 ### KA-06
 
@@ -729,11 +770,17 @@ Some entries end with a test result. It means that the tests recorded a failure 
 - NexusIRL, Bondcast: uses a random source that is not cryptographic. Source: NexusIRL [RemoteConnection.kt:183](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L183), [197](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/RemoteConnection.kt#L197); Bondcast [GroupId.kt:7](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/protocol/GroupId.kt#L7), [SrtlaClientImpl.kt:34](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/impl/src/androidMain/kotlin/n7/bondcast/bonding/SrtlaClientImpl.kt#L34), [SrtlaClientImpl.ios.kt:39](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/impl/src/iosMain/kotlin/n7/bondcast/bonding/SrtlaClientImpl.ios.kt#L39)
 - meta-stream: on Android, uses a random source that is not cryptographic. Source: [Srtla.kt:21](https://github.com/saeedkolivand/meta-stream/blob/89cfc72cedf006c4f6749b59df2024995a685f30/android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt#L21), [49](https://github.com/saeedkolivand/meta-stream/blob/89cfc72cedf006c4f6749b59df2024995a685f30/android/feature/engine/src/main/kotlin/com/saeedkolivand/metastream/streaming/uplink/Srtla.kt#L49)
 
+### REG-05
+
+[REG-05](../#REG-05): A receiver MUST answer a REG2 that carries an unknown group ID and comes from an unregistered address with REG_NGP.
+
+- sls-srtla: answers with REG_ERR if the address has sent a REG1 for a group that is still pending. Source: [receiver.rs:1522-1523](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1522-L1523)
+
 ### REG-06
 
 [REG-06](../#REG-06): A sender that has no registered link and no open REG1 SHOULD send REG1 on a link where REG_NGP answered its own REG2.
 
-- Moblin, NexusIRL, Brix: does so only at the start. Later it ignores REG_NGP. Source: Moblin [SrtlaClient.swift:374](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L374), [451](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L451), [454](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L454), [466](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L466); NexusIRL [SrtlaClient.kt:271](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L271), [311](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L311), [314](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L314), [326](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L326); Brix [SrtlaClient.kt:319](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L319), [322](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L322), [335](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L335), [343](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L343)
+- Moblin, NexusIRL, IRL Stream, Brix: does so only at the start. Later it ignores REG_NGP. Source: Moblin [SrtlaClient.swift:374](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L374), [451](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L451), [454](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L454), [466](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L466); NexusIRL [SrtlaClient.kt:271](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L271), [311](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L311), [314](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L314), [326](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L326); IRL Stream [SrtlaClient.kt:229](https://github.com/Roamery/irlstream/blob/3e0f57119166c3d84e336b7b1d3390eb449681dd/app/src/main/java/com/irlstream/app/srtla/SrtlaClient.kt#L229); Brix [SrtlaClient.kt:319](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L319), [322](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L322), [335](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L335), [343](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L343)
 - gst-plugin-srtla: sends the next REG1 on its first link. Source: [srtla.rs:473](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L473), [536](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L536), [585](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L585), [589](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L589)
 
 ### REG-09
@@ -768,14 +815,14 @@ Some entries end with a test result. It means that the tests recorded a failure 
 [REG-14](../#REG-14): A sender SHOULD wait at least one second for an answer before it sends REG1 on another link.
 
 - freewheel: moves REG1 to another link at the next run of a timer of one second. The timer counts from the start of the program, so a REG1 that came just before it can wait much less than one second. Source: [event_loop.rs:53](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/server/event_loop.rs#L53), [limits.rs:19](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/limits.rs#L19), [sender.rs:227](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L227), [240](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L240), [324](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L324), [390](https://github.com/voila-voila-dev/freewheel/blob/b7edf64e66d1e2f1edacb8f97106bc33c49c3c72/crates/bonding-sender/src/srtla/sender.rs#L390). Test result: not followed
-- irlserver (Rust): if no answer has come after 2 s, sends REG1 on one link. If the first REG_NGP then comes on another link, sends REG1 there at once, even if less than one second has passed. Source: [registration.rs:253](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L253), [256](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L256), [261](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L261), [403](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L403)
+- irlserver (Rust), bloodbond: if no answer has come after 2 s, sends REG1 on one link. If the first REG_NGP then comes on another link, sends REG1 there at once, even if less than one second has passed. Source: irlserver (Rust) [registration.rs:253](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L253), [256](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L256), [261](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L261), [403](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/crates/srtla-core/src/registration.rs#L403); bloodbond [registration.blood:195](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/registration.blood#L195), [197](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/registration.blood#L197), [202](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/registration.blood#L202), [303](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/bond/registration.blood#L303)
 - Bondcast: sends REG1 on another link if no answer has come after 0.5 s. Source: [GroupRegistration.kt:62](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L62), [125](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L125), [187](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L187), [190](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L190)
 
 ### REG-15
 
 [REG-15](../#REG-15): A sender SHOULD accept REG2 only on the link of its open REG1, because a late answer to a closed REG1 could replace a group that the sender already uses on its links.
 
-- Moblin, NexusIRL, gst-plugin-srtla, Brix: accepts a REG2 on every link. Source: Moblin [SrtlaClient.swift:454](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L454), [458](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L458); NexusIRL [SrtlaClient.kt:310](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L310), [318](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L318); gst-plugin-srtla [srtla.rs:25](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L25), [443](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L443), [531](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L531); Brix [SrtlaClient.kt:324](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L324), [327](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L327), [333-334](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L333-L334)
+- Moblin, NexusIRL, IRL Stream, gst-plugin-srtla, Brix: accepts a REG2 on every link. Source: Moblin [SrtlaClient.swift:454](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L454), [458](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Client/SrtlaClient.swift#L458); NexusIRL [SrtlaClient.kt:310](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L310), [318](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/SrtlaClient.kt#L318); IRL Stream [RemoteConnection.kt:290](https://github.com/Roamery/irlstream/blob/3e0f57119166c3d84e336b7b1d3390eb449681dd/app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt#L290), [297](https://github.com/Roamery/irlstream/blob/3e0f57119166c3d84e336b7b1d3390eb449681dd/app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt#L297), [SrtlaClient.kt:235](https://github.com/Roamery/irlstream/blob/3e0f57119166c3d84e336b7b1d3390eb449681dd/app/src/main/java/com/irlstream/app/srtla/SrtlaClient.kt#L235); gst-plugin-srtla [srtla.rs:25](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L25), [443](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L443), [531](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L531); Brix [SrtlaClient.kt:324](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L324), [327](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L327), [333-334](https://github.com/0rb1ta/Brix/blob/08ef996b1a9b035a280545c4ebf51db5666b5b5d/bonding/src/main/kotlin/app/brix/bonding/SrtlaClient.kt#L333-L334)
 - fullbars: accepts a REG2 on every link on which it sent REG1 in this round. Source: [SrtlaCore.kt:209](https://github.com/AnnabelleChimpton/fullbars/blob/07d053bc687094577dcd59ff61af4e1de69ea07d/srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt#L209), [776](https://github.com/AnnabelleChimpton/fullbars/blob/07d053bc687094577dcd59ff61af4e1de69ea07d/srtla-kt/src/main/kotlin/srtlakt/SrtlaCore.kt#L776)
 - Bondcast: while it needs a new group, accepts a REG2 on every link. Source: [GroupRegistration.kt:75-76](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L75-L76), [81](https://github.com/i30mb1/Bondcast/blob/aee5e5d3398270df163cd203b1130f61fdc62c5b/feature/bonding/domain/src/commonMain/kotlin/n7/srtla/scheduler/GroupRegistration.kt#L81)
 
@@ -783,13 +830,13 @@ Some entries end with a test result. It means that the tests recorded a failure 
 
 [SEC-02](../#SEC-02): A receiver SHOULD compare the group ID in constant time, so that the time of the answer does not show how many bytes were right.
 
-- MediaMTX branch, Moblin, NexusIRL, srtla-rs (yannismate): uses a hash table for the group ID, without a promise of constant time. Source: MediaMTX branch [server.go:104](https://github.com/thejoeejoee/mediamtx/blob/f3d4b760cb873cef6573b2a1beec19bf774294af/internal/servers/srtla/server.go#L104), [310](https://github.com/thejoeejoee/mediamtx/blob/f3d4b760cb873cef6573b2a1beec19bf774294af/internal/servers/srtla/server.go#L310); Moblin [SrtlaServer.swift:22](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServer.swift#L22), [250](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServer.swift#L250); NexusIRL [SrtlaServer.kt:50](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L50), [185](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L185); srtla-rs (yannismate) [receiver.rs:177](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L177), [379](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L379)
+- MediaMTX branch, Moblin, NexusIRL, srtla-rs (yannismate), srt-sender: uses a hash table for the group ID, without a promise of constant time. Source: MediaMTX branch [server.go:104](https://github.com/thejoeejoee/mediamtx/blob/f3d4b760cb873cef6573b2a1beec19bf774294af/internal/servers/srtla/server.go#L104), [310](https://github.com/thejoeejoee/mediamtx/blob/f3d4b760cb873cef6573b2a1beec19bf774294af/internal/servers/srtla/server.go#L310); Moblin [SrtlaServer.swift:22](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServer.swift#L22), [250](https://github.com/eerimoq/moblin/blob/d7460406c1c9ee0f437585469c5dc42e323f81f0/Moblin/Media/Srtla/Server/SrtlaServer.swift#L250); NexusIRL [SrtlaServer.kt:50](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L50), [185](https://github.com/mesmerize08/NexusIRL/blob/c291e4ea14246a947fbff6b2ccd093edac7e15d0/transport/srt/src/main/kotlin/io/github/mesmerize08/nexusirl/transport/srt/srtla/server/SrtlaServer.kt#L185); srtla-rs (yannismate) [receiver.rs:177](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L177), [379](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L379); srt-sender [SRT수신기.pyw:82](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L82), [118](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/%EC%88%98%EC%8B%A0%EA%B8%B0/SRT%EC%88%98%EC%8B%A0%EA%B8%B0.pyw#L118)
 
 ### SEC-03
 
 [SEC-03](../#SEC-03): A sender SHOULD accept packets only from the address of the receiver.
 
-- BELABOX, irlserver (C++), irlserver (Rust), gst-plugin-srtla, openstreambox (Rust, v4.2.0-osb2): does not check the source address of a datagram. Source: BELABOX [srtla_send.c:334](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L334), [528](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L528); irlserver (C++) [sender.cpp:328](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L328), [526](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L526); irlserver (Rust) [uplink.rs:68](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/uplink.rs#L68); gst-plugin-srtla [srtla.rs:278](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L278), [435](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L435), [437](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L437); openstreambox (Rust, v4.2.0-osb2) [uplink.rs:124](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/uplink.rs#L124). Test result for BELABOX, irlserver (Rust), openstreambox (Rust, v4.2.0-osb2): not followed
+- BELABOX, irlserver (C++), srt-sender, irlserver (Rust), gst-plugin-srtla, openstreambox (Rust, v4.2.0-osb2), bloodbond: does not check the source address of a datagram. Source: BELABOX [srtla_send.c:334](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L334), [528](https://github.com/BELABOX/srtla/blob/37862da3d0c13b46956efd3f88877053293d97d6/srtla_send.c#L528); irlserver (C++) [sender.cpp:328](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L328), [526](https://github.com/irlserver/srtla/blob/877dc16e36d3fef421f9cffd345b54a526020732/src/sender.cpp#L526); srt-sender [Srtla.kt:102](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/app/src/main/java/kr/chmbc/srtcast/Srtla.kt#L102), [151](https://github.com/dudcn/srt-sender/blob/cc8758984afc32812705987639bdbaf89321d63c/app/src/main/java/kr/chmbc/srtcast/Srtla.kt#L151); irlserver (Rust) [uplink.rs:68](https://github.com/irlserver/srtla_send/blob/2474ac4f031ccd7d707b04efe261385ba029eb2f/src/sender/uplink.rs#L68); gst-plugin-srtla [srtla.rs:278](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L278), [435](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L435), [437](https://github.com/ARV-Live/gst-plugin-srtla/blob/930eea3b4178b04ee4ce50cf865f09599433a778/src/srtla.rs#L437); openstreambox (Rust, v4.2.0-osb2) [uplink.rs:124](https://github.com/openstreambox/srtla-send-rs/blob/2cf38b809570f676c5423066e8a0e4d634edda8b/src/sender/uplink.rs#L124); bloodbond [uplink_socket.blood:10](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/srtla-send/uplink_socket.blood#L10), [75](https://github.com/irlserver/bloodbond/blob/9f415b446d2d77788b3acdc535010f2508fb6994/srtla-send/uplink_socket.blood#L75). Test result for BELABOX, irlserver (Rust), openstreambox (Rust, v4.2.0-osb2): not followed
 - CERALIVE (Rust): does not check the source address of a datagram, except while it moves a link to a new socket. Source: [handoff.rs:83](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/handoff.rs#L83), [103](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/handoff.rs#L103), [uplink.rs:131](https://github.com/CERALIVE/srtla-send-rs/blob/ca92f0cf3ddbdd154d90faab53501abcec0f878a/src/sender/uplink.rs#L131). Test result: not followed
 
 ### SEC-04
@@ -809,12 +856,14 @@ Some entries end with a test result. It means that the tests recorded a failure 
 [TMO-01](../#TMO-01): A receiver MUST NOT remove a link for silence while an SRT datagram of 16 bytes or more, or a KEEPALIVE, arrived on it less than 4 seconds ago, or in the first 4 seconds after the link was registered.
 
 - srtla-rs (yannismate): a KEEPALIVE of 10 bytes does not count as activity. Links are checked every 5 s and removed after 10 s or more. Source: [packets.rs:60](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L60), [66](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L66), [74](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L74), [receiver.rs:86](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L86), [96](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L96)
+- sls-srtla: a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity. By default, links are removed after 10 s or more. Source: [packet.rs:285](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L285), [receiver.rs:29](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L29), [1058](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1058), [1094](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1094)
 
 ### TMO-03
 
 [TMO-03](../#TMO-03): A receiver MUST NOT remove a group for silence of its links while one of the links is kept by rule [TMO-01](../#TMO-01).
 
 - srtla-rs (yannismate): a KEEPALIVE of 10 bytes does not count as activity, so a group whose links send nothing else is removed. Links are checked every 5 s and removed after 10 s or more, and the group is removed together with its last link. Source: [packets.rs:60](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L60), [66](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L66), [receiver.rs:86](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L86), [96](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L96), [103](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L103). Test result: fail
+- sls-srtla: a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity, so a group whose links send nothing else is removed. By default, links are removed after 10 s or more, and the group is removed together with its last link. Source: [packet.rs:285](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L285), [receiver.rs:29](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L29), [1058](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1058), [1094](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1094), [1121](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1121)
 
 ### TMO-05
 
@@ -823,6 +872,7 @@ Some entries end with a test result. It means that the tests recorded a failure 
 - OpenIRL: removes a link after more than 4 s of silence. Links are checked every 3 s. Source: [config.h:30](https://github.com/OpenIRL/srtla/blob/2b19d400d88f2a35ad225d2ea048c04335e69803/src/core/config.h#L30), [32](https://github.com/OpenIRL/srtla/blob/2b19d400d88f2a35ad225d2ea048c04335e69803/src/core/config.h#L32), [conn.cpp:306](https://github.com/OpenIRL/srtla/blob/2b19d400d88f2a35ad225d2ea048c04335e69803/src/core/conn.cpp#L306). Test result: not followed
 - go-srtla: removes a link after 4 s of silence or more. Links are checked every 3 s. Source: [main.go:44](https://github.com/e04/go-srtla/blob/8a3b55ba562891ddc6d272cb015e136035bbffc8/main.go#L44), [46](https://github.com/e04/go-srtla/blob/8a3b55ba562891ddc6d272cb015e136035bbffc8/main.go#L46), [419](https://github.com/e04/go-srtla/blob/8a3b55ba562891ddc6d272cb015e136035bbffc8/main.go#L419). Test result: not followed
 - srtla-rs (yannismate): a KEEPALIVE of 10 bytes does not count as activity. Links are checked every 5 s and removed after 10 s or more. Source: [packets.rs:60](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L60), [66](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L66), [74](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/packets.rs#L74), [receiver.rs:86](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L86), [96](https://github.com/yannismate/srtla-rs/blob/a11a8c70f9a957c6d6e1a74551fd2e884c350236/src/net/receiver.rs#L96)
+- sls-srtla: a KEEPALIVE with another length than 2, 10, 32 or 38 bytes does not count as activity. By default, links are removed after 10 s or more. Source: [packet.rs:285](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/packet.rs#L285), [receiver.rs:29](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L29), [1058](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1058), [1094](https://github.com/AlexanderWagnerDev/sls-srtla/blob/f1ad125dc6e61ac804b00c83f053f6c9834462b9/crates/srtla/src/receiver.rs#L1094)
 
 ### TMO-06
 

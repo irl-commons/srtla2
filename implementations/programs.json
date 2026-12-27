@@ -1166,6 +1166,74 @@
    }
   },
   {
+   "id": "Roamery_irlstream",
+   "name": "IRL Stream",
+   "repository": "https://github.com/Roamery/irlstream",
+   "commit": "3e0f57119166c3d84e336b7b1d3390eb449681dd",
+   "date": "2026-12-26",
+   "roles": [
+    "sender"
+   ],
+   "language": "Kotlin",
+   "license": "MIT",
+   "kind": "derived",
+   "based_on": "Moblin, port to Kotlin",
+   "lines": [
+    "README.md:66",
+    "app/src/main/java/com/irlstream/app/srtla/SrtPackets.kt:16",
+    "app/src/main/java/com/irlstream/app/srtla/SrtPackets.kt:18",
+    "app/src/main/java/com/irlstream/app/srtla/SrtPackets.kt:69",
+    "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:188",
+    "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:249"
+   ],
+   "sender": {
+    "link_timeout": {
+     "text": "more than 5 s",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:309"
+     ]
+    },
+    "first": {
+     "text": "REG2",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:174",
+      "app/src/main/java/com/irlstream/app/srtla/SrtlaClient.kt:223"
+     ]
+    },
+    "keepalive": {
+     "text": "10 bytes, always",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:249",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:306",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:308",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:312"
+     ]
+    },
+    "all_dead": {
+     "text": "keeps trying",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:98",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:213",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:221",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:310"
+     ]
+    },
+    "reg_err": {
+     "text": "writes a log line, counts as activity",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:255",
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:315"
+     ]
+    },
+    "family": {
+     "text": "IPv4 and IPv6",
+     "lines": [
+      "app/src/main/java/com/irlstream/app/srtla/RemoteConnection.kt:89"
+     ]
+    }
+   }
+  },
+  {
    "id": "rainmanjam_polyemesis",
    "name": "polyemesis",
    "repository": "https://github.com/rainmanjam/polyemesis",
@@ -1354,6 +1422,102 @@
    }
   },
   {
+   "id": "AlexanderWagnerDev_sls-srtla",
+   "name": "sls-srtla",
+   "repository": "https://github.com/AlexanderWagnerDev/sls-srtla",
+   "commit": "f1ad125dc6e61ac804b00c83f053f6c9834462b9",
+   "date": "2026-12-26",
+   "roles": [
+    "receiver"
+   ],
+   "language": "Rust",
+   "license": "MIT",
+   "kind": "separate",
+   "lines": [
+    "crates/srtla/Cargo.toml:12",
+    "crates/srtla/src/packet.rs:14",
+    "crates/srtla/src/packet.rs:20",
+    "crates/srtla/src/packet.rs:26",
+    "crates/srtla/src/packet.rs:48",
+    "crates/srtla/src/packet.rs:50",
+    "crates/srtla/src/packet.rs:52",
+    "crates/srtla/src/packet.rs:54",
+    "crates/srtla/src/packet.rs:65"
+   ],
+   "receiver": {
+    "link_timeout": {
+     "text": "10 s or more by default",
+     "lines": [
+      "crates/srtla/src/receiver.rs:29",
+      "crates/srtla/src/receiver.rs:1094"
+     ]
+    },
+    "links": {
+     "text": "32 by default",
+     "lines": [
+      "crates/srtla/src/receiver.rs:35",
+      "crates/srtla/src/receiver.rs:1556"
+     ]
+    },
+    "groups": {
+     "text": "1024 by default, then a pending group is removed",
+     "lines": [
+      "crates/srtla/src/receiver.rs:32",
+      "crates/srtla/src/receiver.rs:1454",
+      "crates/srtla/src/receiver.rs:1458",
+      "crates/srtla/src/receiver.rs:1461"
+     ]
+    },
+    "empty_group": {
+     "text": "at once",
+     "lines": [
+      "crates/srtla/src/receiver.rs:1121"
+     ]
+    },
+    "padding": {
+     "text": "none",
+     "lines": [
+      "crates/srtla/src/receiver.rs:1421"
+     ]
+    },
+    "keepalive_answer": {
+     "text": "same bytes, only to one of 2, 10, 32 or 38 bytes",
+     "lines": [
+      "crates/srtla/src/packet.rs:285",
+      "crates/srtla/src/receiver.rs:1421"
+     ]
+    },
+    "own_keepalive": {
+     "text": "none",
+     "lines": [
+      "crates/srtla/src/receiver.rs:1373",
+      "crates/srtla/src/receiver.rs:1421"
+     ]
+    },
+    "nak_to": {
+     "text": "all links",
+     "lines": [
+      "crates/srtla/src/driver.rs:381",
+      "crates/srtla/src/receiver.rs:1073"
+     ]
+    },
+    "repeat_reg1": {
+     "text": "REG2 for a new group that replaces the first one",
+     "lines": [
+      "crates/srtla/src/receiver.rs:1449"
+     ]
+    },
+    "family": {
+     "text": "as configured",
+     "lines": [
+      "crates/server/src/config.rs:204",
+      "crates/server/src/config.rs:279",
+      "crates/srtla/src/driver.rs:487"
+     ]
+    }
+   }
+  },
+  {
    "id": "voila-voila-dev_freewheel",
    "name": "freewheel",
    "repository": "https://github.com/voila-voila-dev/freewheel",
@@ -1485,6 +1649,138 @@
      "text": "IPv4",
      "lines": [
       "crates/bonding-sender/src/srtla/link.rs:14"
+     ]
+    }
+   }
+  },
+  {
+   "id": "dudcn_srt-sender",
+   "name": "srt-sender",
+   "repository": "https://github.com/dudcn/srt-sender",
+   "commit": "cc8758984afc32812705987639bdbaf89321d63c",
+   "date": "2026-12-16",
+   "roles": [
+    "sender",
+    "receiver"
+   ],
+   "language": "Kotlin and Python",
+   "license": "none declared",
+   "kind": "separate",
+   "lines": [
+    "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:248",
+    "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:255",
+    "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:256",
+    "도구/srtla_수신기.py:12",
+    "수신기/SRT수신기.pyw:19",
+    "수신기/SRT수신기.pyw:20",
+    "수신기/SRT수신기.pyw:32"
+   ],
+   "receiver": {
+    "link_timeout": {
+     "text": "more than 10 s",
+     "lines": [
+      "수신기/SRT수신기.pyw:192"
+     ]
+    },
+    "links": {
+     "text": "8",
+     "lines": [
+      "수신기/SRT수신기.pyw:20",
+      "수신기/SRT수신기.pyw:123"
+     ]
+    },
+    "groups": {
+     "text": "200",
+     "lines": [
+      "수신기/SRT수신기.pyw:20",
+      "수신기/SRT수신기.pyw:113"
+     ]
+    },
+    "empty_group": {
+     "text": "when older than 10 s",
+     "lines": [
+      "수신기/SRT수신기.pyw:194"
+     ]
+    },
+    "padding": {
+     "text": "none",
+     "lines": [
+      "수신기/SRT수신기.pyw:148"
+     ]
+    },
+    "keepalive_answer": {
+     "text": "same bytes",
+     "lines": [
+      "수신기/SRT수신기.pyw:148"
+     ]
+    },
+    "own_keepalive": {
+     "text": "none",
+     "lines": [
+      "수신기/SRT수신기.pyw:148"
+     ]
+    },
+    "nak_to": {
+     "text": "last link",
+     "lines": [
+      "수신기/SRT수신기.pyw:178"
+     ]
+    },
+    "repeat_reg1": {
+     "text": "REG2 for a second group",
+     "lines": [
+      "수신기/SRT수신기.pyw:113",
+      "수신기/SRT수신기.pyw:115"
+     ]
+    },
+    "family": {
+     "text": "IPv4",
+     "lines": [
+      "수신기/SRT수신기.pyw:64"
+     ]
+    }
+   },
+   "sender": {
+    "link_timeout": {
+     "text": "more than 4 s",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:74",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:140",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:230"
+     ]
+    },
+    "first": {
+     "text": "REG2",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:232"
+     ]
+    },
+    "keepalive": {
+     "text": "2 bytes, always",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:82",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:235"
+     ]
+    },
+    "all_dead": {
+     "text": "keeps trying",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:82",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:230",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:232"
+     ]
+    },
+    "reg_err": {
+     "text": "passes it to the SRT caller, counts as activity",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:155",
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:172"
+     ]
+    },
+    "family": {
+     "text": "IPv4",
+     "lines": [
+      "app/src/main/java/kr/chmbc/srtcast/Srtla.kt:101"
      ]
     }
    }
@@ -2366,6 +2662,82 @@
    ]
   },
   {
+   "id": "irlserver_bloodbond",
+   "name": "bloodbond",
+   "repository": "https://github.com/irlserver/bloodbond",
+   "commit": "9f415b446d2d77788b3acdc535010f2508fb6994",
+   "date": "2026-12-23",
+   "roles": [
+    "sender"
+   ],
+   "language": "Blood",
+   "license": "MIT",
+   "kind": "derived",
+   "based_on": "irlserver (Rust), rewritten in Blood",
+   "lines": [
+    "README.md:7",
+    "UPSTREAM:1",
+    "wire/constants.blood:4",
+    "wire/constants.blood:6",
+    "wire/constants.blood:24",
+    "wire/constants.blood:48",
+    "wire/srtla.blood:14"
+   ],
+   "sender": {
+    "link_timeout": {
+     "text": "5 s or more by default",
+     "lines": [
+      "bond/link_life.blood:197",
+      "wire/constants.blood:31"
+     ]
+    },
+    "first": {
+     "text": "REG2",
+     "lines": [
+      "bond/registration.blood:136",
+      "srtla-send/event_loop.blood:328"
+     ]
+    },
+    "keepalive": {
+     "text": "38 bytes, always",
+     "lines": [
+      "bond/link_life.blood:27",
+      "bond/link_life.blood:37",
+      "wire/constants.blood:48"
+     ]
+    },
+    "all_dead": {
+     "text": "keeps trying",
+     "lines": [
+      "srtla-send/housekeeping.blood:62",
+      "srtla-send/housekeeping.blood:88",
+      "srtla-send/housekeeping.blood:92"
+     ]
+    },
+    "reg_err": {
+     "text": "ends its wait for REG2 or REG3 and opens the link again with a new socket; if it is not waiting for either, ignores the REG_ERR",
+     "lines": [
+      "bond/registration.blood:243",
+      "bond/registration.blood:244",
+      "bond/registration.blood:247",
+      "bond/registration.blood:253",
+      "bond/registration.blood:254",
+      "bond/inbound.blood:29",
+      "bond/inbound.blood:30",
+      "bond/link_life.blood:180"
+     ]
+    },
+    "family": {
+     "text": "IPv4 and IPv6",
+     "lines": [
+      "srtla-send/addresses.blood:24",
+      "srtla-send/uplink_socket.blood:130",
+      "srtla-send/uplink_socket.blood:131"
+     ]
+    }
+   }
+  },
+  {
    "id": "openstreambox_moblin",
    "name": "openstreambox (Moblin)",
    "repository": "https://github.com/openstreambox/moblin",
@@ -2565,10 +2937,10 @@
  "without_source": [
   {
    "id": "IRL4YOU_IRL4YOU-Cam",
-   "name": "IRL4YOU Cam Net",
+   "name": "IRL4YOU Cam",
    "repository": "https://github.com/IRL4YOU/IRL4YOU-Cam",
-   "commit": "4cc963e224669006c8ea3796aab2f70086d8d922",
-   "date": "2026-11-29",
+   "commit": "4c8e8d593bd25c59bc2337bb290c6b886ad8963f",
+   "date": "2026-12-26",
    "lines": [
     "README.md:18"
    ]
