@@ -14,7 +14,7 @@ Statements about a program come from its source code at the commit in Section 1 
 
 This page is based on two kinds of work:
 
-- **Automated tests:** The tests in <https://github.com/irl-commons/srtla2-tests> were written from the rules of the standard alone, as listed in [requirements.json](../registry/requirements.json). For each trial, they restart the program and send it SRT and SRTLA2 datagrams. They use three trials per case, with builds of the commits in Section 1 or of the older ones named in Section 10, and write one verdict per program, role and rule to results.json.
+- **Automated tests:** The tests in <https://github.com/irl-commons/srtla2-tests> were written from the rules of the standard alone, as listed in [requirements.json](../registry/requirements.json). For each trial, they restart the program and send it SRT and SRTLA2 datagrams. They use three trials per case, with builds of the commits on this page, and write one verdict per program, role and rule to results.json.
 - **Notes on the source code:** For every statement about source code, [programs.json](programs.json), [srt-libraries.json](srt-libraries.json), [differences.json](differences.json) and [evidence.json](evidence.json) give the commit and the exact lines.
 
 Corrections go to <https://github.com/irl-commons/srtla2/issues>. Please name the program, the commit and the line.
@@ -111,7 +111,7 @@ The programs in Table 4 are not covered, because their repositories contain no s
 
 ## 2. Test results
 
-The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [628b0f4b9a](https://github.com/irl-commons/srtla2-tests/tree/628b0f4b9a80580488484dadc8b3e6779b56ba68). For some programs, they ran an older commit than the one in Section 1 (see Section 10).
+The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [bb06ab1132](https://github.com/irl-commons/srtla2-tests/tree/bb06ab1132cea6101ed45df1b1b9cf58822a7ba8).
 
 | Rule | Level | BELABOX | irlserver | CERALIVE (C++) | OpenIRL | go-irl | go-srtla | MediaMTX branch | Moblin | NexusIRL | polyemesis | srtla-rs (yannismate) | freewheel | srtla-windows | OpenIRL Relay |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [628b0f
 | [FMT-07](../#FMT-07) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
 | [FMT-08](../#FMT-08) | SHOULD NOT | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
 | [KA-02](../#KA-02) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | pass | pass |
-| [KA-03](../#KA-03) | SHOULD | pass | pass | pass | pass | pass | pass | not followed | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
+| [KA-03](../#KA-03) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | blocked by KA-02 | pass | pass | pass |
 | [OPS-02](../#OPS-02) | MUST | pass | pass | pass | pass |  | pass |  | pass | pass | pass | pass | pass | pass |  |
 | [REG-05](../#REG-05) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | [REG-07](../#REG-07) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
@@ -142,7 +142,7 @@ The tests are in <https://github.com/irl-commons/srtla2-tests> at commit [628b0f
 | [REG-09](../#REG-09) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
 | [REG-10](../#REG-10) | SHOULD | pass | pass | pass | pass | pass | pass | pass | not followed | not followed | pass | pass | pass | pass | pass |
 | [REG-16](../#REG-16) | MUST | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
-| [REG-17](../#REG-17) | SHOULD | pass | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | pass | pass | pass | pass |
+| [REG-17](../#REG-17) | SHOULD | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | [SEC-06](../#SEC-06) | MUST | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) | recorded only (answered: 2000, 2000, 2000) |
 | [SEC-07](../#SEC-07) | SHOULD NOT | pass | not followed | not followed | not followed | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | not followed |
 | [TMO-01](../#TMO-01) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | inconclusive | pass | pass | pass |
@@ -159,8 +159,8 @@ Table 5: Receivers
 | [DATA-01](../#DATA-01) | SHOULD | pass | inconclusive | pass | not followed | not followed |  | pass | pass | not followed |
 | [DATA-04](../#DATA-04) | MUST | pass | pass | pass | pass | pass |  | pass | pass | pass |
 | [DATA-05](../#DATA-05) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
-| [DATA-07](../#DATA-07) | SHOULD NOT | not followed | pass | not followed | not followed | not followed |  | not followed | not followed | not followed |
-| [ERR-03](../#ERR-03) | SHOULD | not followed | not followed | not followed | pass | pass | pass | not followed | not followed | pass |
+| [DATA-07](../#DATA-07) | SHOULD NOT | not followed | pass | not followed | pass | not followed |  | not followed | not followed | not followed |
+| [ERR-03](../#ERR-03) | SHOULD | not followed | not followed | not followed | not followed | pass | pass | not followed | not followed | pass |
 | [EXT-04](../#EXT-04) | MUST NOT | pass | pass | pass | pass | pass | pass | pass | pass | pass |
 | [FMT-03](../#FMT-03) | MUST | pass | inconclusive | pass | pass | pass | pass | pass | pass | pass |
 | [KA-01](../#KA-01) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
@@ -173,7 +173,7 @@ Table 5: Receivers
 | [REG-11](../#REG-11) | MUST NOT | pass | pass | pass | pass | pass |  | pass | pass | pass |
 | [REG-12](../#REG-12) | SHOULD | not exercised (exited after 22.8 s) | pass | not exercised (exited after 22.6 s) | pass | pass |  | not exercised (exited after 23.1 s) | inconclusive | pass |
 | [REG-14](../#REG-14) | SHOULD | pass | pass | not followed | pass | pass | inconclusive | pass | pass | pass |
-| [REG-18](../#REG-18) | SHOULD | pass | pass | pass | pass | pass | pass | not exercised (exited after 23.0 s) | pass | pass |
+| [REG-18](../#REG-18) | SHOULD | pass | pass | pass | inconclusive | pass | pass | not exercised (exited after 23.0 s) | pass | pass |
 | [REG-19](../#REG-19) | SHOULD NOT | pass | pass | not followed | not followed | not followed | not followed | pass | pass | not followed |
 | [SEC-03](../#SEC-03) | SHOULD | not followed | pass | pass | not followed | not followed |  | not followed | not followed | not followed |
 
@@ -189,13 +189,9 @@ Each cell shows how one program did on one rule. An empty cell means there is no
 - Recorded only ([SEC-06](../#SEC-06)): the numbers of the limit are up to the receiver. This row shows how many of 2000 REG2 got an answer.
 - Inconclusive: the tests could not tell, for another reason.
 
-The result "not followed" of MediaMTX branch is from the older commit that the tests ran. At the commit listed on this page, it returns the bytes of the KEEPALIVE.
-
-The DATA-07 result of irlserver (Rust) is from the older commit that the tests ran. At the commit listed on this page, it ignores a REG3 or REG_ERR that it does not expect.
-
 OpenIRL Relay accepts SRT data packets only on an SRT connection, so the tests open one for each group.
 
-All results come from one test run, and each test case runs three times. Some results can change from one run to the next. The full results are in [results.json](results.json), and the reasons are in [labels.json](labels.json).
+Each test case runs three times. If neither a program nor its tests have changed since the last run, the results of that run stay, with their date. Some results can change from one run to the next. The full results are in [results.json](results.json), and the reasons are in [labels.json](labels.json).
 
 SHOULD and SHOULD NOT mark recommendations, and a program can have good reasons not to follow them. For these rules, the tables show "not followed" instead of "fail".
 
@@ -617,9 +613,8 @@ Some projects recommend which SRT library to use behind the receiver:
 Section 2 shows every result of the automated tests. This section describes some of the differences that the tests found between the programs and the rules. Each one is listed with the programs that showed it, out of the programs tested in that role.
 
 - Sending REG1 on a link before REG_NGP has come back there (rule [REG-19](../#REG-19)): 5 of the 9 senders tested. gst-plugin-srtla starts with REG1. irlserver (Rust), CERALIVE (Rust) and openstreambox (Rust, v4.2.0-osb2) send REG1 when their probes have had no answer for about 2 s. freewheel also sends REG1 on its other link, whose probe got no answer. BELABOX, Moblin, srtla-windows and Bond Bunny send REG1 only after REG_NGP has come back on that link.
-- Removing a pending group in less than 10 s (rule [TMO-06](../#TMO-06)): 4 of the 13 receivers tested. They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Each accepted a REG1 and then got no packet for 9.65 s. After that, each answered a REG2 for that group with REG_NGP.
-- Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule [SEC-07](../#SEC-07)): 3 of the 13 receivers tested. They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32. OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes. The receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s. Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers. A sender that follows rule [FMT-03](../#FMT-03) treats a padded answer to the 10-byte KEEPALIVE like one without padding.
-- Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule [KA-03](../#KA-03)): 1 of the 13 receivers tested, MediaMTX branch. The tests ran an older commit of it. At the commit in Section 1, it returns the bytes of the KEEPALIVE.
+- Removing a pending group in less than 10 s (rule [TMO-06](../#TMO-06)): 4 of the 13 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Each accepted a REG1 and then got no packet for 9.65 s. After that, each answered a REG2 for that group with REG_NGP.
+- Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule [SEC-07](../#SEC-07)): 3 of the 13 receivers tested. They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay. Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32. OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes. The receiver that irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s. Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers. A sender that follows rule [FMT-03](../#FMT-03) treats a padded answer to the 10-byte KEEPALIVE like one without padding.
 
 ## 8. Differences from the rules
 
@@ -902,19 +897,16 @@ The repository was not archived on 4 December 2026.
 
 ## 10. Builds
 
-Some tested programs were not built from the plain source of the commit in Section 1, or were not tested on Linux. For some programs, the tests ran an older commit than the one listed there.
+Some tested programs were not built from the plain source of the commit in Section 1, or were not tested on Linux.
 
-- CERALIVE (C++): The tests ran commit [e6b5b7f215](https://github.com/CERALIVE/srtla/tree/e6b5b7f215813b6191bbf531e7a752c30bc4c2b7).
-- go-irl: The tests ran commit [a0cbb260f6](https://github.com/e04/go-irl/tree/a0cbb260f66f08c23d672c5cd1d69a3ac560e053). Built with a placeholder for a web page that is not part of the receiver.
-- MediaMTX branch: The tests ran commit [0e6b26620e](https://github.com/thejoeejoee/mediamtx/tree/0e6b26620e8b0e9ebcf74ad5c644702d1c5be074). Built with one changed function call in its metrics, and with placeholders for two generated files. None of this is in the code that handles SRTLA2 packets.
-- Moblin: The tests ran commit [88799ee354](https://github.com/eerimoq/moblin/tree/88799ee3549e1ee5b0c5421c31c55718bfb5d06d). The tests ran on macOS. The tested programs are the SRTLA2 sender and receiver of the app, built without the rest of the app. All links of the tested sender went over stand-ins for Moblink relays.
+- go-irl: Built with a placeholder for a web page that is not part of the receiver.
+- MediaMTX branch: Built with placeholders for three generated files. None of them is in the code that handles SRTLA2 packets.
+- Moblin: The tests ran on macOS. The tested programs are the SRTLA2 sender and receiver of the app, built without the rest of the app. All links of the tested sender went over stand-ins for Moblink relays.
 - NexusIRL: Only the receiver and the parts that it needs were built, without the Android app.
-- polyemesis: The tests ran commit [5618b3ba63](https://github.com/rainmanjam/polyemesis/tree/5618b3ba63279e79bab457d774b1581ab8162cd2). The tested program is a small wrapper around the package internal/srtla.
-- irlserver (Rust): The tests ran commit [9d67175499](https://github.com/irlserver/srtla_send/tree/9d67175499b85eb38037df116838f1116d1cf95a).
-- CERALIVE (Rust): The tests ran commit [c8d5df9378](https://github.com/CERALIVE/srtla-send-rs/tree/c8d5df937894eff38731f12eb8827e168db961d7).
+- polyemesis: The tested program is a small wrapper around the package internal/srtla.
 - srtla-windows: The tests ran on Windows. The receiver was built with one more C header, which newer compilers need.
-- Bond Bunny: The tests ran commit [3c0671dbcc](https://github.com/dimadesu/bond-bunny/tree/3c0671dbcc585753d3b5f5fdfb4c150eebb65430). The tested program is the native SRTLA library of the app, built for Linux, with a small stand-in for the Android part that gives it one socket per network.
-- OpenIRL Relay: The tests ran commit [93c43cec79](https://github.com/OpenIRL/openirl-relay/tree/93c43cec79723495912172c95962c534d6a6f94c). The tests add one key for a stream to its database before it starts.
+- Bond Bunny: The tested program is the native SRTLA library of the app, built for Linux, with a small stand-in for the Android part that gives it one socket per network.
+- OpenIRL Relay: The tests add one key for a stream to its database before it starts.
 
 ### 10.1. Earlier tests
 

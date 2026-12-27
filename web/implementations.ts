@@ -251,8 +251,7 @@ function resultSection(results: Results, tested: Omit<Tested, "spec">): string {
   return `\
 <section anchor="results">
   <name>Test results</name>
-  <t>The tests are in <eref target="${escapeAttribute(tests.repository)}"/> at commit ${commitLink(tests)}.
-  For some programs, they ran an older commit than the one in <xref target="programs"/> (see <xref target="builds"/>).</t>
+  <t>The tests are in <eref target="${escapeAttribute(tests.repository)}"/> at commit ${commitLink(tests)}.</t>
   ${resultTable("receiver", "Receivers", resultRows(results, tested, "receiver"))}
   ${resultTable("sender", "Senders", resultRows(results, tested, "sender"))}
   <section anchor="reading-results">
@@ -264,7 +263,7 @@ function resultSection(results: Results, tested: Omit<Tested, "spec">): string {
       <li><t>Blocked by &lt;rule&gt;: the tests for this rule build on &lt;rule&gt;. The program failed &lt;rule&gt;, so they had nothing to check.</t></li>${recorded}
       <li><t>Inconclusive: the tests could not tell, for another reason.</t></li>
     </ul>${notes.join("")}
-    <t>All results come from one test run, and each test case runs three times. Some results can change from one run to the next. The full results are in <eref target="results.json">results.json</eref>, and the reasons are in <eref target="labels.json">labels.json</eref>.</t>
+    <t>Each test case runs three times. If neither a program nor its tests have changed since the last run, the results of that run stay, with their date. Some results can change from one run to the next. The full results are in <eref target="results.json">results.json</eref>, and the reasons are in <eref target="labels.json">labels.json</eref>.</t>
     <t>SHOULD and SHOULD NOT mark recommendations, and a program can have good reasons not to follow them. For these rules, the tables show "not followed" instead of "fail".</t>
   </section>
 </section>`;

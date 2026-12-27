@@ -29,7 +29,7 @@
         <dd><t>
           The tests in <eref target="https://github.com/irl-commons/srtla2-tests"/> were written from the rules of the standard alone, as listed in <eref target="../registry/requirements.json">requirements.json</eref>.
           For each trial, they restart the program and send it SRT and SRTLA2 datagrams.
-          They use three trials per case, with builds of the commits in <xref target="programs"/> or of the older ones named in <xref target="builds"/>, and write one verdict per program, role and rule to results.json.
+          They use three trials per case, with builds of the commits on this page, and write one verdict per program, role and rule to results.json.
         </t></dd>
         <dt>Notes on the source code:</dt>
         <dd><t>
@@ -632,22 +632,18 @@ score = window / (in_flight + 1)        integer division
         </t></li>
         <li><t anchor="divergence-pending">
           Removing a pending group in less than 10 s (rule <eref target="../#TMO-06">TMO-06</eref>): 4 of the 13 receivers tested.
-          They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
+          They are the receiver that irlserver (C++) and CERALIVE (C++) share, go-srtla, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Each accepted a REG1 and then got no packet for 9.65 s.
           After that, each answered a REG2 for that group with REG_NGP.
         </t></li>
         <li><t anchor="divergence-padding">
           Padding the answer to a KEEPALIVE of 10 or 11 bytes with zero bytes to 32 bytes (rule <eref target="../#SEC-07">SEC-07</eref>): 3 of the 13 receivers tested.
-          They are the receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
+          They are the receiver that irlserver (C++) and CERALIVE (C++) share, OpenIRL, and OpenIRL (library) in OpenIRL Relay.
           Within 1 ms, each sends back the bytes of the KEEPALIVE, followed by zero bytes up to 32.
           OpenIRL and OpenIRL (library) do the same with KEEPALIVEs of 2 and 3 bytes.
-          The receiver that the tested builds of irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s.
+          The receiver that irlserver (C++) and CERALIVE (C++) share also sends a KEEPALIVE of its own about every 3 s.
           Since KEEPALIVEs of 2 and 3 bytes have no time stamp, the tests could not match its answers to them, and did not judge those answers.
           A sender that follows rule <eref target="../#FMT-03">FMT-03</eref> treats a padded answer to the 10-byte KEEPALIVE like one without padding.
-        </t></li>
-        <li><t anchor="divergence-keepalive">
-          Answering a KEEPALIVE with a new 2-byte packet instead of its bytes (rule <eref target="../#KA-03">KA-03</eref>): 1 of the 13 receivers tested, MediaMTX branch.
-          The tests ran an older commit of it. At the commit in <xref target="programs"/>, it returns the bytes of the KEEPALIVE.
         </t></li>
       </ul>
     </section>
@@ -682,7 +678,6 @@ score = window / (in_flight + 1)        integer division
       <name>Builds</name>
       <t>
         Some tested programs were not built from the plain source of the commit in <xref target="programs"/>, or were not tested on Linux.
-        For some programs, the tests ran an older commit than the one listed there.
       </t>
       <ul anchor="build-notes"/>
       <section anchor="earlier-tests">
